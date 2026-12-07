@@ -59,6 +59,7 @@ body {
 }
 
 .deck-stage {
+  flex: 0 0 auto;
   width: var(--slide-w);
   height: var(--slide-h);
   position: relative;

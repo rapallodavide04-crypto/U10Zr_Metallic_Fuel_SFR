@@ -124,9 +124,9 @@
 
   function scaleStage() {
     if (!stage) return;
-    const scaleX = window.innerWidth / 1280;
-    const scaleY = window.innerHeight / 720;
-    stage.style.transform = `scale(${Math.min(scaleX, scaleY)})`;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const vh = document.documentElement.clientHeight || window.innerHeight;
+    stage.style.transform = `scale(${Math.min(vw / 1280, vh / 720)})`;
   }
 
   function showToast(msg) {
@@ -1707,6 +1707,8 @@
   });
 
   window.addEventListener("resize", scaleStage);
+  window.addEventListener("orientationchange", scaleStage);
+  document.addEventListener("fullscreenchange", scaleStage);
 
   let altDigitBuffer = "";
 

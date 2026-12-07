@@ -1,6 +1,6 @@
 # Slide Layout & Typography Rules (Ferraris Slide 4 + Final Deck Standard)
 
-- **Canvas:** Fixed `1280×720 px` (`16:9`), scaled responsively in browser (`deck.js`), stacked 1:1 in `?export=pdf`.
+- **Canvas:** Fixed `1280×720 px` (`16:9`), scaled responsively in browser via `.deck-stage { flex: 0 0 auto; }` + `scaleStage()` (`resize`, `orientationchange`, `fullscreenchange`) in `deck.js` without flex shrinking/clipping on narrow viewports `< 1280px`, stacked 1:1 in `?export=pdf`.
 - **Unified Background (Slides 1–14):** Deep nuclear-navy `#0B2545 → #164478` radial gradient with `40px` architectural coordinate grid, subtle `#E05A00` / `#2563EB` glows, and hexagonal lattice watermark.
 - **Elevated Plates:** `.figure-card` frames stay pure `#FFFFFF` so white-background SEM micrographs and scientific plots integrate seamlessly; text cards, KPIs, and tables use soft off-white (`linear-gradient(180deg, #FFFFFF 0%, #F3F6FA 100%)`, `#F6F8FC` in PDF) to reduce projector glare.
 - **Strict 3-Row CSS Grid (Slides 2–14):** `grid-template-rows: auto minmax(0, 1fr) auto;` with `overflow: hidden` and `padding: 5px; margin: -5px;` on `.slide-body` (reset to `0` in print/PDF) and `grid-template-rows: minmax(0, 1fr)` on `.split-grid`, `.dual-visual`, `.cols-3` (zero clipped captions, zero header/footer overlaps, full `-3px` hover lift & semantic glow without edge clipping).
