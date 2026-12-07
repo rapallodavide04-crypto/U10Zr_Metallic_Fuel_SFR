@@ -24,6 +24,6 @@
 
 ## Slide 12 — Selection, Engineering Opinion & Limitations
 
-## Slide 13 — Verified Primary References
+## Slide 13 — Primary References
 
-## Slide 14 — Closing & Transparency
+## Slide 14 — Closing & AI Disclosure

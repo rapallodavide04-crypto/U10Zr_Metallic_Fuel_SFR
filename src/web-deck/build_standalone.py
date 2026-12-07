@@ -25,6 +25,7 @@ MIME_OVERRIDES = {
     ".png": "image/png",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
+    ".woff2": "font/woff2",
 }
 
 
@@ -43,11 +44,35 @@ def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
     css_path = deck_dir / "styles.css"
     js_path = deck_dir / "deck.js"
     gsap_path = deck_dir / "vendor" / "gsap.min.js"
+    fonts_css_path = deck_dir / "vendor" / "fonts.css"
 
     html = html_path.read_text(encoding="utf-8-sig")
     css = css_path.read_text(encoding="utf-8-sig")
     js = js_path.read_text(encoding="utf-8-sig")
     gsap_js = gsap_path.read_text(encoding="utf-8-sig")
+
+    # 0. Replace external Google Fonts links with inline base64 WOFF2 @font-face rules
+    font_count = 0
+    if fonts_css_path.exists():
+        fonts_css = fonts_css_path.read_text(encoding="utf-8-sig")
+        font_url_pattern = re.compile(r"url\('(fonts/[^']+\.woff2)'\)")
+
+        def replace_font(match: re.Match[str]) -> str:
+            nonlocal font_count
+            fpath = (fonts_css_path.parent / match.group(1)).resolve()
+            if not fpath.exists():
+                raise FileNotFoundError(f"Missing local font referenced in fonts.css: {fpath}")
+            font_count += 1
+            return f"url('{to_data_uri(fpath)}')"
+
+        fonts_css = font_url_pattern.sub(replace_font, fonts_css)
+        gfont_links_pattern = re.compile(
+            r'(?:\s*<link\s+rel="preconnect"\s+href="https://fonts\.g(?:oogleapis|static)\.com"[^>]*>\s*)+'
+            r'\s*<link\s+href="https://fonts\.googleapis\.com/css2\?[^"]+"\s+rel="stylesheet"\s*/?>'
+        )
+        if not gfont_links_pattern.search(html):
+            raise RuntimeError("Could not find Google Fonts <link> tags in HTML")
+        html = gfont_links_pattern.sub(lambda _: f"\n  <style>\n{fonts_css}\n  </style>", html, count=1)
 
     # 1. Inline styles.css
     css_link_pattern = re.compile(r'<link\s+rel="stylesheet"\s+href="styles\.css"\s*/?>')
@@ -114,7 +139,7 @@ def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
     dist_out.write_text(html, encoding="utf-8")
     docs_out.write_text(html, encoding="utf-8")
 
-    print(f"Embedded {embedded_count} asset references + CSS + GSAP + deck.js")
+    print(f"Embedded {embedded_count} asset references + {font_count} WOFF2 fonts + CSS + GSAP + deck.js")
     print(f"Standalone HTML ({dist_out.stat().st_size:,} bytes): {dist_out}")
     print(f"Web deploy HTML ({docs_out.stat().st_size:,} bytes): {docs_out}")
     return dist_out, docs_out

@@ -21,7 +21,7 @@
     <g class="s05-step">
       <rect x="30" y="62" width="166" height="64" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
       <text x="38" y="80" font-size="10.8" font-weight="700" fill="#003B73">1A. VIM Alloy Melting</text>
-      <text x="38" y="97" font-size="10" fill="#334155">U + 10 wt% Zr (≥99.9% pure)</text>
+      <text x="38" y="97" font-size="10" fill="#334155">U + 10 wt% Zr (≥99.9% Zr)</text>
       <text x="38" y="113" font-size="10" fill="#475569">Vacuum &lt; 200 μm Hg / Ar</text>
     </g>
 
@@ -42,7 +42,7 @@
       <rect x="404" y="62" width="166" height="64" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
       <text x="412" y="80" font-size="10.8" font-weight="700" fill="#003B73">1C. Demold &amp; Slug QA</text>
       <text x="412" y="97" font-size="10" fill="#334155">Shear to length &amp; weight</text>
-      <text x="412" y="113" font-size="10" font-weight="600" fill="#334155">+0.3 / −0.5 g/cm³ density</text>
+      <text x="412" y="113" font-size="9.6" font-weight="600" fill="#334155">Density tol.: +0.3 / −0.5 g/cm³</text>
     </g>
   </g>
 
@@ -79,9 +79,9 @@
     <!-- Step 2C -->
     <g class="s05-step">
       <rect x="404" y="196" width="166" height="64" rx="2" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1"/>
-      <text x="412" y="214" font-size="10.8" font-weight="700" fill="#B45309">2C. 500 °C Bond &amp; PWHT</text>
-      <text x="412" y="231" font-size="10" fill="#334155">Thermal/impact Na wetting</text>
-      <text x="412" y="247" font-size="10" font-weight="700" fill="#C2410C">~750 °C PWHT tempers HAZ</text>
+      <text x="412" y="214" font-size="10.2" font-weight="700" fill="#B45309">2C. PWHT &amp; 500 °C Na Bond</text>
+      <text x="412" y="231" font-size="10" font-weight="700" fill="#C2410C">Local ~750 °C weld PWHT</text>
+      <text x="412" y="247" font-size="9.5" fill="#334155">(plenum end) → 500 °C Na bond</text>
     </g>
   </g>
 

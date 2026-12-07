@@ -46,6 +46,7 @@
   const notesSlideLbl = document.getElementById("deck-notes-slide-lbl");
   const notesInput = document.getElementById("deck-notes-input");
   const notesClose = document.getElementById("deck-notes-close");
+  const timerEl = document.getElementById("deck-timer");
   const toastEl = document.getElementById("deck-toast");
   const laserDot = document.getElementById("deck-laser");
 
@@ -190,8 +191,24 @@
   }
 
   function finalizePrintState() {
+    if (activeTimeline) {
+      activeTimeline.kill();
+      activeTimeline = null;
+    }
+    if (ambientTween) {
+      ambientTween.kill();
+      ambientTween = null;
+    }
+    if (leavingTween) {
+      leavingTween.kill();
+      leavingTween = null;
+    }
+    clearStepTimelines(true);
     finalizeAllCounters();
     finalizeStaticVisuals();
+    if (window.gsap) {
+      window.gsap.set("svg *", { clearProps: "transform,opacity,strokeDasharray,strokeDashoffset" });
+    }
     closeOverlays();
     toggleNotes(false);
   }
@@ -329,10 +346,24 @@
     }
     const gsap = window.gsap;
     const fluxL = slide.querySelector(".lever-svg--barrier .svg-flux-left");
+    const fluxR = slide.querySelector(".lever-svg--barrier .svg-flux-right");
+    const shield = slide.querySelector(".lever-svg--barrier .svg-barrier-shield");
     const traps = slide.querySelectorAll(".lever-svg--dopants .svg-trap");
     const oxides = slide.querySelectorAll(".lever-svg--ods .svg-oxide");
     ambientTween = gsap.timeline({ repeat: -1, repeatDelay: 5.5, delay: 1.6 });
-    if (fluxL) ambientTween.to(fluxL, { x: 4, duration: 0.5, yoyo: true, repeat: 1, ease: "power1.inOut" }, 0);
+    if (fluxL) {
+      ambientTween
+        .to(fluxL, { x: 5, duration: 0.28, ease: "power2.in" }, 0)
+        .to(fluxL, { x: 0, duration: 0.65, ease: "elastic.out(1, 0.45)" }, 0.28);
+    }
+    if (fluxR) {
+      ambientTween
+        .to(fluxR, { x: -5, duration: 0.28, ease: "power2.in" }, 0)
+        .to(fluxR, { x: 0, duration: 0.65, ease: "elastic.out(1, 0.45)" }, 0.28);
+    }
+    if (shield) {
+      ambientTween.to(shield, { strokeWidth: 4.2, stroke: "#FDE68A", opacity: 1, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 0.24);
+    }
     if (traps.length) ambientTween.to(traps, { scale: 1.08, transformOrigin: "center center", duration: 0.55, stagger: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.2);
     if (oxides.length) ambientTween.to(oxides, { scale: 1.25, transformOrigin: "center center", duration: 0.5, stagger: 0.1, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.4);
   }
@@ -821,7 +852,13 @@
 
     // Slide 10: 4-Corner Diagonal Convergence + Physical Mechanism SVGs (with Step-Build)
     if (slideNum === 10) {
-      if (!isWaitingSteps) {
+      if (isWaitingSteps) {
+        const firstCard = slide.querySelector(".bento-card:not([data-step])");
+        if (firstCard) {
+          tl.fromTo(firstCard, { opacity: 0, x: -26, y: -18 }, { opacity: 1, x: 0, y: 0, duration: 0.80, ease: "power2.out", clearProps: "transform" }, 0.22);
+          playLeverMicroSvg(firstCard, tl, 0.52);
+        }
+      } else {
         const cards = slide.querySelectorAll(".bento-card");
         const offsets = [
           { x: -26, y: -18 },
@@ -1069,11 +1106,16 @@
       currentStepIdx -= 1;
       const stepNum = currentSlideSteps[currentStepIdx];
       slide.querySelectorAll(`[data-step="${stepNum}"]`).forEach((el) => el.classList.add("is-step-hidden"));
+      if (currentStepIdx < currentSlideSteps.length && ambientTween) {
+        ambientTween.kill();
+        ambientTween = null;
+      }
       const slideNum = parseInt(slide.dataset.slide || "1", 10);
       if (slideNum === 8 && stepNum === 1) {
         const clipRect = slide.querySelector("#s08-plotRevealClip rect");
         if (clipRect) clipRect.setAttribute("width", "0");
         slide.querySelectorAll(".s08-callout").forEach((c) => (c.style.opacity = "0"));
+        slide.querySelector(".compare-cap-card--ht9")?.classList.remove("is-pulsing");
       }
       if (slideNum === 7 && stepNum === 2) {
         slide.querySelector(".chain-card--critical")?.classList.remove("is-pulsing");
@@ -1154,6 +1196,14 @@
           onComplete: () => window.gsap.set(incoming, { clearProps: "x,scale,transform" }),
         }
       );
+      const incomingFigs = incoming.querySelectorAll(".figure-card");
+      if (incomingFigs.length) {
+        window.gsap.fromTo(
+          incomingFigs,
+          { x: 10 * direction },
+          { x: 0, duration: 0.56, ease: "power3.out" }
+        );
+      }
     }
 
     if (stage) {
@@ -1427,14 +1477,118 @@
     });
   });
 
-  // Slide 4 Cross-Link (Node 5 >700C gamma-BCC <-> Isotropy Advantage card)
+  // Slide 4 Cross-Link (Node 5 >~730C gamma-BCC <-> Isotropy Advantage card) + Interactive Phase Temp Bands
   const s04IsoPairs = document.querySelectorAll('.slide[data-slide="4"] [data-phase-link="iso"]');
+  const s04TempBand = document.getElementById("s04-temp-band");
+  const s04TempBandLbl = s04TempBand?.querySelector(".s04-temp-band__lbl");
+  const S04_PHASE_BANDS = {
+    "1": { top: "48.4%", height: "36.1%", label: "< 617 °C · α-U + δ-UZr₂", green: false },
+    "2": { top: "41.0%", height: "7.4%", label: "617–662 °C · α-U + γ₂", green: false },
+    "3": { top: "35.8%", height: "5.2%", label: "662–693 °C · β-U + γ₂", green: false },
+    "4": { top: "29.7%", height: "6.1%", label: "693–~730 °C · γ₁ + γ₂ Gap", green: false },
+    "5": { top: "1.4%", height: "28.3%", label: "> ~730 °C · γ-BCC Single Phase", green: true }
+  };
+
+  function showSlide4PhaseBand(bandId) {
+    if (!s04TempBand) return;
+    const cfg = S04_PHASE_BANDS[bandId];
+    if (!cfg) {
+      s04TempBand.classList.remove("is-visible");
+      return;
+    }
+    s04TempBand.style.top = cfg.top;
+    s04TempBand.style.height = cfg.height;
+    s04TempBand.classList.toggle("is-green", cfg.green);
+    if (s04TempBandLbl) s04TempBandLbl.textContent = cfg.label;
+    s04TempBand.classList.add("is-visible");
+  }
+
   function setSlide4IsoLit(active) {
     s04IsoPairs.forEach((el) => el.classList.toggle("is-cross-lit", active));
   }
   s04IsoPairs.forEach((el) => {
-    el.addEventListener("mouseenter", () => setSlide4IsoLit(true));
-    el.addEventListener("mouseleave", () => setSlide4IsoLit(false));
+    el.addEventListener("mouseenter", () => {
+      setSlide4IsoLit(true);
+      showSlide4PhaseBand("5");
+    });
+    el.addEventListener("mouseleave", () => {
+      setSlide4IsoLit(false);
+      showSlide4PhaseBand(null);
+    });
+  });
+
+  document.querySelectorAll('.slide[data-slide="4"] .phase-node[data-phase-band]').forEach((node) => {
+    const bandId = node.dataset.phaseBand;
+    node.addEventListener("mouseenter", () => showSlide4PhaseBand(bandId));
+    node.addEventListener("mouseleave", () => showSlide4PhaseBand(null));
+  });
+
+  // Footer Slide X / 14 Click -> Open 14-Slide Overview Command Grid
+  document.querySelectorAll(".slide-footer__right").forEach((el) => {
+    el.setAttribute("title", "Open 14-Slide Overview Grid (G)");
+    el.addEventListener("click", () => toggleOverview(true));
+  });
+
+  // ---- Interactive Feature 7: 10-Min Presenter Timer HUD (T / Shift+T) ----
+  let timerSeconds = 0;
+  let timerRunning = false;
+  let timerVisible = false;
+  let timerInterval = null;
+
+  function renderPresenterTimer() {
+    if (!timerEl) return;
+    const mins = Math.floor(timerSeconds / 60);
+    const secs = timerSeconds % 60;
+    timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")} / 10:00`;
+    timerEl.classList.toggle("is-open", timerVisible);
+    timerEl.classList.toggle("is-paused", timerVisible && !timerRunning);
+    timerEl.classList.toggle("is-warn", timerSeconds >= 480 && timerSeconds < 600);
+    timerEl.classList.toggle("is-over", timerSeconds >= 600);
+    timerEl.setAttribute("aria-hidden", timerVisible ? "false" : "true");
+  }
+
+  function togglePresenterTimer() {
+    if (!timerEl) return;
+    if (!timerVisible) {
+      timerVisible = true;
+      timerRunning = true;
+      if (!timerInterval) {
+        timerInterval = setInterval(() => {
+          if (timerRunning) {
+            timerSeconds += 1;
+            renderPresenterTimer();
+          }
+        }, 1000);
+      }
+      renderPresenterTimer();
+      showToast("Timer: STARTED (T)");
+      return;
+    }
+    timerRunning = !timerRunning;
+    renderPresenterTimer();
+    showToast(timerRunning ? "Timer: RESUMED (T)" : "Timer: PAUSED (T)");
+  }
+
+  function resetPresenterTimer() {
+    if (!timerEl) return;
+    if (timerSeconds === 0 && !timerRunning && timerVisible) {
+      timerVisible = false;
+      renderPresenterTimer();
+      showToast("Timer: HIDDEN");
+      return;
+    }
+    timerSeconds = 0;
+    timerRunning = false;
+    timerVisible = true;
+    renderPresenterTimer();
+    showToast("Timer: RESET 00:00 (Shift+T)");
+  }
+
+  timerEl?.addEventListener("dblclick", () => {
+    timerVisible = false;
+    timerRunning = false;
+    renderPresenterTimer();
+    showToast("Timer: HIDDEN");
   });
 
   // Slide 8 Cross-Link (Row 02 Void Swelling H2H Cards <-> Inline Void Swelling Curves)
@@ -1598,11 +1752,11 @@
       closeOverlays();
       return;
     }
-    if (["ArrowRight", "ArrowUp", " ", "PageDown"].includes(e.key)) {
+    if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key)) {
       e.preventDefault();
       closeOverlays();
       advanceStepOrSlide();
-    } else if (["ArrowLeft", "ArrowDown", "PageUp"].includes(e.key)) {
+    } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) {
       e.preventDefault();
       closeOverlays();
       retreatStepOrSlide(e.shiftKey);
@@ -1620,6 +1774,13 @@
     } else if (e.key.toLowerCase() === "a") {
       e.preventDefault();
       revealAllStepsOnCurrentSlide();
+    } else if (e.key.toLowerCase() === "t") {
+      e.preventDefault();
+      if (e.shiftKey) {
+        resetPresenterTimer();
+      } else {
+        togglePresenterTimer();
+      }
     } else if (e.key.toLowerCase() === "n") {
       e.preventDefault();
       toggleNotes();

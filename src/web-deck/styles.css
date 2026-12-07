@@ -642,6 +642,7 @@ body {
   border-left: 3px solid var(--cover-accent);
   padding: 5px 12px;
   border-radius: var(--radius-sharp);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .cover-footer {
@@ -729,6 +730,7 @@ body {
   padding: 5px 14px;
   border-radius: var(--radius-sharp);
   overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .slide-header__trace {
@@ -940,6 +942,13 @@ body {
   background: #FFF7ED;
   border-color: #FED7AA;
   border-left-color: var(--sodium-alert);
+}
+
+.figure-card__badge--green {
+  color: var(--eng-green);
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+  border-left-color: var(--eng-green);
 }
 
 .figure-card__caption {
@@ -1161,6 +1170,98 @@ body {
 .slide[data-slide="4"] .bullet-list li {
   flex: 0 0 auto;
   padding: 13px 15px;
+}
+
+/* Slide 4: Interactive U-Zr Phase Diagram Overlay */
+.s04-phase-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.s04-phase-frame {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 922 / 628;
+  min-height: 0;
+}
+
+.s04-phase-frame img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  display: block;
+}
+
+.s04-zr-tag {
+  position: absolute;
+  top: 13.5%;
+  left: 30.3%;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  color: #9A3412;
+  background: rgba(255, 251, 235, 0.94);
+  border: 1px solid #F59E0B;
+  border-left: 3px solid #D97706;
+  padding: 2px 6px;
+  border-radius: var(--radius-sharp);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.s04-temp-band {
+  position: absolute;
+  left: 12.2%;
+  width: 77.9%;
+  top: 48.4%;
+  height: 36.1%;
+  background: rgba(224, 90, 0, 0.16);
+  border-top: 1.5px solid rgba(224, 90, 0, 0.82);
+  border-bottom: 1.5px solid rgba(224, 90, 0, 0.82);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  transition: top 0.28s ease, height 0.28s ease, opacity 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.s04-temp-band.is-visible {
+  opacity: 1;
+}
+
+.s04-temp-band.is-green {
+  background: rgba(21, 128, 61, 0.16);
+  border-color: rgba(21, 128, 61, 0.85);
+}
+
+.s04-temp-band__lbl {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #9A3412;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(224, 90, 0, 0.45);
+  padding: 1px 6px;
+  border-radius: var(--radius-sharp);
+  white-space: nowrap;
+}
+
+.s04-temp-band.is-green .s04-temp-band__lbl {
+  color: var(--eng-green);
+  border-color: rgba(21, 128, 61, 0.5);
 }
 
 /* Slide 5: Top Horizontal 3-Stage Process Pipeline */
@@ -1720,11 +1821,13 @@ body {
 
 /* Slide 9: Top-half zoom crop for DP04/DP11 profilometry + explanatory note */
 .s09-strain-crop-wrap {
-  width: 100%;
-  flex: 1 1 auto;
+  align-self: center;
+  width: auto;
+  max-width: 100%;
+  flex: 1 1 0%;
   min-height: 0;
-  aspect-ratio: 778 / 296;
-  max-height: 225px;
+  aspect-ratio: 778 / 293;
+  max-height: 245px;
   overflow: hidden;
   background: #FFFFFF;
   display: flex;
@@ -1740,6 +1843,20 @@ body {
   object-fit: cover;
   object-position: top center;
   display: block;
+}
+
+.s09-xaxis-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 3px 6px;
+  border-top: 1px solid #CBD5E1;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #334155;
+  text-align: center;
+  flex-shrink: 0;
 }
 
 .s09-strain-note {
@@ -1766,16 +1883,20 @@ body {
 }
 
 .slide[data-slide="9"] .bullet-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   flex: 1 1 auto;
   height: 100%;
-  gap: 9px;
+  gap: 11px;
+  margin: 0;
 }
 
 .slide[data-slide="9"] .bullet-list li {
   flex: 1 1 0;
-  padding: 9px 13px;
+  padding: 11px 14px;
   font-size: 13.8px;
-  line-height: 1.36;
+  line-height: 1.38;
 }
 
 .fig-legend-list {
@@ -1976,25 +2097,6 @@ body {
   box-shadow: var(--plate-shadow);
 }
 
-.slide[data-slide="9"] .text-col {
-  height: 100%;
-}
-
-.slide[data-slide="9"] .bullet-list {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  height: 100%;
-  margin: 0;
-}
-
-.slide[data-slide="9"] .bullet-list li {
-  flex: 1 1 0;
-  height: auto;
-  padding: 14px 16px;
-}
-
 .col-panel .bullet-list {
   justify-content: space-evenly;
   gap: 10px;
@@ -2160,7 +2262,7 @@ body {
   border: 1px solid var(--border-light);
   border-top: 3px solid var(--accent-blue);
   box-shadow: var(--plate-shadow);
-  padding: 14px 18px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -2171,8 +2273,8 @@ body {
 }
 
 .ref-card__head {
-  padding-bottom: 10px;
-  margin-bottom: 10px;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -2187,7 +2289,7 @@ body {
 }
 
 .ref-card--lit .ref-card__eyebrow {
-  color: var(--accent-orange);
+  color: var(--sodium-alert);
 }
 
 .ref-card__head h3 {
@@ -2203,7 +2305,7 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-rows: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   flex: 1;
   min-height: 0;
 }
@@ -2215,9 +2317,9 @@ body {
   align-items: center;
   padding: 2px 0;
   border-bottom: 1px solid var(--border-hair);
-  font-size: 12.7px;
-  line-height: 1.4;
-  color: var(--text-dark);
+  font-size: 11.8px;
+  line-height: 1.32;
+  color: var(--text-slate);
 }
 
 .ref-item:last-child {
@@ -2244,7 +2346,7 @@ body {
 }
 
 .ref-card--lit .ref-num {
-  color: var(--accent-orange);
+  color: var(--sodium-alert);
 }
 
 .ref-slide-tag {
@@ -2367,7 +2469,18 @@ body {
 .slide-footer__logo.is-missing img { display: none; }
 .slide-footer__logo.is-missing .slide-footer__logo-fallback { display: inline-block; }
 
-.slide-footer__right { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: #FBBF24; }
+.slide-footer__right {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #FBBF24;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.slide-footer__right:hover {
+  color: #FFFFFF;
+}
 
 /* Interactive Laser Pointer */
 .deck-laser {
@@ -2830,6 +2943,53 @@ body.laser-active {
   transform: translateY(0);
 }
 
+/* 10-Min Presenter Timer HUD (T / Shift+T) */
+.deck-timer {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 2400;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: rgba(11, 37, 69, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  border-left: 3px solid #38BDF8;
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #F8FAFC;
+  box-shadow: 0 10px 26px rgba(3, 10, 24, 0.48);
+  user-select: none;
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+}
+
+.deck-timer.is-open {
+  display: inline-flex;
+}
+
+.deck-timer.is-paused {
+  opacity: 0.72;
+}
+
+.deck-timer.is-warn {
+  background: rgba(120, 53, 15, 0.92);
+  border-color: rgba(251, 191, 36, 0.55);
+  border-left-color: #F59E0B;
+  color: #FEF3C7;
+}
+
+.deck-timer.is-over {
+  background: rgba(127, 29, 29, 0.94);
+  border-color: rgba(248, 113, 113, 0.65);
+  border-left-color: #EF4444;
+  color: #FEE2E2;
+}
+
 .deck-notes {
   position: fixed;
   right: 20px;
@@ -2962,12 +3122,14 @@ html.export-pdf .slide:last-child { page-break-after: auto; break-after: auto; }
 html.export-pdf * {
   opacity: 1 !important;
   clip-path: none !important;
-  transform: none !important;
   transition: none !important;
   animation: none !important;
   box-shadow: none !important;
   filter: none !important;
   stroke-dashoffset: 0 !important;
+}
+html.export-pdf *:not(svg):not(svg *) {
+  transform: none !important;
 }
 html.export-pdf [data-step],
 html.export-pdf [data-step].is-step-hidden {
@@ -2987,6 +3149,10 @@ html.export-pdf .prop-compare-svg .bar-fill {
 html.export-pdf .weld-crop-wrap img { clip-path: inset(6px 0 0 6px) !important; }
 html.export-pdf .cover-hex-grid { opacity: 0.36 !important; }
 html.export-pdf .cover-hex-grid .hex-cell { fill-opacity: 0 !important; }
+html.export-pdf .closing-hex-watermark { display: block !important; opacity: 0.28 !important; }
+html.export-pdf .closing-hex-watermark .closing-glow-circle { display: none !important; }
+html.export-pdf .s04-temp-band,
+html.export-pdf .deck-timer,
 html.export-pdf .figure-card__stage::after,
 html.export-pdf .slide-header__trace,
 html.export-pdf .footer-step-dots,
@@ -2997,7 +3163,6 @@ html.export-pdf .shimmer-beam,
 html.export-pdf .stage-ambient-glow,
 html.export-pdf .cover-core-pulse,
 html.export-pdf .s12-bridge-pulse,
-html.export-pdf .closing-hex-watermark,
 html.export-pdf .deck-overview,
 html.export-pdf .deck-lightbox,
 html.export-pdf .deck-shortcuts,
@@ -3039,12 +3204,14 @@ html.export-pdf .deck-laser { display: none !important; }
   * {
     opacity: 1 !important;
     clip-path: none !important;
-    transform: none !important;
     transition: none !important;
     animation: none !important;
     box-shadow: none !important;
     filter: none !important;
     stroke-dashoffset: 0 !important;
+  }
+  *:not(svg):not(svg *) {
+    transform: none !important;
   }
   [data-step],
   [data-step].is-step-hidden {
@@ -3064,6 +3231,10 @@ html.export-pdf .deck-laser { display: none !important; }
   .weld-crop-wrap img { clip-path: inset(6px 0 0 6px) !important; }
   .cover-hex-grid { opacity: 0.36 !important; }
   .cover-hex-grid .hex-cell { fill-opacity: 0 !important; }
+  .closing-hex-watermark { display: block !important; opacity: 0.28 !important; }
+  .closing-hex-watermark .closing-glow-circle { display: none !important; }
+  .s04-temp-band,
+  .deck-timer,
   .figure-card__stage::after,
   .slide-header__trace,
   .footer-step-dots,
@@ -3074,7 +3245,6 @@ html.export-pdf .deck-laser { display: none !important; }
   .stage-ambient-glow,
   .cover-core-pulse,
   .s12-bridge-pulse,
-  .closing-hex-watermark,
   .deck-overview,
   .deck-lightbox,
   .deck-shortcuts,
