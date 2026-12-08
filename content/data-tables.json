@@ -32,7 +32,7 @@
   },
   "u10zr_vs_mox": {
     "u10zr": {
-      "as_cast_density_g_cm3": "16.0-16.2 (20 C); 15.5 (650 C)",
+      "as_cast_density_g_cm3": "15.5-16.0 (TD ~16.0 at 20 C; 15.5 at 650 C)",
       "heavy_metal_density_g_cm3": "~14.4 theoretical (~10.8 smeared at 75% SD; +48% as-cast / ~+30% in-pin vs MOX)",
       "thermal_conductivity_W_mK": "~32 (fresh/as-cast at 650 C)",
       "cp_650C_J_kgK": 248,
@@ -46,7 +46,7 @@
       }
     },
     "mox": {
-      "density_g_cm3": "~10.9 (100% TD; ~9.7 g_HM/cm3)",
+      "density_g_cm3": "~11.0 (100% TD; ~9.7 g_HM/cm3)",
       "thermal_conductivity_W_mK": "~2-4"
     }
   },
@@ -97,7 +97,7 @@
     {
       "concept": "U-10Zr (Na) / HT9 (Stage 1A / Launch)",
       "advantages": "<2% swelling at 200 dpa; 1,262-pin NRC database; high thermal cond. (k_th)",
-      "disadvantages": "High-burnup FCCI wastage; reactive RCRA Na-bond waste",
+      "disadvantages": "High-burnup FCCI wastage; RCRA-regulated pyrophoric Na waste",
       "limiting_factors": "Creep >650 C; U-Fe eutectic (725 C)"
     },
     {
@@ -107,15 +107,15 @@
       "limiting_factors": "HT9 thermal creep >650 C; liner bonding QA"
     },
     {
-      "concept": "Annular U-10Zr (He, Pd/Sn) / 9Cr-ODS (Stage 2 Target)",
+      "concept": "Annular U-10Zr (He, Pd/Sn) / Barrier + 9Cr-ODS (Stage 2 Target)",
       "advantages": "No RCRA Na waste; creep to ~700 C; low alpha' risk",
-      "disadvantages": "Lower gap k_He; costly powder-metallurgy (PM/MA) tubing; low TRL",
+      "disadvantages": "Lower gap k_He; lower HM loading (55% SD); costly PM/MA tubing; low TRL",
       "limiting_factors": "PRW weld qual.; He-gap QA; ~25 C U-Fe eutectic margin"
     },
     {
       "concept": "MOX / 15-15Ti (Benchmark)",
       "advantages": "Mature oxide/LWR fabrication & European LFR/SFR heritage",
-      "disadvantages": "8-10x lower k_th; lower fissile density; no Na-bond synergy",
+      "disadvantages": "8-10x lower k_th; lower HM density; no Na-bond synergy",
       "limiting_factors": "Centerline T margin; 15-15Ti swelling >120 dpa"
     }
   ]

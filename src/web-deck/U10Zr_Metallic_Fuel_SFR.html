@@ -146,7 +146,7 @@
               <div class="mandate-tile mandate-tile--green">
                 <div class="mandate-tile__eyebrow">Why Metallic Fuel</div>
                 <div class="mandate-tile__kpi"><span data-count-to="14.4" data-count-decimals="1" data-count-prefix="~">~14.4</span> g<sub>HM</sub>/cm&sup3;</div>
-                <div class="mandate-tile__desc">As-cast theoretical HM density (+48% vs MOX ~9.7; ~10.8 smeared at 75% SD, ~+30% in-pin); axial expansion &amp; low stored heat drive passive feedback.</div>
+                <div class="mandate-tile__desc">Theoretical HM density (+48% vs MOX ~9.7; ~10.8 smeared at 75% SD, ~+30% in-pin); axial expansion &amp; low stored heat (small Doppler swing) enable passive safety.</div>
               </div>
               <div class="mandate-tile mandate-tile--amber">
                 <div class="mandate-tile__eyebrow">Core Operating Envelope</div>
@@ -259,7 +259,7 @@
                     <line class="s03-leader" x1="166" y1="181" x2="166" y2="154" stroke="#334155" stroke-width="1.2" marker-end="url(#s03-arrowDark)"/>
                     <text x="166" y="196" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">HT9 Cladding Tube</text>
                     <path class="s03-leader" d="M390,181 L390,169 L275,169 L275,132" fill="none" stroke="#D97706" stroke-width="1.4" marker-end="url(#s03-arrowDark)"/>
-                    <text x="390" y="196" font-size="11" font-weight="700" fill="#C2410C" text-anchor="middle">Liquid Na Bond (75% smeared density)</text>
+                    <text x="390" y="196" font-size="10.8" font-weight="700" fill="#C2410C" text-anchor="middle">Liquid Na Bond (25% gap → 75% fuel SD)</text>
                   </g>
                   <line x1="28" y1="226" x2="612" y2="226" stroke="#E2E8F0" stroke-width="1.5"/>
                   <text x="28" y="256" font-size="13" font-weight="700" fill="#003B73" letter-spacing="0.3">RADIAL CROSS-SECTION (NUREG/CR-7305 REFERENCE)</text>
@@ -288,7 +288,7 @@
                     <line class="s03-leader" x1="278.5" y1="366" x2="340" y2="368" stroke="#D97706" stroke-width="1.4"/>
                     <circle cx="278.5" cy="366" r="2.5" fill="#D97706"/>
                     <rect x="340" y="350" width="272" height="36" rx="2" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
-                    <text x="352" y="372" font-size="11.5" font-weight="700" fill="#C2410C">Liquid Na Bond: 75% smeared density</text>
+                    <text x="352" y="372" font-size="11" font-weight="700" fill="#C2410C">Liquid Na Bond: 25% gap → 75% fuel SD</text>
                     <line class="s03-leader" x1="284" y1="396" x2="340" y2="424" stroke="#334155" stroke-width="1.4"/>
                     <circle cx="284" cy="396" r="2.5" fill="#334155"/>
                     <rect x="340" y="402" width="272" height="46" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
@@ -436,17 +436,17 @@
                   <!-- Group 2: Theoretical & Heavy-Metal Density (g/cm³) -->
                   <g class="prop-bar-group">
                     <text x="14" y="98" font-size="11.5" font-weight="700" fill="#0B2545">Bulk &amp; Heavy-Metal Density (g/cm&#179;)</text>
-                    <text x="466" y="98" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="end">16.0 vs 10.9 (+48% HM)</text>
+                    <text x="466" y="98" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="end">16.0 vs 11.0 (+48% HM)</text>
 
-                    <!-- Bar 3: U-10Zr (15.5-16.2 -> 100%) -->
+                    <!-- Bar 3: U-10Zr (15.5-16.0 -> 100%) -->
                     <rect x="14" y="105" width="452" height="20" rx="2" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
                     <rect class="bar-fill" x="14" y="105" width="452" height="20" rx="2" fill="url(#s04-barGrad)"/>
-                    <text x="24" y="119" font-size="10.2" font-weight="700" fill="#FFFFFF">U-10Zr (as-cast): 15.5&#8211;16.2 (~14.4 g<tspan dy="2" font-size="7.5">HM</tspan><tspan dy="-2">/cm&#179;)</tspan></text>
+                    <text x="24" y="119" font-size="10" font-weight="700" fill="#FFFFFF">U-10Zr: 15.5&#8211;16.0 g/cm&#179; (TD ~16.0; ~14.4 g<tspan dy="2" font-size="7.4">HM</tspan><tspan dy="-2">/cm&#179;)</tspan></text>
 
-                    <!-- Bar 4: MOX (~10.9 -> 68%) -->
+                    <!-- Bar 4: MOX (~11.0 -> 69%) -->
                     <rect x="14" y="128" width="452" height="20" rx="2" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
-                    <rect class="bar-fill" x="14" y="128" width="307" height="20" rx="2" fill="#475569"/>
-                    <text x="24" y="142" font-size="10.2" font-weight="700" fill="#FFFFFF">MOX (100% TD): ~10.9 (~9.7 g<tspan dy="2" font-size="7.5">HM</tspan><tspan dy="-2">/cm&#179;)</tspan></text>
+                    <rect class="bar-fill" x="14" y="128" width="311" height="20" rx="2" fill="#475569"/>
+                    <text x="24" y="142" font-size="10" font-weight="700" fill="#FFFFFF">MOX (100% TD): ~11.0 (~9.7 g<tspan dy="2" font-size="7.4">HM</tspan><tspan dy="-2">/cm&#179;)</tspan></text>
                   </g>
                 </svg>
 
@@ -746,7 +746,7 @@
               </div>
               <div class="chain-card chain-card--amber" data-step="1">
                 <div class="chain-card__tag">02 &bull; Structural Degradation</div>
-                <div class="chain-card__body"><strong>Cladding Wastage:</strong> Fe/Cr depletion from the cladding leaves a weak, thinned load-bearing wall (limiting lifetime at T &gt; 600 &deg;C).</div>
+                <div class="chain-card__body"><strong>Cladding Wastage:</strong> Fe depletion, Ln ingress &amp; brittle &sigma;-FeCr precipitation thin the load-bearing HT9 wall (limiting life at T &gt; 600 &deg;C).</div>
               </div>
               <div class="chain-card chain-card--critical" data-step="2">
                 <div class="chain-card__tag">03 &bull; Transient Breach</div>
@@ -772,7 +772,7 @@
                     </div>
                     <div class="fig-mini-box fig-mini-box--amber">
                       <strong>FCCI CD (Cladding Degradation)</strong>
-                      Fe/Cr-depleted cladding interaction zone with reduced strength.
+                      Fe-depleted, Cr-enriched zone with Ln ingress &amp; brittle &sigma;-FeCr.
                     </div>
                     <div class="fig-mini-box fig-mini-box--crimson">
                       <strong>FCCI FP (Fission Product Layer)</strong>
@@ -873,7 +873,7 @@
                     <span class="figure-placeholder__hint">Charpy &Delta;DBTT curves of FFTF-irradiated HT9 vs T91 (ORNL/TM-2004/176, Fig. 4).</span>
                   </div>
                 </div>
-                <figcaption class="figure-card__caption">Charpy impact transition shift of FFTF-irradiated HT9 (12Cr-1MoVW), Klueh, ORNL/TM-2004/176 (2005).</figcaption>
+                <figcaption class="figure-card__caption">Charpy impact transition shift of FFTF-irradiated HT9 (12Cr-1MoVW), Klueh, ORNL/TM-2004/176 (2004).</figcaption>
               </figure>
 
               <figure class="figure-card">
@@ -991,7 +991,7 @@
             <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
             <span class="slide-header__section">Legacy Irradiation Database (EBR-II &amp; FFTF)</span>
           </div>
-          <p class="slide-header__takeaway">1,262 U-10Zr/HT9 pins tested up to 14&ndash;20 at% burnup prove steady-state reliability</p>
+          <p class="slide-header__takeaway">1,262 U-10Zr/HT9 pins (up to 14&ndash;20 at%) establish steady-state qualification basis</p>
         </header>
 
         <div class="slide-body">
@@ -1342,7 +1342,7 @@
                   <span class="badge badge--blue">Stage 1A / Launch</span>
                 </td>
                 <td>&lt;2% swelling at 200 dpa; <strong>1,262-pin NRC database</strong>; high thermal cond. (k<sub>th</sub>)</td>
-                <td>High-burnup FCCI wastage; reactive RCRA Na-bond waste</td>
+                <td>High-burnup FCCI wastage; RCRA-regulated pyrophoric Na waste</td>
                 <td><span class="hl-amber">Creep &gt;650 &deg;C</span>; <span class="hl-amber">U&ndash;Fe eutectic (725 &deg;C)</span></td>
               </tr>
               <tr class="row-stage1">
@@ -1357,10 +1357,11 @@
               <tr class="row-target">
                 <td>
                   <span class="code-chip">Annular U-10Zr (He, Pd/Sn)</span><br />
-                  <span class="code-chip" style="margin-top:2px;display:inline-block;">/ 9Cr-ODS</span> <span class="badge badge--green">Stage 2 Target</span>
+                  <span class="code-chip" style="margin-top:2px;display:inline-block;">/ Barrier + 9Cr-ODS</span><br />
+                  <span class="badge badge--green" style="margin-top:3px;">Stage 2 Target</span>
                 </td>
                 <td>No RCRA Na waste; creep to ~700 &deg;C; low &alpha;&prime; risk</td>
-                <td>Lower gap <span style="white-space:nowrap;">k<sub>He</sub>;</span> costly powder-metallurgy (PM/MA) tubing; low TRL</td>
+                <td>Lower gap <span style="white-space:nowrap;">k<sub>He</sub>;</span> lower HM loading (55% SD); costly PM/MA tubing; low TRL</td>
                 <td><strong>PRW weld</strong> qual.; He-gap QA; <span class="hl-amber">~25 &deg;C eutectic margin</span></td>
               </tr>
               <tr>
@@ -1369,7 +1370,7 @@
                   <span class="badge badge--slate">External Benchmark</span>
                 </td>
                 <td>Mature oxide/LWR fabrication &amp; European LFR/SFR heritage</td>
-                <td>8&ndash;10&times; lower k<sub>th</sub>; lower fissile density; no Na-bond synergy</td>
+                <td>8&ndash;10&times; lower k<sub>th</sub>; lower HM density; no Na-bond synergy</td>
                 <td>Centerline T margin; 15-15Ti swelling &gt;120 dpa</td>
               </tr>
             </tbody>
@@ -1437,8 +1438,8 @@
                     <line class="s12-bridge-line" x1="380" y1="161" x2="380" y2="235" stroke="#003B73" stroke-width="2.4" marker-end="url(#s12-stageArrow)"/>
                     <circle class="s12-bridge-pulse" cx="180" cy="164" r="3.6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1" opacity="0"/>
                     <circle class="s12-bridge-pulse" cx="380" cy="164" r="3.6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1" opacity="0"/>
-                    <rect class="s12-bridge-pill" x="48" y="184" width="464" height="32" rx="2" fill="#FFF7ED" stroke="#D97706" stroke-width="1.6"/>
-                    <text x="280" y="204" font-size="10.5" font-weight="700" fill="#C2410C" text-anchor="middle">R&amp;D Bridge: Barrier Qual. &bull; Solid-State PRW Welds &bull; He-Gap QA &bull; TREAT Tests</text>
+                    <rect class="s12-bridge-pill" x="44" y="184" width="472" height="32" rx="2" fill="#FFF7ED" stroke="#D97706" stroke-width="1.6"/>
+                    <text x="280" y="204" font-size="10.4" font-weight="700" fill="#C2410C" text-anchor="middle">R&amp;D Bridge: Barrier Qual. &bull; Solid-State PRW Welds &bull; He-Gap QA &bull; TREAT (INL)</text>
                   </g>
                   <g class="s12-block s12-stage2" data-stage="2" data-step="1" style="cursor:pointer;">
                     <rect x="20" y="242" width="520" height="150" rx="2" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
@@ -1447,14 +1448,14 @@
                     <text x="36" y="265" font-size="13.5" font-weight="700" fill="#FFFFFF">STAGE 2 — Next-Gen Core Optimization</text>
                     <rect x="396" y="249" width="130" height="22" rx="2" fill="#0B2545"/>
                     <text x="461" y="264" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">HIGH-T / Na-FREE</text>
-                    <text x="36" y="302" font-size="13.5" font-weight="700" fill="#0B2545">Annular U-10Zr (He-bonded) + Pd/Sn / 9Cr-ODS</text>
+                    <text x="36" y="302" font-size="13" font-weight="700" fill="#0B2545">Annular U-10Zr (He, Pd/Sn) / Barrier + 9Cr-ODS</text>
                     <rect x="36" y="318" width="136" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
                     <text x="104" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">Cladding ~700 °C</text>
                     <rect x="184" y="318" width="144" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
                     <text x="256" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">&gt;15 at% Burnup</text>
                     <rect x="340" y="318" width="184" height="26" rx="2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
                     <text x="432" y="335" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="middle">Zero RCRA Na Waste</text>
-                    <text x="36" y="368" font-size="10.5" font-weight="600" fill="#475569">55% SD inward relief &bull; 1–3 nm Y–Ti–O Orowan pinning &bull; PdLn/Sn–Ln FCCI traps</text>
+                    <text x="36" y="368" font-size="10.2" font-weight="600" fill="#475569">55% SD inward relief &bull; 1–3 nm Y–Ti–O pinning &bull; PdLn/Sn–Ln + ID barrier vs 725 °C U–Fe</text>
                   </g>
                 </svg>
               </div>
@@ -1464,15 +1465,15 @@
             <div class="decision-stack-3">
               <div class="decision-box" data-stage="1">
                 <h4>R&amp;D PROPOSAL 01 &bull; ALD/CVD Duplex Inner Barrier</h4>
-                <p>Because PVD is line-of-sight limited in narrow tubes (ID 5.7 mm, L/D &gt; 150), deposit a compliant electroplated/CVD Cr or CVD V/Zr interlayer for FCMI creep strain, paired with a nanometric ALD ceramic barrier (Y<sub>2</sub>O<sub>3</sub> or TiN) to block both Ln wastage and 725 &deg;C U&ndash;Fe liquefaction.</p>
+                <p>With PVD line-of-sight limited (ID 5.7 mm, L/D &gt; 150), deposit an ALD ceramic barrier (Y<sub>2</sub>O<sub>3</sub>/TiN) on cladding, shielded fuel-side by &ge;20 &mu;m compliant electroplated/CVD Cr or CVD V/Zr (&gt;7&ndash;10 &mu;m fission-recoil range) to block Ln wastage &amp; 725 &deg;C U&ndash;Fe liquefaction.</p>
               </div>
               <div class="decision-box decision-box--green" data-stage="2" data-step="1">
                 <h4>R&amp;D PROPOSAL 02 &bull; Recycled-Pd Doping in Annular Fuel</h4>
-                <p>Recycle noble fission-product Pd recovered from EBR-II electrorefining (~1&ndash;4 wt% Pd, scaled to burnup; modest fast-spectrum neutronic impact) inside an annular He-bonded slug: traps lanthanides as stable PdLn / Pd<sub>4</sub>Ln<sub>3</sub> intermetallics while eliminating RCRA-reactive Na-bond waste.</p>
+                <p>Recycle noble fission-product Pd recovered from EBR-II electrorefining (~1&ndash;4 wt% Pd, scaled to burnup; modest fast-spectrum neutronic impact) inside an annular He-bonded slug: traps lanthanides as stable PdLn / Pd<sub>4</sub>Ln<sub>3</sub> intermetallics while eliminating RCRA-regulated pyrophoric Na waste.</p>
               </div>
               <div class="decision-box decision-box--amber" data-step="2">
                 <h4>KEY BOTTLENECKS &bull; Eutectic Margin, Joining &amp; Scale-Up</h4>
-                <p>Operating 9Cr-ODS near ~700 &deg;C leaves only a <span class="hl-amber">~25 &deg;C margin</span> to the ~725 &deg;C U&ndash;Fe eutectic in transients; fusion welding coarsens Y&ndash;Ti&ndash;O nano-oxides, requiring qualified solid-state <strong>PRW</strong> end-caps, lower PM/MA tubing cost, tight He-gap QA, and TREAT transient tests.</p>
+                <p>Operating 9Cr-ODS near ~700 &deg;C leaves only a <span class="hl-amber">~25 &deg;C margin</span> to ~725 &deg;C U&ndash;Fe eutectic (retaining ID barrier); fusion welding coarsens Y&ndash;Ti&ndash;O nano-oxides, requiring qualified solid-state <strong>PRW</strong> end-caps, lower PM/MA tubing cost, tight He-gap QA, and TREAT (INL) transient tests.</p>
               </div>
             </div>
           </div>
@@ -1533,7 +1534,7 @@
                 </li>
                 <li class="ref-item">
                   <span class="ref-num">[6]</span>
-                  <div class="ref-text"><strong>Klueh (2005; 2018)</strong> &mdash; <a class="ref-link" href="https://www.osti.gov/biblio/885938" target="_blank" rel="noopener"><em>Elevated-Temp. F/M Steels</em>, <strong>ORNL/TM-2004/176</strong> &nearr;</a>; <a class="ref-link" href="https://doi.org/10.1080/14786435.2018.1497307" target="_blank" rel="noopener"><em>Analysis of swelling behaviour of F/M steels</em>, <em>Phil. Mag.</em> 98, 2618&ndash;2636 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="8" role="button" tabindex="0" title="Jump to Slide 8">S08</span></div>
+                  <div class="ref-text"><strong>Klueh (2004; 2018)</strong> &mdash; <a class="ref-link" href="https://www.osti.gov/biblio/885938" target="_blank" rel="noopener"><em>Elevated-Temp. F/M Steels</em>, <strong>ORNL/TM-2004/176</strong> &nearr;</a>; <a class="ref-link" href="https://doi.org/10.1080/14786435.2018.1497307" target="_blank" rel="noopener"><em>Analysis of swelling behaviour of F/M steels</em>, <em>Phil. Mag.</em> 98, 2618&ndash;2636 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="8" role="button" tabindex="0" title="Jump to Slide 8">S08</span></div>
                 </li>
                 <li class="ref-item">
                   <span class="ref-num">[7]</span>
@@ -1578,11 +1579,11 @@
                 </li>
                 <li class="ref-item">
                   <span class="ref-num">[15]</span>
-                  <div class="ref-text"><strong>Xie, Zhang, Benson et al. (2018)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.pnucene.2018.08.019" target="_blank" rel="noopener"><em>Lanthanide migration &amp; immobilization</em>, <em>Prog. Nucl. Energy</em> 109, 233&ndash;238 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="10" role="button" tabindex="0" title="Jump to Slide 10">S10&ndash;11</span><span class="ref-slide-tag" data-jump-slide="12" role="button" tabindex="0" title="Jump to Slide 12">S12</span></div>
+                  <div class="ref-text"><strong>Xie et al. (2018)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.pnucene.2018.08.019" target="_blank" rel="noopener"><em>Lanthanide migration &amp; immobilization</em>, <em>Prog. Nucl. Energy</em> 109, 233&ndash;238&nbsp;&nearr;</a> <span class="ref-slide-tag" data-jump-slide="10" role="button" tabindex="0" title="Jump to Slide 10">S10&ndash;12</span></div>
                 </li>
                 <li class="ref-item">
                   <span class="ref-num">[16]</span>
-                  <div class="ref-text"><strong>Seki et al. (2004)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2004.04.172" target="_blank" rel="noopener"><em>Pressurized Resistance Welding in 9Cr-ODS steels</em>, <em>J. Nucl. Mater.</em> 329&ndash;333, 1534&ndash;1538 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="5" role="button" tabindex="0" title="Jump to Slide 5">S05</span><span class="ref-slide-tag" data-jump-slide="10" role="button" tabindex="0" title="Jump to Slide 10">S10</span><span class="ref-slide-tag" data-jump-slide="11" role="button" tabindex="0" title="Jump to Slide 11">S11</span><span class="ref-slide-tag" data-jump-slide="12" role="button" tabindex="0" title="Jump to Slide 12">S12</span></div>
+                  <div class="ref-text"><strong>Seki et al. (2004)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2004.04.172" target="_blank" rel="noopener"><em>Pressurized Resistance Welding in 9Cr-ODS steels</em>, <em>J. Nucl. Mater.</em> 329&ndash;333, 1534&ndash;1538 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="5" role="button" tabindex="0" title="Jump to Slide 5">S05</span><span class="ref-slide-tag" data-jump-slide="10" role="button" tabindex="0" title="Jump to Slide 10">S10&ndash;12</span></div>
                 </li>
               </ol>
             </div>
