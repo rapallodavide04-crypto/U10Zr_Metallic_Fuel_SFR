@@ -9,7 +9,7 @@
     slide1CorePulse: true,      // Slide 1 core glow breath + ripple ring
     slide1HexChargeCycle: true, // Slide 1 hex lattice gradual charge -> peak -> fast discharge cycle
     slide4PhaseWave: false,     // Slide 4 temperature wave across phase nodes
-    slide6StepWave: true,       // Slide 6 A -> B -> C -> D badge pulse wave
+    slide6StepWave: true,       // Slide 6 01 -> 02 -> 03 -> 04 badge pulse wave
     slide7Thermal: true,        // Slide 7 ~725 C eutectic thermal pulse
     slide8Emerald: true,        // Slide 8 HT9 window emerald pulse
     slide10MicroLoops: true,    // Slide 10 slow physics loops inside 4 micro-SVGs
@@ -759,7 +759,7 @@
       return;
     }
 
-    // Slide 6: SEM/EDS Wipe Left + Legend Rows + Optional Step-Build A -> B -> C -> D
+    // Slide 6: SEM/EDS Wipe Left + Legend Rows + Optional Step-Build 01 -> 02 -> 03 -> 04
     if (slideNum === 6) {
       const fig = slide.querySelector(".figure-card");
       const legendRows = slide.querySelectorAll(".fig-legend-row");

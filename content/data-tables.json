@@ -33,8 +33,8 @@
   "u10zr_vs_mox": {
     "u10zr": {
       "as_cast_density_g_cm3": "16.0-16.2 (20 C); 15.5 (650 C)",
-      "heavy_metal_density_g_cm3": "~14.4 (~48-50% higher than UO2/MOX ~9.7)",
-      "thermal_conductivity_W_mK": "~32",
+      "heavy_metal_density_g_cm3": "~14.4 theoretical (~10.8 smeared at 75% SD; +48% as-cast / ~+30% in-pin vs MOX)",
+      "thermal_conductivity_W_mK": "~32 (fresh/as-cast at 650 C)",
       "cp_650C_J_kgK": 248,
       "solidus_C": "~1248 (1521 K; >=1135 even in Zr-depleted zones vs 1135 pure U)",
       "liquidus_C": "~1355-1360",
@@ -68,21 +68,24 @@
     "total_us_metallic_pins": ">130000",
     "qualified_u10zr_ht9_rods": 1262,
     "ebr2_rods": 404,
+    "ebr2_experiments": 11,
     "fftf_rods": 858,
+    "fftf_experiments": 7,
     "proven_burnup_fftf_at_pct": "14.3 (FFTF MFF-3/5)",
-    "proven_burnup_ebr2_at_pct": ">17-20",
-    "zero_breach_envelope": "<=75% smear density, <17 at% BU, 370-615 C",
+    "proven_burnup_ebr2_at_pct": ">17-20 (~190-200 GWd/MTHM)",
+    "zero_breach_envelope": "<=75% smeared density, <17 at% BU, 370-615 C",
     "ebr2_x447_breached_pins": "DP70, DP75 (~10 at% BU, 660 C)",
     "ebr2_x447_unbreached_siblings": "DP04, DP11"
   },
   "advanced_mitigation": {
-    "annular_he_bonded_smear_pct": 55,
+    "annular_he_bonded_smeared_pct": 55,
     "annular_he_gap_um": "<25-50",
     "pd_dopant_wt_pct": "1-4 (scaled to burnup)",
     "pd_ln_intermetallics": "PdLn, Pd4Ln3",
-    "ods_9cr_composition": "Fe-9Cr-2W-0.2Ti-0.35Y2O3",
+    "ods_9cr_composition": "Fe-9Cr-0.13C-2W-0.2Ti-0.35Y2O3",
+    "ods_nano_oxide_type": "Y-Ti-O",
     "ods_nano_oxide_size_nm": "1-3",
-    "ods_creep_limit_C": "~700"
+    "ods_creep_limit_C": "~700 (~25 C margin to ~725 C U-Fe eutectic)"
   },
   "trade_off_table": [
     {
@@ -92,22 +95,22 @@
       "limiting_factors": "Void swelling (~10 at% BU cap)"
     },
     {
-      "concept": "U-10Zr (Na) / HT9 (Baseline)",
+      "concept": "U-10Zr (Na) / HT9 (Stage 1A / Launch)",
       "advantages": "<2% swelling at 200 dpa; 1,262-pin NRC database; high thermal cond. (k_th)",
-      "disadvantages": "High-burnup FCCI wastage; reactive Na-bond waste",
+      "disadvantages": "High-burnup FCCI wastage; reactive RCRA Na-bond waste",
       "limiting_factors": "Creep >650 C; U-Fe eutectic (725 C)"
     },
     {
-      "concept": "U-10Zr (Na + Barrier) / HT9 (Stage 1 Target)",
+      "concept": "U-10Zr (Na + Barrier) / HT9 (Stage 1B Upgrade)",
       "advantages": "Cuts FCCI wastage & extends burnup using qualified HT9 tube",
-      "disadvantages": "Extra fabrication/coating cost; unaddressed HT9 creep ceiling",
+      "disadvantages": "Extra coating cost; minor neutronic penalty; HT9 creep cap",
       "limiting_factors": "HT9 thermal creep >650 C; liner bonding QA"
     },
     {
-      "concept": "Annular U-10Zr (He) / 9Cr-ODS",
-      "advantages": "No reactive Na waste; creep to ~700 C; low alpha' risk",
-      "disadvantages": "Lower gap k_He; expensive PM/MA tubing; low TRL",
-      "limiting_factors": "PRW end-cap weld qual.; tight gap tolerances"
+      "concept": "Annular U-10Zr (He, Pd/Sn) / 9Cr-ODS (Stage 2 Target)",
+      "advantages": "No RCRA Na waste; creep to ~700 C; low alpha' risk",
+      "disadvantages": "Lower gap k_He; costly powder-metallurgy (PM/MA) tubing; low TRL",
+      "limiting_factors": "PRW weld qual.; He-gap QA; ~25 C U-Fe eutectic margin"
     },
     {
       "concept": "MOX / 15-15Ti (Benchmark)",
