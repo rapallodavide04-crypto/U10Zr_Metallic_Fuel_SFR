@@ -1,58 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" width="560" height="410" font-family="Inter, Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Two-Stage Deployment Roadmap">
   <defs>
-    <marker id="stageArrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+    <marker id="s12-stageArrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
       <path d="M0,1 L9,5 L0,9 Z" fill="#003B73"/>
     </marker>
   </defs>
-
-  <rect width="560" height="410" rx="8" fill="#FFFFFF"/>
-
-  <!-- STAGE 1 CARD -->
-  <rect x="20" y="16" width="520" height="145" rx="2" fill="#F8FAFC" stroke="#003B73" stroke-width="2"/>
-  <rect x="20" y="16" width="520" height="36" rx="2" fill="#003B73"/>
-  <rect x="20" y="40" width="520" height="12" fill="#003B73"/>
-  <text x="36" y="40" font-size="13.2" font-weight="700" fill="#FFFFFF">STAGE 1 — Near-Term Commercial (2027–2030)</text>
-  <rect x="394" y="23" width="132" height="22" rx="2" fill="#15803D"/>
-  <text x="460" y="38" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">AURORA LAUNCH → 1B</text>
-
-  <text x="36" y="76" font-size="12.6" font-weight="700" fill="#0B2545">1A Launch: U-10Zr (Na) / Bare HT9  →  1B Upgrade: + Zr/Cr Barrier</text>
-
-  <!-- Stage 1 Metrics Pills -->
-  <rect x="36" y="92" width="150" height="26" rx="2" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="111" y="109" font-size="11" font-weight="700" fill="#003B73" text-anchor="middle">1A: ≤620 °C • ~10 at%</text>
-
-  <rect x="194" y="92" width="162" height="26" rx="2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="275" y="109" font-size="11" font-weight="700" fill="#15803D" text-anchor="middle">1A: NUREG/CR-7305 Basis</text>
-
-  <rect x="364" y="92" width="160" height="26" rx="2" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-  <text x="444" y="109" font-size="11" font-weight="700" fill="#003B73" text-anchor="middle">1B: +Barrier → ~14 at%</text>
-
-  <text x="36" y="142" font-size="10.2" font-weight="600" fill="#475569">1A uses 1,262-pin bare-HT9 basis (75% SD, &lt;2% swelling); 1B adds barrier post-qual.</text>
-
-  <!-- TRANSITION BRIDGE -->
-  <line x1="280" y1="163" x2="280" y2="231" stroke="#003B73" stroke-width="3" marker-end="url(#stageArrow)"/>
-  <rect x="44" y="178" width="472" height="32" rx="2" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
-  <text x="280" y="198" font-size="10.4" font-weight="700" fill="#C2410C" text-anchor="middle">R&amp;D Bridge: Barrier Qual. • Solid-State PRW Welds • He-Gap QA • TREAT (INL)</text>
-
-  <!-- STAGE 2 CARD -->
-  <rect x="20" y="242" width="520" height="150" rx="2" fill="#F8FAFC" stroke="#D97706" stroke-width="2"/>
-  <rect x="20" y="242" width="520" height="36" rx="2" fill="#0B2545"/>
-  <rect x="20" y="266" width="520" height="12" fill="#0B2545"/>
-  <text x="36" y="266" font-size="14" font-weight="700" fill="#FFFFFF">STAGE 2 — Next-Gen Core Optimization</text>
-  <rect x="396" y="249" width="130" height="22" rx="2" fill="#D97706"/>
-  <text x="461" y="264" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">HIGH-T / Na-FREE</text>
-
-  <text x="36" y="302" font-size="13" font-weight="700" fill="#0B2545">Annular U-10Zr (He, Pd/Sn) / Barrier + 9Cr-ODS</text>
-
-  <!-- Stage 2 Metrics Pills -->
-  <rect x="36" y="318" width="136" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
-  <text x="104" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">Cladding ~700 °C</text>
-
-  <rect x="184" y="318" width="144" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
-  <text x="256" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">&gt;15 at% Burnup</text>
-
-  <rect x="340" y="318" width="184" height="26" rx="2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-  <text x="432" y="335" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="middle">Zero RCRA Na Waste</text>
-
-  <text x="36" y="368" font-size="10.2" font-weight="600" fill="#475569">55% SD inward relief • 1–3 nm Y–Ti–O pinning • PdLn/Sn–Ln + ID barrier vs 725 °C U–Fe</text>
+  <rect width="560" height="410" rx="2" fill="#FFFFFF"/>
+  <g>
+    <rect x="20" y="16" width="520" height="145" rx="2" fill="#F8FAFC" stroke="#003B73" stroke-width="2"/>
+    <rect x="20" y="16" width="520" height="36" rx="2" fill="#003B73"/>
+    <rect x="20" y="40" width="520" height="12" fill="#003B73"/>
+    <text x="36" y="39" font-size="13.2" font-weight="700" fill="#FFFFFF">STAGE 1 — Near-Term Commercial (2027–2030)</text>
+    <rect x="394" y="23" width="132" height="22" rx="2" fill="#15803D"/>
+    <text x="460" y="38" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">AURORA LAUNCH → 1B</text>
+    <text x="36" y="76" font-size="12.6" font-weight="700" fill="#0B2545">1A Launch: U-10Zr (Na) / Bare HT9  →  1B Upgrade: + Zr/Cr Barrier</text>
+    <rect x="36" y="92" width="150" height="26" rx="2" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="111" y="109" font-size="11" font-weight="700" fill="#003B73" text-anchor="middle">1A: ≤620 °C • ~10 at%</text>
+    <rect x="194" y="92" width="162" height="26" rx="2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="275" y="109" font-size="11" font-weight="700" fill="#15803D" text-anchor="middle">1A: NUREG/CR-7305 Basis</text>
+    <rect x="364" y="92" width="160" height="26" rx="2" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="444" y="109" font-size="11" font-weight="700" fill="#003B73" text-anchor="middle">1B: +Barrier → ~14 at%</text>
+    <text x="36" y="142" font-size="10.2" font-weight="600" fill="#475569">1A uses 1,262-pin bare-HT9 basis (75% SD, &lt;2% swelling); 1B adds barrier post-qual.</text>
+  </g>
+  <g>
+    <line x1="180" y1="161" x2="180" y2="235" stroke="#003B73" stroke-width="2.4" marker-end="url(#s12-stageArrow)"/>
+    <line x1="380" y1="161" x2="380" y2="235" stroke="#003B73" stroke-width="2.4" marker-end="url(#s12-stageArrow)"/>
+    <rect x="44" y="184" width="472" height="32" rx="2" fill="#FFF7ED" stroke="#D97706" stroke-width="1.6"/>
+    <text x="280" y="204" font-size="10.4" font-weight="700" fill="#C2410C" text-anchor="middle">R&amp;D Bridge: Barrier Qual. • Solid-State PRW Welds • He-Gap QA • TREAT (INL)</text>
+  </g>
+  <g>
+    <rect x="20" y="242" width="520" height="150" rx="2" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+    <rect x="20" y="242" width="520" height="36" rx="2" fill="#15803D"/>
+    <rect x="20" y="266" width="520" height="12" fill="#15803D"/>
+    <text x="36" y="265" font-size="13.5" font-weight="700" fill="#FFFFFF">STAGE 2 — Next-Gen Core Optimization</text>
+    <rect x="396" y="249" width="130" height="22" rx="2" fill="#0B2545"/>
+    <text x="461" y="264" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">HIGH-T / Na-FREE</text>
+    <text x="36" y="302" font-size="13" font-weight="700" fill="#0B2545">Annular U-10Zr (He, Pd/Sn) / Barrier + 9Cr-ODS</text>
+    <rect x="36" y="318" width="136" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="104" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">Cladding ~700 °C</text>
+    <rect x="184" y="318" width="144" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+    <text x="256" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">&gt;15 at% Burnup</text>
+    <rect x="340" y="318" width="184" height="26" rx="2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+    <text x="432" y="335" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="middle">Zero RCRA Na Waste</text>
+    <text x="36" y="368" font-size="10.2" font-weight="600" fill="#475569">55% SD inward relief • 1–3 nm Y–Ti–O pinning • PdLn/Sn–Ln + ID barrier vs 725 °C U–Fe</text>
+  </g>
 </svg>

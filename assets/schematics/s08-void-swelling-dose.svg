@@ -108,7 +108,7 @@
       <text x="367" y="233" font-size="10.2" font-weight="700" fill="#15803D">HT9 (12Cr BCC) &amp; 9–12Cr F/M</text>
       <text x="367" y="248" font-size="9.3" fill="#14532D">• Phénix (115–142 dpa): ≤ 0.5%</text>
       <text x="367" y="262" font-size="9.3" fill="#14532D">• FFTF duct (155 dpa): 0.3% (1.2% max)</text>
-      <text x="367" y="276" font-size="9.3" font-weight="600" fill="#15803D">• FFTF (200 dpa): ~0.3–0.9% (&lt; 2%)</text>
+      <text x="367" y="276" font-size="9.3" font-weight="600" fill="#15803D">• FFTF (200 dpa): ~0.3–0.9% (&lt;2% max)</text>
       <line x1="431.5" y1="294" x2="431.5" y2="316" stroke="#15803D" stroke-width="1.2"/>
     </g>
   </g>

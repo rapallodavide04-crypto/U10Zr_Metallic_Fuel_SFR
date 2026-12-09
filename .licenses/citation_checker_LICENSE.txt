@@ -1,0 +1,6 @@
+Citation Checker API Terms Notification
+Timestamp: 2026-12-09T19:17:06+01:00
+
+User notified of the terms of use for:
+- CrossRef REST API: https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/
+- OpenAlex API: https://help.openalex.org/

@@ -15,7 +15,7 @@
    - Scope: Reference U-10Zr/HT9 design envelope (Sec. 2.3: target burnup, linear power 40–55 kW/m, PICT limit 650 °C, radial strain ≤ 2%, FCCI, and transient eutectic penetration).
 3. **PNNL / NRC `PNNL-35642` (2024 / 2026 update)**
    - Wray & Geelhood, *"Degradation and Failure Phenomena of Advanced Reactor Fuel Concepts: Sodium-Cooled Fast Reactor Metallic Fuel"* (`OSTI ID: 3030076`, https://www.osti.gov/biblio/3030076)
-   - Scope: Degradation and failure mechanisms of U-10Zr/HT9 (FGR, swelling, FCCI, fabrication QA, Run-Beyond-Cladding-Breach, transients).
+   - Scope: Degradation and failure mechanisms of U-10Zr/HT9 (FGR, swelling, FCCI, Run-Beyond-Cladding-Breach, transients).
 4. **Crawford & Porter (2024)**
    - *"Applying U.S. metal fuel experience to new fuel designs for fast reactors"*, *Progress in Nuclear Energy* 171 (`INL/JOU-23-75646`)
    - PDF: https://www.osti.gov/servlets/purl/2328501
@@ -76,7 +76,7 @@
 | **Slide 2** | `assets/figures/s02-zinkle-was-3d.jpg` | Adapted from Was, Petti, Ukai & Zinkle (2019), *J. Nucl. Mater.* 527, 151837 (`10.1016/j.jnucmat.2019.151837`) |
 | **Slide 3** | Inline SVG + `assets/schematics/s03-fuel-pin-cross-section.svg` | Author's schematic based on reference parameters in USNRC `NUREG/CR-7305` (2023) Sec. 2.3 (75% smeared density in scale) |
 | **Slide 4** | `assets/figures/s04-u-zr-phase-diagram.webp` | U–Zr binary phase diagram, **Fig. 1** in Yao et al. (2023), *Front. Nucl. Eng.* 1, 1050262 (`10.3389/fnuen.2022.1050262`) |
-| **Slide 5** | Inline SVG + `assets/schematics/s05-fabrication-flow.svg` & `assets/figures/s05-fabrication-tig-weld.png` | Metallic fuel pin fabrication flow adapted from `NUREG/CR-7305` (2023) & `PNNL-35642` (2024); end-plug weld joint schematic **Fig. 3.4** in `IAEA-TECDOC-1689` (2013) |
+| **Slide 5** | Inline SVG + `assets/schematics/s05-fabrication-flow.svg` & `assets/figures/s05-fabrication-tig-weld.png` | Metallic fuel pin fabrication flow adapted from `NUREG/CR-7305` (2023) & `IAEA-TECDOC-1689` (2013); end-plug weld joint schematic **Fig. 3.4** in `IAEA-TECDOC-1689` (2013) |
 | **Slide 6** | `assets/figures/s06-swelling-zr-redistribution.webp` | **Fig. 11** in Yao et al. (2023), *Front. Nucl. Eng.* 1, 1050262 (`10.3389/fnuen.2022.1050262`): irradiated annular (He-bonded) U-10Zr (3.3% FIMA) cross-section & SEM-EDS maps (U, Zr, Si, Nd) |
 | **Slide 7** | `assets/figures/s07-fcci-ebr2-eds.png` | Optical metallograph of FCCI and CCCI wastage layers in EBR-II `X447/A` pin `DP04`, **Fig. 2-1** in Miao et al., `ANL/CFCT-21/19` (2021, `10.2172/1828881`) |
 | **Slide 8** | `assets/figures/s08-ht9-dbtt-swelling.png` & Inline SVG + `assets/schematics/s08-void-swelling-dose.svg` | Charpy impact transition shift of FFTF-irradiated HT9 (12Cr-1MoVW), Klueh, `ORNL/TM-2004/176` (2004); volumetric void swelling vs. dose (400–450 °C) compiled from Klueh (2018), Sencer et al. (2009) & `NUREG/CR-7305` (2023) |

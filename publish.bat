@@ -1,15 +1,47 @@
 @echo off
 setlocal EnableExtensions
 cd /d "%~dp0"
-chcp 65001 >nul
 
 echo ============================================================================
-echo  U-10Zr Metallic Fuel for SFRs — Build Standalone, Export PDF ^& Publish
+echo  U-10Zr Metallic Fuel for SFRs - Build Standalone, Export PDF ^& Publish
 echo ============================================================================
 echo.
 
+REM --- Rileva un interprete Python funzionante (evita l'alias Microsoft Store) ---
+set "PY_CMD="
+
+py -3 -c "import sys" >nul 2>&1
+if not errorlevel 1 (
+    set "PY_CMD=py -3"
+)
+
+if not defined PY_CMD (
+    if exist "%LOCALAPPDATA%\Python\bin\python.exe" (
+        "%LOCALAPPDATA%\Python\bin\python.exe" -c "import sys" >nul 2>&1
+        if not errorlevel 1 set PY_CMD="%LOCALAPPDATA%\Python\bin\python.exe"
+    )
+)
+
+if not defined PY_CMD (
+    python -c "import sys" >nul 2>&1
+    if not errorlevel 1 set "PY_CMD=python"
+)
+
+if not defined PY_CMD (
+    python3 -c "import sys" >nul 2>&1
+    if not errorlevel 1 set "PY_CMD=python3"
+)
+
+if not defined PY_CMD (
+    echo [ERRORE] Python non trovato nel sistema.
+    echo Verifica l'installazione di Python o gli alias in Impostazioni ^> App.
+    echo.
+    pause
+    exit /b 1
+)
+
 echo [1/2] Generazione bundle standalone offline e docs\index.html...
-python src\web-deck\build_standalone.py
+%PY_CMD% src\web-deck\build_standalone.py
 if errorlevel 1 (
     echo.
     echo [ERRORE] build_standalone.py ha restituito un errore. Operazione interrotta.
@@ -20,7 +52,7 @@ if errorlevel 1 (
 echo.
 
 echo [2/2] Esportazione PDF 14 slide (1280x720)...
-python src\web-deck\export_pdf.py
+%PY_CMD% src\web-deck\export_pdf.py
 if errorlevel 1 (
     echo.
     echo [ERRORE] export_pdf.py ha restituito un errore. Operazione interrotta.
@@ -36,9 +68,10 @@ echo ===========================================================================
 git status -s
 echo.
 
-set "CONFIRM="
-set /p "CONFIRM=Vuoi fare git add, commit e push su GitHub? [S/N]: "
-if /I not "%CONFIRM%"=="S" (
+set "COMMIT_MSG="
+set /p "COMMIT_MSG=Premi INVIO per push immediato (o scrivi messaggio / N per annullare): "
+
+if /I "%COMMIT_MSG%"=="N" (
     echo.
     echo Push annullato. Build e PDF locali aggiornati correttamente.
     echo.
@@ -46,28 +79,32 @@ if /I not "%CONFIRM%"=="S" (
     exit /b 0
 )
 
-echo.
-set "COMMIT_MSG="
-set /p "COMMIT_MSG=Messaggio di commit (Invio per default): "
 if not defined COMMIT_MSG (
     set "COMMIT_MSG=Update U-10Zr SFR presentation, standalone bundle & PDF"
 )
 
 echo.
-echo Esecuzione git add -A ...
-git add -A
-if errorlevel 1 (
-    echo [ERRORE] git add fallito.
-    pause
-    exit /b 1
-)
+set "HAS_CHANGES="
+for /f "delims=" %%A in ('git status --porcelain') do set "HAS_CHANGES=1"
 
-echo Esecuzione git commit ...
-git commit -m "%COMMIT_MSG%"
-if errorlevel 1 (
-    echo [INFO] Nessuna modifica da committare o errore in git commit.
-    pause
-    exit /b 1
+if defined HAS_CHANGES (
+    echo Esecuzione git add -A ...
+    git add -A
+    if errorlevel 1 (
+        echo [ERRORE] git add fallito.
+        pause
+        exit /b 1
+    )
+
+    echo Esecuzione git commit ...
+    git commit -m "%COMMIT_MSG%"
+    if errorlevel 1 (
+        echo [ERRORE] git commit fallito.
+        pause
+        exit /b 1
+    )
+) else (
+    echo [INFO] Nessuna modifica locale da committare. Verifico git push...
 )
 
 echo Esecuzione git push ...
