@@ -1,6 +1,10 @@
 """
-Export src/web-deck/U10Zr_Metallic_Fuel_SFR.html?export=pdf (or the standalone offline bundle)
-to dist/U10Zr_SFR_Rapallo.pdf (14 pages, 1280x720 16:9).
+Export the optimized standalone offline deck (dist/U10Zr_Metallic_Fuel_SFR_standalone.html?export=pdf)
+to dist/U10Zr_SFR_Rapallo.pdf (15 pages, 1280x720 16:9).
+
+Automatically rebuilds the standalone bundle first if missing or stale so the PDF always receives
+all 11 offline WOFF2 fonts, deduplicated branding assets, and Retina-safe 2400px JPEG figures
+(native DCTDecode passthrough -> crisp 300 DPI output at ~3-6 MB instead of ~28+ MB).
 
 Uses Playwright Chromium if installed; otherwise falls back automatically to local
 Google Chrome / Microsoft Edge headless (`--headless=new --print-to-pdf`).
@@ -12,6 +16,8 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+
+from build_standalone import build_standalone
 
 
 def _find_chromium_binary() -> Path | None:
@@ -31,6 +37,24 @@ def _find_chromium_binary() -> Path | None:
     return None
 
 
+def _ensure_fresh_standalone(repo_root: Path) -> Path:
+    deck_dir = repo_root / "src" / "web-deck"
+    standalone_html = repo_root / "dist" / "U10Zr_Metallic_Fuel_SFR_standalone.html"
+    inputs = [
+        deck_dir / "U10Zr_Metallic_Fuel_SFR.html",
+        deck_dir / "styles.css",
+        deck_dir / "deck.js",
+        deck_dir / "build_standalone.py",
+    ]
+    needs_build = not standalone_html.exists()
+    if not needs_build:
+        out_mtime = standalone_html.stat().st_mtime
+        needs_build = any(p.exists() and p.stat().st_mtime > out_mtime for p in inputs)
+    if needs_build:
+        build_standalone()
+    return standalone_html
+
+
 def _export_via_playwright(html_path: Path, out_pdf: Path) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -41,6 +65,9 @@ def _export_via_playwright(html_path: Path, out_pdf: Path) -> None:
         page.goto(url, wait_until="networkidle")
         page.emulate_media(media="print")
         page.evaluate("() => document.fonts.ready")
+        page.evaluate(
+            "() => Promise.all(Array.from(document.images).map(img => img.decode().catch(() => {})))"
+        )
         page.pdf(
             path=str(out_pdf),
             width="1280px",
@@ -87,23 +114,21 @@ def _export_via_headless_browser(source_html: Path, out_pdf: Path) -> None:
 
 def export_pdf() -> None:
     repo_root = Path(__file__).resolve().parents[2]
-    src_html = repo_root / "src" / "web-deck" / "U10Zr_Metallic_Fuel_SFR.html"
-    standalone_html = repo_root / "dist" / "U10Zr_Metallic_Fuel_SFR_standalone.html"
+    target_html = _ensure_fresh_standalone(repo_root)
     out_pdf = repo_root / "dist" / "U10Zr_SFR_Rapallo.pdf"
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
 
     try:
         import playwright  # noqa: F401
 
-        _export_via_playwright(src_html, out_pdf)
+        _export_via_playwright(target_html, out_pdf)
         backend = "Playwright Chromium"
     except ImportError:
-        # Prefer standalone bundle so all 11 local WOFF2 fonts & assets render offline cleanly
-        target_html = standalone_html if standalone_html.exists() else src_html
         _export_via_headless_browser(target_html, out_pdf)
         backend = "Headless Chrome/Edge"
 
-    print(f"Exported 14-slide PDF via {backend} ({out_pdf.stat().st_size:,} bytes): {out_pdf}")
+    size_bytes = out_pdf.stat().st_size
+    print(f"Exported 15-slide PDF via {backend} ({size_bytes:,} bytes / {size_bytes / 1048576:.2f} MB): {out_pdf}")
 
 
 if __name__ == "__main__":

@@ -67,19 +67,19 @@
 
 ---
 
-## 2. Exact Figure-to-Slide Map (Slides 1–14)
+## 2. Exact Figure-to-Slide Map (Slides 1–15)
 
 | Slide | Target Asset Path | Source Document & Exact Figure / Role |
 | :--- | :--- | :--- |
-| **Slide 1–14** | `assets/branding/polito_logo_2021_white.png` | Official Politecnico di Torino 2021 logo (derived from `polito_logo_2021_blu.jpg`, transparent pure-white RGBA PNG) |
-| **Slide 1 & 2** | `assets/branding/oklo-aurora.avif` | Official rendering of Oklo's Aurora powerhouse (Oklo Inc., 2025) |
+| **Slide 1–15** | `assets/branding/polito_logo_2021_white.png` | Official Politecnico di Torino 2021 logo (derived from `polito_logo_2021_blu.jpg`, transparent pure-white RGBA PNG) |
+| **Slide 1 & 2** | `assets/branding/oklo-aurora.jpg` | Official rendering of Oklo's Aurora powerhouse (Oklo Inc., 2025) |
 | **Slide 2** | `assets/figures/s02-zinkle-was-3d.jpg` | Adapted from Was, Petti, Ukai & Zinkle (2019), *J. Nucl. Mater.* 527, 151837 (`10.1016/j.jnucmat.2019.151837`) |
 | **Slide 3** | Inline SVG + `assets/schematics/s03-fuel-pin-cross-section.svg` | Author's schematic based on reference parameters in USNRC `NUREG/CR-7305` (2023) Sec. 2.3 (75% smeared density in scale) |
-| **Slide 4** | `assets/figures/s04-u-zr-phase-diagram.webp` | U–Zr binary phase diagram, **Fig. 1** in Yao et al. (2023), *Front. Nucl. Eng.* 1, 1050262 (`10.3389/fnuen.2022.1050262`) |
-| **Slide 5** | Inline SVG + `assets/schematics/s05-fabrication-flow.svg` & `assets/figures/s05-fabrication-tig-weld.png` | Metallic fuel pin fabrication flow adapted from `NUREG/CR-7305` (2023) & `IAEA-TECDOC-1689` (2013); end-plug weld joint schematic **Fig. 3.4** in `IAEA-TECDOC-1689` (2013) |
+| **Slide 4** | `assets/figures/s04-u-zr-phase-diagram.jpg` | U–Zr binary phase diagram, **Fig. 1** in Yao et al. (2023), *Front. Nucl. Eng.* 1, 1050262 (`10.3389/fnuen.2022.1050262`) |
+| **Slide 5** | Inline SVG + `assets/schematics/s05-fabrication-flow.svg` & `assets/figures/s05-fabrication-tig-weld.jpg` | Metallic fuel pin fabrication flow adapted from `NUREG/CR-7305` (2023) & `IAEA-TECDOC-1689` (2013); end-plug weld joint schematic **Fig. 3.4** in `IAEA-TECDOC-1689` (2013) |
 | **Slide 6** | `assets/figures/s06-swelling-zr-redistribution.webp` | **Fig. 11** in Yao et al. (2023), *Front. Nucl. Eng.* 1, 1050262 (`10.3389/fnuen.2022.1050262`): irradiated annular (He-bonded) U-10Zr (3.3% FIMA) cross-section & SEM-EDS maps (U, Zr, Si, Nd) |
-| **Slide 7** | `assets/figures/s07-fcci-ebr2-eds.png` | Optical metallograph of FCCI and CCCI wastage layers in EBR-II `X447/A` pin `DP04`, **Fig. 2-1** in Miao et al., `ANL/CFCT-21/19` (2021, `10.2172/1828881`) |
-| **Slide 8** | `assets/figures/s08-ht9-dbtt-swelling.png` & Inline SVG + `assets/schematics/s08-void-swelling-dose.svg` | Charpy impact transition shift of FFTF-irradiated HT9 (12Cr-1MoVW), Klueh, `ORNL/TM-2004/176` (2004); volumetric void swelling vs. dose (400–450 °C) compiled from Klueh (2018), Sencer et al. (2009) & `NUREG/CR-7305` (2023) |
-| **Slide 9** | `assets/figures/s09-ebr2-x447-strain.png` | HT9 cladding profilometry vs BISON model (EBR-II `X447/A`, panels `(a) DP04` & `(b) DP11`), Miao et al., `ANL/CFCT-21/19` (2021, `10.2172/1828881`) |
+| **Slide 7** | `assets/figures/s07-fcci-ebr2-eds.jpg` | Optical metallograph of FCCI and CCCI wastage layers in EBR-II `X447/A` pin `DP04`, **Fig. 2-1** in Miao et al., `ANL/CFCT-21/19` (2021, `10.2172/1828881`) |
+| **Slide 8** | `assets/figures/s08-ht9-dbtt-swelling.jpg` & Inline SVG + `assets/schematics/s08-void-swelling-dose.svg` | Charpy impact transition shift of FFTF-irradiated HT9 (12Cr-1MoVW), Klueh, `ORNL/TM-2004/176` (2004); volumetric void swelling vs. dose (400–450 °C) compiled from Klueh (2018), Sencer et al. (2009) & `NUREG/CR-7305` (2023) |
+| **Slide 9** | `assets/figures/s09-ebr2-x447-strain.jpg` | HT9 cladding profilometry vs BISON model (EBR-II `X447/A`, panels `(a) DP04` & `(b) DP11`), Miao et al., `ANL/CFCT-21/19` (2021, `10.2172/1828881`) |
 | **Slide 10** | *(4 inline physics SVGs in `U10Zr_Metallic_Fuel_SFR.html`)* | Mechanism schematics synthesized from Xie et al. (2018), Yao et al. (2023), Seki et al. (2004), and `IAEA-TECDOC-1689` (2013): (1) ID Barrier (`Zr/Cr/TiN`), (2) Dopants (`PdLn / Pd₄Ln₃`, `Sn–Ln`, `Ln₄Sb₃`), (3) Annular He-bonded pin (55% smeared density), (4) 9Cr-ODS (`Fe-9Cr-0.13C-2W-0.2Ti-0.35Y₂O₃`) Orowan dislocation bowing & He trapping |
 | **Slide 12** | Inline SVG + `assets/schematics/s12-two-stage-roadmap.svg` | Author's two-stage deployment roadmap grounded in `NUREG/CR-7305` & INL/AFC R&D |

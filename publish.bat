@@ -51,7 +51,7 @@ if errorlevel 1 (
 )
 echo.
 
-echo [2/2] Esportazione PDF 14 slide (1280x720)...
+echo [2/2] Esportazione PDF 15 slide (1280x720)...
 %PY_CMD% src\web-deck\export_pdf.py
 if errorlevel 1 (
     echo.

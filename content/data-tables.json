@@ -7,7 +7,7 @@
     "course": "01TVMXY / 01TVMND - Advanced Materials for Nuclear Applications (A.Y. 2026/27)",
     "institution": "Politecnico di Torino",
     "case_study_role": "Oklo Inc. (Simulated Case Study)",
-    "total_slides": 14
+    "total_slides": 15
   },
   "operating_envelope": {
     "reactor": "Oklo Aurora SFR (pool-type)",
@@ -71,7 +71,7 @@
     "ebr2_experiments": 11,
     "fftf_rods": 858,
     "fftf_experiments": 7,
-    "proven_burnup_fftf_at_pct": "14.3 (FFTF MFF-3/5)",
+    "proven_burnup_fftf_at_pct": "14.3 (FFTF MFF series)",
     "proven_burnup_ebr2_at_pct": ">17-20 (~190-200 GWd/MTHM)",
     "zero_breach_envelope": "<=75% smeared density, <17 at% BU, 370-615 C",
     "ebr2_x447_breached_pins": "DP70, DP75 (~10 at% BU, 660 C)",

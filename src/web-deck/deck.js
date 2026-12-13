@@ -14,13 +14,13 @@
     slide8Emerald: true,        // Slide 8 HT9 window emerald pulse
     slide10MicroLoops: true,    // Slide 10 slow physics loops inside 4 micro-SVGs
     slide12BridgePulse: true,   // Slide 12 R&D Bridge traveling pulse
-    slide14ClosingHalo: true    // Slide 14 subtle symmetric core halo
+    slide15ClosingHalo: true    // Slide 15 subtle symmetric core halo
   };
 
   // Empty Speaker Notes scaffold (editable locally in drawer via 'N' or via content/speaker-notes.md)
   const DEFAULT_SLIDE_NOTES = {
     1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "",
-    8: "", 9: "", 10: "", 11: "", 12: "", 13: "", 14: ""
+    8: "", 9: "", 10: "", 11: "", 12: "", 13: "", 14: "", 15: ""
   };
   const NOTES_STORAGE_KEY = "u10zr_sfr_slide_notes_v1";
 
@@ -279,7 +279,7 @@
     }
   }
 
-  // Helper: Slide 10 Physical Mechanism Micro-SVG Animation (used on entrance, Step-Build & hover)
+  // Helper: Slide 10 Physical Mechanism Micro-SVG Animation (flicker-free via immediateRender + autoAlpha)
   function playLeverMicroSvg(card, targetTl, baseAt) {
     if (!card || !window.gsap) return;
     const gsap = window.gsap;
@@ -295,18 +295,24 @@
       const fluxR = barrierSvg.querySelector(".svg-flux-right");
       const shield = barrierSvg.querySelector(".svg-barrier-shield");
       const blockedLbl = barrierSvg.querySelector(".svg-blocked-lbl");
-      if (shield) tl.fromTo(shield, { scaleY: 0, transformOrigin: "center center" }, { scaleY: 1, duration: 0.46, ease: "power2.out" }, at);
-      if (fluxL) tl.fromTo(fluxL, { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.52, ease: "power2.out" }, at + 0.06);
-      if (fluxR) tl.fromTo(fluxR, { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.52, ease: "power2.out" }, at + 0.06);
-      if (blockedLbl) tl.fromTo(blockedLbl, { opacity: 0, y: 4 }, { opacity: 1, y: 0, duration: 0.4 }, at + 0.32);
+      if (shield) tl.fromTo(shield, { scaleY: 0, transformOrigin: "center center" }, { scaleY: 1, duration: 0.46, ease: "power2.out", immediateRender: true }, at);
+      if (fluxL) tl.fromTo(fluxL, { x: -20, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.52, ease: "power2.out", immediateRender: true }, at + 0.06);
+      if (fluxR) tl.fromTo(fluxR, { x: 20, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.52, ease: "power2.out", immediateRender: true }, at + 0.06);
+      if (blockedLbl) tl.fromTo(blockedLbl, { autoAlpha: 0, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.4, immediateRender: true }, at + 0.32);
     }
 
     const dopantsSvg = card.querySelector(".lever-svg--dopants");
     if (dopantsSvg) {
       const traps = dopantsSvg.querySelectorAll(".svg-trap");
       const lnBonds = dopantsSvg.querySelectorAll(".svg-ln-bond");
-      if (traps.length) tl.fromTo(traps, { scale: 0.45, transformOrigin: "center center", opacity: 0 }, { scale: 1, opacity: 1, duration: 0.46, stagger: 0.09, ease: "back.out(1.7)" }, at);
-      if (lnBonds.length) tl.fromTo(lnBonds, { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.44, stagger: 0.09, ease: "power2.out" }, at + 0.16);
+      if (traps.length) {
+        gsap.set(traps, { scale: 0.45, transformOrigin: "center center", autoAlpha: 0 });
+        tl.to(traps, { scale: 1, autoAlpha: 1, duration: 0.46, stagger: 0.09, ease: "back.out(1.7)" }, at);
+      }
+      if (lnBonds.length) {
+        gsap.set(lnBonds, { x: -14, autoAlpha: 0 });
+        tl.to(lnBonds, { x: 0, autoAlpha: 1, duration: 0.44, stagger: 0.09, ease: "power2.out" }, at + 0.16);
+      }
     }
 
     const annularSvg = card.querySelector(".lever-svg--annular");
@@ -314,15 +320,22 @@
       const annRings = annularSvg.querySelectorAll(".svg-ann-ring");
       const annDots = annularSvg.querySelectorAll(".svg-ann-dot");
       const annLines = annularSvg.querySelectorAll(".svg-ann-line");
+      const annHalos = annularSvg.querySelectorAll(".svg-ann-halo");
       const annLbls = annularSvg.querySelectorAll(".svg-ann-lbl");
-      if (annRings.length) tl.fromTo(annRings, { scale: 0.45, svgOrigin: "84 46", opacity: 0 }, { scale: 1, opacity: 1, duration: 0.46, stagger: 0.06, ease: "power3.out" }, at);
-      if (annDots.length) tl.fromTo(annDots, { scale: 0, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.28, stagger: 0.06, ease: "back.out(1.8)" }, at + 0.22);
+      if (annRings.length) tl.fromTo(annRings, { scale: 0.45, svgOrigin: "84 46", autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.46, stagger: 0.06, ease: "power3.out", immediateRender: true }, at);
+      if (annDots.length) tl.fromTo(annDots, { scale: 0, autoAlpha: 0, transformOrigin: "center center" }, { scale: 1, autoAlpha: 1, duration: 0.28, stagger: 0.06, ease: "back.out(1.8)", immediateRender: true }, at + 0.22);
       annLines.forEach((ln, idx) => {
         const len = Math.ceil(ln.getTotalLength ? ln.getTotalLength() : 70) + 2;
         gsap.set(ln, { strokeDasharray: len, strokeDashoffset: len });
         tl.to(ln, { strokeDashoffset: 0, duration: 0.36, ease: "power2.out", onComplete: () => gsap.set(ln, { clearProps: "strokeDasharray,strokeDashoffset" }) }, at + 0.26 + idx * 0.06);
       });
-      if (annLbls.length) tl.fromTo(annLbls, { opacity: 0, x: 6 }, { opacity: 1, x: 0, duration: 0.34, stagger: 0.06, ease: "power2.out", clearProps: "transform" }, at + 0.34);
+      annHalos.forEach((hl) => {
+        const idx = parseInt(hl.getAttribute("data-halo-idx") || "0", 10);
+        const len = Math.ceil(hl.getTotalLength ? hl.getTotalLength() : 70) + 2;
+        gsap.set(hl, { strokeDasharray: len, strokeDashoffset: len });
+        tl.to(hl, { strokeDashoffset: 0, duration: 0.36, ease: "power2.out", onComplete: () => gsap.set(hl, { clearProps: "strokeDasharray,strokeDashoffset" }) }, at + 0.26 + idx * 0.06);
+      });
+      if (annLbls.length) tl.fromTo(annLbls, { autoAlpha: 0, x: 6 }, { autoAlpha: 1, x: 0, duration: 0.34, stagger: 0.06, ease: "power2.out", immediateRender: true, clearProps: "transform" }, at + 0.34);
     }
 
     const odsSvg = card.querySelector(".lever-svg--ods");
@@ -330,11 +343,11 @@
       const odsClip = odsSvg.querySelector("#s10-odsClip rect");
       const oxides = odsSvg.querySelectorAll(".svg-oxide");
       const heDots = odsSvg.querySelectorAll(".svg-he");
-      if (oxides.length) tl.fromTo(oxides, { scale: 0, transformOrigin: "center center" }, { scale: 1, duration: 0.42, stagger: 0.06, ease: "back.out(2)" }, at);
+      if (oxides.length) tl.fromTo(oxides, { scale: 0, transformOrigin: "center center" }, { scale: 1, duration: 0.42, stagger: 0.06, ease: "back.out(2)", immediateRender: true }, at);
       if (odsClip) {
-        tl.fromTo(odsClip, { attr: { width: 0 } }, { attr: { width: 380 }, duration: 0.72, ease: "power2.out" }, at + 0.1);
+        tl.fromTo(odsClip, { attr: { width: 0 } }, { attr: { width: 380 }, duration: 0.72, ease: "power2.out", immediateRender: true }, at + 0.1);
       }
-      if (heDots.length) tl.fromTo(heDots, { scale: 0, opacity: 0, transformOrigin: "center center" }, { scale: 1, opacity: 1, duration: 0.36, stagger: 0.07, ease: "back.out(2)" }, at + 0.28);
+      if (heDots.length) tl.fromTo(heDots, { scale: 0, autoAlpha: 0, transformOrigin: "center center" }, { scale: 1, autoAlpha: 1, duration: 0.36, stagger: 0.07, ease: "back.out(2)", immediateRender: true }, at + 0.28);
     }
   }
 
@@ -726,29 +739,23 @@
       return;
     }
 
-    // Slide 5: Inline Sequential Fabrication Flow (Stage 01 -> 02 -> 03) + Right Weld Panel
+    // Slide 5: Uniform CSS Grid Fabrication Flow (Stage 01 -> 02 -> 03) + Right Weld Panel
     if (slideNum === 5) {
       const figs = slide.querySelectorAll(".dual-panel-row .figure-card");
       const stages = slide.querySelectorAll(".s05-stage");
-      const conns = slide.querySelectorAll(".s05-conn");
+      const connWraps = slide.querySelectorAll(".s05-conn-wrap");
       const miniBoxes = slide.querySelectorAll(".fig-mini-box");
 
       if (figs[0]) revealFigure(tl, figs[0], "inset(0% 100% 0% 0%)", 0.22);
       stages.forEach((st, idx) => {
-        const baseAt = 0.30 + idx * 0.38;
+        const baseAt = 0.30 + idx * 0.36;
         const steps = st.querySelectorAll(".s05-step");
-        const arrows = st.querySelectorAll(".s05-arrow");
-        tl.fromTo(st, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.54, ease: "power2.out", clearProps: "transform" }, baseAt);
+        tl.fromTo(st, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.52, ease: "power2.out", clearProps: "transform" }, baseAt);
         if (steps.length) {
-          tl.fromTo(steps, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.48, stagger: 0.08, ease: "power2.out", clearProps: "transform" }, baseAt + 0.06);
+          tl.fromTo(steps, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.46, stagger: 0.08, ease: "power2.out", clearProps: "transform" }, baseAt + 0.06);
         }
-        if (arrows.length) {
-          tl.fromTo(arrows, { opacity: 0 }, { opacity: 1, duration: 0.32, stagger: 0.08 }, baseAt + 0.12);
-        }
-        if (conns[idx]) {
-          const len = conns[idx].getTotalLength ? conns[idx].getTotalLength() : 28;
-          gsap.set(conns[idx], { strokeDasharray: len, strokeDashoffset: len });
-          tl.to(conns[idx], { strokeDashoffset: 0, duration: 0.34, ease: "power2.out", onComplete: () => gsap.set(conns[idx], { clearProps: "strokeDasharray,strokeDashoffset" }) }, baseAt + 0.30);
+        if (connWraps[idx]) {
+          tl.fromTo(connWraps[idx], { opacity: 0, y: -4 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out", clearProps: "transform" }, baseAt + 0.28);
         }
       });
 
@@ -803,19 +810,23 @@
       return;
     }
 
-    // Slide 8: Symmetric H2H Grid + Live Void Swelling Curve Sweep + Verdict Banners
+    // Slide 8: Synchronized 2x6 H2H Grid + Paired Step-Build (01 -> Step 1: 02+Curves -> Step 2: 03+DBTT Pulse -> Step 3: 04+Verdicts)
     if (slideNum === 8) {
       const heads = slide.querySelectorAll(".h2h-head");
-      const cards = slide.querySelectorAll(".h2h-card");
+      const visibleCards = isWaitingSteps
+        ? slide.querySelectorAll(".h2h-card:not([data-step])")
+        : slide.querySelectorAll(".h2h-card");
       const caps = slide.querySelectorAll(".h2h-grid .compare-cap-card");
       const ht9 = slide.querySelector(".compare-cap-card--ht9");
+      const dbttCard = slide.querySelector(".s08-dbtt-card");
       const plots = slide.querySelectorAll(".stacked-figs-2 .figure-card");
       const clipRect = slide.querySelector("#s08-plotRevealClip rect");
       const callouts = slide.querySelectorAll(".s08-callout");
       if (ht9) ht9.classList.remove("is-pulsing");
+      if (dbttCard) dbttCard.classList.remove("is-dbtt-pulsing");
 
       if (heads.length) tl.fromTo(heads, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.09, ease: "power2.out", clearProps: "transform" }, 0.22);
-      if (cards.length) tl.fromTo(cards, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.70, stagger: 0.06, ease: "power2.out", clearProps: "transform" }, 0.28);
+      if (visibleCards.length) tl.fromTo(visibleCards, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.70, stagger: 0.06, ease: "power2.out", clearProps: "transform" }, 0.28);
       if (plots[0]) revealFigure(tl, plots[0], "inset(0% 0% 0% 100%)", 0.32);
       if (plots[1]) revealFigure(tl, plots[1], "inset(0% 0% 0% 100%)", 0.44);
 
@@ -850,12 +861,28 @@
       return;
     }
 
-    // Slide 10: 4-Corner Diagonal Convergence + Physical Mechanism SVGs (with Step-Build)
+    // Slide 10: 4-Corner Diagonal Convergence + Physical Mechanism SVGs (flicker-free Step-Build)
     if (slideNum === 10) {
       if (isWaitingSteps) {
         const firstCard = slide.querySelector(".bento-card:not([data-step])");
         if (firstCard) {
-          tl.fromTo(firstCard, { opacity: 0, x: -26, y: -18 }, { opacity: 1, x: 0, y: 0, duration: 0.80, ease: "power2.out", clearProps: "transform" }, 0.22);
+          firstCard.classList.add("is-gsap-entering");
+          tl.fromTo(
+            firstCard,
+            { autoAlpha: 0, x: -26, y: -18 },
+            {
+              autoAlpha: 1,
+              x: 0,
+              y: 0,
+              duration: 0.80,
+              ease: "power2.out",
+              onComplete: () => {
+                firstCard.classList.remove("is-gsap-entering");
+                gsap.set(firstCard, { clearProps: "transform,opacity,visibility" });
+              },
+            },
+            0.22
+          );
           playLeverMicroSvg(firstCard, tl, 0.52);
         }
       } else {
@@ -869,7 +896,23 @@
         cards.forEach((card, i) => {
           const off = offsets[i] || { x: 0, y: 18 };
           const at = 0.22 + i * 0.11;
-          tl.fromTo(card, { opacity: 0, x: off.x, y: off.y }, { opacity: 1, x: 0, y: 0, duration: 0.80, ease: "power2.out", clearProps: "transform" }, at);
+          card.classList.add("is-gsap-entering");
+          tl.fromTo(
+            card,
+            { autoAlpha: 0, x: off.x, y: off.y },
+            {
+              autoAlpha: 1,
+              x: 0,
+              y: 0,
+              duration: 0.80,
+              ease: "power2.out",
+              onComplete: () => {
+                card.classList.remove("is-gsap-entering");
+                gsap.set(card, { clearProps: "transform,opacity,visibility" });
+              },
+            },
+            at
+          );
           playLeverMicroSvg(card, tl, at + 0.38);
         });
         startSlide10Ambient(slide);
@@ -925,8 +968,21 @@
       return;
     }
 
-    // Slide 13: Categorized Two-Card Verified References Cascade
+    // Slide 13: 3-Column Technical Glossary & Acronyms Cascade
     if (slideNum === 13) {
+      const cols = slide.querySelectorAll(".glossary-col");
+      const rows = slide.querySelectorAll(".glossary-row");
+      if (cols.length) {
+        tl.fromTo(cols, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.11, ease: "power2.out", clearProps: "transform" }, 0.22);
+      }
+      if (rows.length) {
+        tl.fromTo(rows, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.42, stagger: 0.014, ease: "power2.out", clearProps: "transform" }, 0.36);
+      }
+      return;
+    }
+
+    // Slide 14: Categorized Two-Card Verified References Cascade
+    if (slideNum === 14) {
       const cards = slide.querySelectorAll(".ref-card");
       if (cards.length) tl.fromTo(cards, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.78, ease: "power2.out", clearProps: "transform" }, 0.22);
       cards.forEach((card) => {
@@ -938,8 +994,8 @@
       return;
     }
 
-    // Slide 14: Closing Core-Lattice Assembly + Solemn Typographic Reveal + Ambient Containment Orbit
-    if (slideNum === 14) {
+    // Slide 15: Closing Core-Lattice Assembly + Solemn Typographic Reveal + Ambient Containment Orbit
+    if (slideNum === 15) {
       const title = slide.querySelector(".thankyou-title");
       const sub = slide.querySelector(".thankyou-sub");
       const contact = slide.querySelector(".thankyou-contact");
@@ -951,7 +1007,7 @@
         const rings = closingHex.querySelectorAll(":scope > circle:not(.closing-glow-circle)");
         const hexes = closingHex.querySelectorAll("polygon");
         const coreDots = closingHex.querySelectorAll("g > circle");
-        tl.fromTo(closingHex, { opacity: 0 }, { opacity: 0.44, duration: 0.7, ease: "power2.out" }, 0.04);
+        tl.fromTo(closingHex, { opacity: 0 }, { opacity: 0.48, duration: 0.7, ease: "power2.out" }, 0.04);
         if (rings.length) {
           tl.fromTo(rings, { opacity: 0, scale: 0.84, svgOrigin: "180 180" }, { opacity: 1, scale: 1, duration: 1.25, stagger: 0.14, ease: "power3.out" }, 0.08);
         }
@@ -971,7 +1027,7 @@
       if (sub) tl.fromTo(sub, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.72, ease: "power3.out", clearProps: "transform" }, 0.74);
       if (contact) tl.fromTo(contact, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out", clearProps: "transform" }, 0.94);
       if (disclosure) tl.fromTo(disclosure, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: "power2.out", clearProps: "transform" }, 1.12);
-      if (AMBIENT_FX.slide14ClosingHalo && closingHex) {
+      if (AMBIENT_FX.slide15ClosingHalo && closingHex) {
         ambientTween = gsap.timeline();
         if (closingGlow) {
           ambientTween.fromTo(closingGlow, { opacity: 0.45, scale: 0.92, svgOrigin: "180 180" }, { opacity: 1, scale: 1.12, duration: 3.4, repeat: -1, yoyo: true, ease: "sine.inOut" }, 1.6);
@@ -1021,20 +1077,46 @@
     }
 
     if (slideNum === 8) {
-      tl.fromTo(targets, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.48, stagger: 0.1, ease: "power2.out", clearProps: "transform" }, 0);
-      animateSlide8Swelling(slide, tl, 0.05, false);
-      const ht9 = slide.querySelector(".compare-cap-card--ht9");
-      if (ht9) {
-        triggerShimmer(tl, ht9, 0.35);
-        if (AMBIENT_FX.slide8Emerald) tl.call(() => ht9.classList.add("is-pulsing"), null, 0.52);
+      tl.fromTo(targets, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.48, stagger: 0.08, ease: "power2.out", clearProps: "transform" }, 0);
+      if (stepNum === 1) {
+        animateSlide8Swelling(slide, tl, 0.04, false);
+      } else if (stepNum === 2) {
+        const dbttCard = slide.querySelector(".s08-dbtt-card");
+        if (dbttCard) {
+          dbttCard.classList.remove("is-dbtt-pulsing");
+          void dbttCard.offsetWidth;
+          dbttCard.classList.add("is-dbtt-pulsing");
+        }
+      } else if (stepNum === 3) {
+        const ht9 = slide.querySelector(".compare-cap-card--ht9");
+        if (ht9) {
+          triggerShimmer(tl, ht9, 0.35);
+          if (AMBIENT_FX.slide8Emerald) tl.call(() => ht9.classList.add("is-pulsing"), null, 0.52);
+        }
       }
       return;
     }
 
     if (slideNum === 10) {
       targets.forEach((card) => {
-        tl.fromTo(card, { opacity: 0, y: 18, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out", clearProps: "transform" }, 0);
+        card.classList.add("is-gsap-entering");
         playLeverMicroSvg(card, tl, 0.2);
+        tl.fromTo(
+          card,
+          { autoAlpha: 0, y: 18, scale: 0.97 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.48,
+            ease: "power3.out",
+            onComplete: () => {
+              card.classList.remove("is-gsap-entering");
+              gsap.set(card, { clearProps: "transform,opacity,visibility" });
+            },
+          },
+          0
+        );
       });
       if (currentStepIdx >= currentSlideSteps.length) {
         startSlide10Ambient(slide);
@@ -1111,11 +1193,16 @@
         ambientTween = null;
       }
       const slideNum = parseInt(slide.dataset.slide || "1", 10);
-      if (slideNum === 8 && stepNum === 1) {
-        const clipRect = slide.querySelector("#s08-plotRevealClip rect");
-        if (clipRect) clipRect.setAttribute("width", "0");
-        slide.querySelectorAll(".s08-callout").forEach((c) => (c.style.opacity = "0"));
-        slide.querySelector(".compare-cap-card--ht9")?.classList.remove("is-pulsing");
+      if (slideNum === 8) {
+        if (stepNum === 1) {
+          const clipRect = slide.querySelector("#s08-plotRevealClip rect");
+          if (clipRect) clipRect.setAttribute("width", "0");
+          slide.querySelectorAll(".s08-callout").forEach((c) => (c.style.opacity = "0"));
+        } else if (stepNum === 2) {
+          slide.querySelector(".s08-dbtt-card")?.classList.remove("is-dbtt-pulsing");
+        } else if (stepNum === 3) {
+          slide.querySelector(".compare-cap-card--ht9")?.classList.remove("is-pulsing");
+        }
       }
       if (slideNum === 7 && stepNum === 2) {
         slide.querySelector(".chain-card--critical")?.classList.remove("is-pulsing");
@@ -1223,9 +1310,29 @@
     }
 
     window.location.hash = `slide-${clamped + 1}`;
+    if (prevIndex !== clamped) {
+      clearTradeTableFocus();
+    }
     const isWaitingSteps = initStepStateForSlide(incoming, Boolean(opts.revealAll));
     playSlideEntrance(incoming, isWaitingSteps);
     syncNotesDrawer();
+
+    if (opts.highlightRef) {
+      const refNum = String(opts.highlightRef);
+      const triggerHighlight = () => {
+        const refEl = incoming.querySelector(`.ref-item[data-ref="${refNum}"]`);
+        if (!refEl) return;
+        refEl.classList.remove("is-ref-highlight");
+        void refEl.offsetWidth;
+        refEl.classList.add("is-ref-highlight");
+        setTimeout(() => refEl.classList.remove("is-ref-highlight"), 1700);
+      };
+      if (prevIndex === clamped || prefersReducedMotion || isStatic) {
+        triggerHighlight();
+      } else {
+        setTimeout(triggerHighlight, 480);
+      }
+    }
   }
 
   function nextSlide(opts) {
@@ -1252,6 +1359,7 @@
     ".h2h-card",
     ".compare-cap-card",
     ".ref-card",
+    ".glossary-col",
     ".bullet-list li"
   ].join(", ");
 
@@ -1276,7 +1384,7 @@
     });
   });
 
-  // ---- Interactive Feature 2: 14-Slide Overview Command Grid (G) ----
+  // ---- Interactive Feature 2: 15-Slide Overview Command Grid (G) ----
   function renderOverviewGrid() {
     if (!overviewGrid) return;
     overviewGrid.innerHTML = "";
@@ -1318,7 +1426,7 @@
     if (!lightboxModal || !lightboxStage) return;
     const stageEl = figureCard.querySelector(".figure-card__stage");
     if (!stageEl || stageEl.classList.contains("is-missing")) return;
-    const visual = stageEl.querySelector("svg, img");
+    const visual = stageEl.querySelector(".s05-flow-board, svg, img");
     if (!visual) return;
     closeOverlays("lightbox");
     lightboxStage.innerHTML = "";
@@ -1332,7 +1440,14 @@
     clone.querySelectorAll(".s08-callout").forEach((c) => (c.style.opacity = "1"));
     lightboxStage.appendChild(clone);
     if (lightboxCaption) {
-      lightboxCaption.textContent = figureCard.querySelector(".figure-card__caption")?.textContent || "";
+      const capEl = figureCard.querySelector(".figure-card__caption");
+      if (capEl) {
+        const capClone = capEl.cloneNode(true);
+        capClone.querySelectorAll(".cite-chip").forEach((chip) => chip.remove());
+        lightboxCaption.textContent = capClone.textContent.trim();
+      } else {
+        lightboxCaption.textContent = "";
+      }
     }
     lightboxModal.classList.add("is-open");
     lightboxModal.setAttribute("aria-hidden", "false");
@@ -1343,7 +1458,7 @@
 
   document.querySelectorAll(".figure-card").forEach((card) => {
     card.addEventListener("click", (e) => {
-      if (e.target.closest(".fig-mini-box, .fig-legend-row, a")) return;
+      if (e.target.closest(".fig-mini-box, .fig-legend-row, a, .cite-chip")) return;
       openLightbox(card);
     });
   });
@@ -1523,9 +1638,9 @@
     node.addEventListener("mouseleave", () => showSlide4PhaseBand(null));
   });
 
-  // Footer Slide X / 14 Click -> Open 14-Slide Overview Command Grid
+  // Footer Slide X / N Click -> Open Overview Command Grid
   document.querySelectorAll(".slide-footer__right").forEach((el) => {
-    el.setAttribute("title", "Open 14-Slide Overview Grid (G)");
+    el.setAttribute("title", `Open ${slides.length}-Slide Overview Grid (G)`);
     el.addEventListener("click", () => toggleOverview(true));
   });
 
@@ -1607,8 +1722,9 @@
     });
   });
 
-  // Slide 11 Interactive Row Focus, Multi-Row Compare & Column Spotlight (Unchanged)
+  // Slide 11 Click-Only Row Focus & Column Spotlight (Zero Hover Highlight)
   const tradeTable = document.querySelector(".tradeoff-table");
+  const slide11El = document.querySelector('.slide[data-slide="11"]');
   let pinnedColIndex = null;
   function applyTableColFocus(colIndex) {
     if (!tradeTable) return;
@@ -1629,7 +1745,7 @@
   function clearTradeTableFocus() {
     if (!tradeTable) return;
     tradeTable.querySelectorAll("tbody tr.is-pinned").forEach((r) => r.classList.remove("is-pinned"));
-    tradeTable.classList.remove("has-pinned", "has-hover");
+    tradeTable.classList.remove("has-pinned");
     pinnedColIndex = null;
     applyTableColFocus(null);
   }
@@ -1637,24 +1753,29 @@
     const tRows = tradeTable.querySelectorAll("tbody tr");
     const tHeads = tradeTable.querySelectorAll("thead th");
     tRows.forEach((row) => {
-      row.addEventListener("mouseenter", () => tradeTable.classList.add("has-hover"));
-      row.addEventListener("mouseleave", () => tradeTable.classList.remove("has-hover"));
-      row.addEventListener("click", () => {
-        row.classList.toggle("is-pinned");
+      row.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const wasPinned = row.classList.contains("is-pinned");
+        if (!e.shiftKey) {
+          tRows.forEach((r) => r.classList.remove("is-pinned"));
+        }
+        if (!wasPinned || e.shiftKey) {
+          row.classList.toggle("is-pinned", !wasPinned);
+        }
         tradeTable.classList.toggle("has-pinned", tradeTable.querySelectorAll("tbody tr.is-pinned").length > 0);
       });
     });
     tHeads.forEach((th, colIdx) => {
-      th.addEventListener("mouseenter", () => {
-        if (pinnedColIndex === null) applyTableColFocus(colIdx);
-      });
-      th.addEventListener("mouseleave", () => {
-        if (pinnedColIndex === null) applyTableColFocus(null);
-      });
-      th.addEventListener("click", () => {
+      th.addEventListener("click", (e) => {
+        e.stopPropagation();
         pinnedColIndex = pinnedColIndex === colIdx ? null : colIdx;
         applyTableColFocus(pinnedColIndex);
       });
+    });
+    slide11El?.addEventListener("click", (e) => {
+      if (!e.target.closest(".tradeoff-table")) {
+        clearTradeTableFocus();
+      }
     });
   }
 
@@ -1680,7 +1801,7 @@
     c.addEventListener("mouseleave", () => linkStage(c.dataset.stage, false));
   });
 
-  // Slide 13 Clickable Q&A Reference Slide Tags
+  // Slide 14 Clickable Q&A Reference Slide Tags
   document.querySelectorAll(".ref-slide-tag[data-jump-slide]").forEach((tag) => {
     const jump = () => {
       const target = parseInt(tag.dataset.jumpSlide, 10);
@@ -1694,6 +1815,25 @@
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         jump();
+      }
+    });
+  });
+
+  // Bidirectional Source Citation Chips (Slides 2-12 -> References Slide + ~1.5s Pulse)
+  const refSlideIdx = slides.findIndex((s) => s.querySelector(".ref-grid-2"));
+  document.querySelectorAll(".cite-chip[data-jump-ref]").forEach((chip) => {
+    const jumpRef = (e) => {
+      e.stopPropagation();
+      const refNum = chip.dataset.jumpRef;
+      if (!refNum || refSlideIdx < 0) return;
+      closeOverlays();
+      showSlide(refSlideIdx, { revealAll: true, highlightRef: refNum });
+    };
+    chip.addEventListener("click", jumpRef);
+    chip.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        jumpRef(e);
       }
     });
   });

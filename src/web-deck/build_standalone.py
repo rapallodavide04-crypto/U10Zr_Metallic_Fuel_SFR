@@ -1,6 +1,15 @@
 """
 Build a self-contained, offline-ready single-file HTML bundle from src/web-deck/U10Zr_Metallic_Fuel_SFR.html.
 
+Features (100% non-destructive — master assets in assets/ are never modified):
+  - Asset deduplication (0% quality loss): any asset referenced multiple times (e.g. oklo-aurora.jpg,
+    polito_logo_2021_white.png) is stored once in an inline JS asset map and hydrated synchronously
+    onto <img data-asset="..."> before deck.js executes.
+  - Retina-safe on-the-fly image optimization (Pillow, in-memory): limits long edge to 2400 px for
+    scientific figures (3.5x-4x supersampling on 1280x720 slides / 300 DPI PDF) and 1920 px for
+    cover/rendering photography, encoded as progressive JPEG (q=88; 4:4:4 chroma for crisp plots &
+    text) for native DCTDecode passthrough in PDF export. Pass --no-optimize to embed raw masters.
+
 Outputs:
   - dist/U10Zr_Metallic_Fuel_SFR_standalone.html  (portable anywhere on PC/USB)
   - docs/index.html                                (ready for GitHub Pages /docs & Cloudflare Pages)
@@ -8,14 +17,18 @@ Outputs:
 Usage:
   python src/web-deck/build_standalone.py
   python src/web-deck/build_standalone.py --url "https://username.github.io/u10zr-sfr-case-study/"
+  python src/web-deck/build_standalone.py --no-optimize
 """
 
 from __future__ import annotations
 
 import argparse
 import base64
+import io
+import json
 import mimetypes
 import re
+from collections import Counter
 from pathlib import Path
 
 MIME_OVERRIDES = {
@@ -28,15 +41,98 @@ MIME_OVERRIDES = {
     ".woff2": "font/woff2",
 }
 
+TRANSPARENT_1PX_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 
-def to_data_uri(asset_path: Path) -> str:
+# Retina-safe long-edge caps (pixels) — masters in assets/ remain untouched
+MAX_EDGE_FIGURE = 2400
+MAX_EDGE_PHOTO = 1920
+JPEG_QUALITY = 88
+
+
+def raw_to_data_uri(asset_path: Path) -> tuple[str, int]:
+    raw = asset_path.read_bytes()
     ext = asset_path.suffix.lower()
     mime = MIME_OVERRIDES.get(ext) or mimetypes.guess_type(str(asset_path))[0] or "application/octet-stream"
-    encoded = base64.b64encode(asset_path.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{encoded}"
+    encoded = base64.b64encode(raw).decode("ascii")
+    return f"data:{mime};base64,{encoded}", len(raw)
 
 
-def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
+def optimize_image_to_data_uri(asset_path: Path, repo_root: Path) -> tuple[str, int, str]:
+    """
+    Non-destructive in-memory Retina-safe resize + compression for standalone HTML & PDF.
+    Never modifies files on disk in assets/.
+    Returns (data_uri, encoded_raw_bytes, summary_note).
+    """
+    ext = asset_path.suffix.lower()
+    orig_bytes = asset_path.stat().st_size
+
+    # Keep SVG, fonts, and transparent PNG branding logos lossless
+    if ext in (".svg", ".woff2", ".png"):
+        uri, nbytes = raw_to_data_uri(asset_path)
+        return uri, nbytes, f"lossless ({nbytes / 1024:.1f} KB)"
+
+    if ext not in (".jpg", ".jpeg", ".webp", ".avif"):
+        uri, nbytes = raw_to_data_uri(asset_path)
+        return uri, nbytes, f"raw ({nbytes / 1024:.1f} KB)"
+
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        uri, nbytes = raw_to_data_uri(asset_path)
+        return uri, nbytes, f"raw (Pillow missing; {nbytes / 1024:.1f} KB)"
+
+    rel_parts = asset_path.relative_to(repo_root).parts
+    is_figure = "figures" in rel_parts
+    max_edge = MAX_EDGE_FIGURE if is_figure else MAX_EDGE_PHOTO
+
+    with Image.open(asset_path) as im:
+        im = ImageOps.exif_transpose(im)
+        orig_w, orig_h = im.size
+        long_edge = max(orig_w, orig_h)
+        if long_edge > max_edge:
+            scale = max_edge / long_edge
+            new_size = (max(1, round(orig_w * scale)), max(1, round(orig_h * scale)))
+            im = im.resize(new_size, Image.Resampling.LANCZOS)
+        else:
+            new_size = (orig_w, orig_h)
+
+        # Preserve transparency only if actually present; scientific plots/photos are opaque RGB
+        has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+        if has_alpha:
+            buf = io.BytesIO()
+            im.save(buf, format="PNG", optimize=True)
+            out_bytes = buf.getvalue()
+            mime = "image/png"
+            fmt_tag = "PNG"
+        else:
+            if im.mode != "RGB":
+                im = im.convert("RGB")
+            buf = io.BytesIO()
+            # 4:4:4 chroma (subsampling=0) for scientific plots prevents colored line/text fringing;
+            # 4:2:0 chroma (subsampling=2) for large architectural photography maximizes savings.
+            # Progressive JPEG also passes through natively as DCTDecode in Chromium PDF export.
+            subsampling = 0 if is_figure else 2
+            im.save(
+                buf,
+                format="JPEG",
+                quality=JPEG_QUALITY,
+                optimize=True,
+                progressive=True,
+                subsampling=subsampling,
+            )
+            out_bytes = buf.getvalue()
+            mime = "image/jpeg"
+            fmt_tag = f"JPEG q{JPEG_QUALITY} {'4:4:4' if subsampling == 0 else '4:2:0'}"
+
+    encoded = base64.b64encode(out_bytes).decode("ascii")
+    note = (
+        f"{orig_w}x{orig_h} -> {new_size[0]}x{new_size[1]} {fmt_tag} "
+        f"({orig_bytes / 1024:.1f} KB -> {len(out_bytes) / 1024:.1f} KB)"
+    )
+    return f"data:{mime};base64,{encoded}", len(out_bytes), note
+
+
+def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple[Path, Path]:
     deck_dir = Path(__file__).resolve().parent
     repo_root = deck_dir.parents[1]
 
@@ -63,7 +159,8 @@ def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
             if not fpath.exists():
                 raise FileNotFoundError(f"Missing local font referenced in fonts.css: {fpath}")
             font_count += 1
-            return f"url('{to_data_uri(fpath)}')"
+            uri, _ = raw_to_data_uri(fpath)
+            return f"url('{uri}')"
 
         fonts_css = font_url_pattern.sub(replace_font, fonts_css)
         gfont_links_pattern = re.compile(
@@ -77,11 +174,10 @@ def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
     # 1. Inline styles.css
     css_link_pattern = re.compile(r'<link\s+rel="stylesheet"\s+href="styles\.css"\s*/?>')
     if not css_link_pattern.search(html):
-        raise RuntimeError("Could not find <link rel=\"stylesheet\" href=\"styles.css\" /> in HTML")
+        raise RuntimeError('Could not find <link rel="stylesheet" href="styles.css" /> in HTML')
     html = css_link_pattern.sub(lambda _: f"<style>\n{css}\n  </style>", html, count=1)
 
-    # 2. Remove external GSAP & deck.js script tags from <head> and inject them right before </body>
-    #    (Inline <script defer> in <head> executes BEFORE <body> is parsed in browsers!)
+    # 2. Remove external GSAP & deck.js script tags from <head>
     gsap_pattern = re.compile(r'\s*<script\s+src="(?:vendor/gsap\.min\.js|https://[^"]*gsap\.min\.js)"\s+defer></script>')
     if not gsap_pattern.search(html):
         raise RuntimeError("Could not find GSAP <script> tag in HTML")
@@ -89,8 +185,62 @@ def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
 
     deck_js_pattern = re.compile(r'\s*<script\s+src="deck\.js"\s+defer></script>')
     if not deck_js_pattern.search(html):
-        raise RuntimeError("Could not find <script src=\"deck.js\" defer></script> in HTML")
+        raise RuntimeError('Could not find <script src="deck.js" defer></script> in HTML')
     html = deck_js_pattern.sub("", html, count=1)
+
+    # 3. Inline all local ../../assets/... images with deduplication + Retina-safe optimization
+    asset_pattern = re.compile(r'src="(\.\./\.\./assets/[^"]+)"')
+    all_matches = asset_pattern.findall(html)
+    ref_counts = Counter(all_matches)
+
+    asset_cache: dict[str, str] = {}
+    dedup_registry: dict[str, str] = {}
+    dedup_keys: dict[str, str] = {}
+    embedded_count = 0
+    dedup_saved_refs = 0
+
+    print("Asset optimization & deduplication report (masters in assets/ untouched):")
+    for rel, count in sorted(ref_counts.items()):
+        resolved = (deck_dir / rel).resolve()
+        if not resolved.exists():
+            raise FileNotFoundError(f"Missing local asset referenced in HTML: {resolved}")
+        if optimize:
+            uri, _, note = optimize_image_to_data_uri(resolved, repo_root)
+        else:
+            uri, nbytes = raw_to_data_uri(resolved)
+            note = f"raw ({nbytes / 1024:.1f} KB)"
+        asset_cache[rel] = uri
+        if count > 1:
+            key = f"a{len(dedup_keys)}"
+            dedup_keys[rel] = key
+            dedup_registry[key] = uri
+            dedup_saved_refs += count - 1
+            print(f"  [dedup x{count:2d}] {resolved.name:36s} {note}")
+        else:
+            print(f"  [inline x1] {resolved.name:36s} {note}")
+
+    def replace_asset(match: re.Match[str]) -> str:
+        nonlocal embedded_count
+        rel = match.group(1)
+        embedded_count += 1
+        if rel in dedup_keys:
+            return f'src="{TRANSPARENT_1PX_GIF}" data-asset="{dedup_keys[rel]}"'
+        return f'src="{asset_cache[rel]}"'
+
+    html = asset_pattern.sub(replace_asset, html)
+
+    # 4. Inject synchronous asset-hydration script BEFORE GSAP & deck.js right before </body>
+    #    (Inline <script defer> in <head> executes BEFORE <body> is parsed in browsers!)
+    hydration_block = ""
+    if dedup_registry:
+        registry_json = json.dumps(dedup_registry, separators=(",", ":")).replace("</", "<\\/")
+        hydration_block = (
+            "  <script>\n"
+            f"(function(){{var A={registry_json};"
+            "document.querySelectorAll('img[data-asset]').forEach(function(i){"
+            "var u=A[i.getAttribute('data-asset')];if(u)i.src=u;});})();\n"
+            "  </script>\n"
+        )
 
     safe_gsap = gsap_js.replace("</script", "<\\/script")
     safe_deck = js.replace("</script", "<\\/script")
@@ -98,24 +248,9 @@ def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
         raise RuntimeError("Could not find </body> in HTML")
     html = html.replace(
         "</body>",
-        f"  <script>\n{safe_gsap}\n  </script>\n  <script>\n{safe_deck}\n  </script>\n</body>",
+        f"{hydration_block}  <script>\n{safe_gsap}\n  </script>\n  <script>\n{safe_deck}\n  </script>\n</body>",
         1,
     )
-
-    # 4. Inline all local ../../assets/... images as base64 data URIs
-    asset_pattern = re.compile(r'src="(\.\./\.\./assets/[^"]+)"')
-    embedded_count = 0
-
-    def replace_asset(match: re.Match[str]) -> str:
-        nonlocal embedded_count
-        rel = match.group(1)
-        resolved = (deck_dir / rel).resolve()
-        if not resolved.exists():
-            raise FileNotFoundError(f"Missing local asset referenced in HTML: {resolved}")
-        embedded_count += 1
-        return f'src="{to_data_uri(resolved)}"'
-
-    html = asset_pattern.sub(replace_asset, html)
 
     # 5. Optionally update the PDF web link URL
     if web_url:
@@ -139,14 +274,22 @@ def build_standalone(web_url: str | None = None) -> tuple[Path, Path]:
     dist_out.write_text(html, encoding="utf-8")
     docs_out.write_text(html, encoding="utf-8")
 
-    print(f"Embedded {embedded_count} asset references + {font_count} WOFF2 fonts + CSS + GSAP + deck.js")
-    print(f"Standalone HTML ({dist_out.stat().st_size:,} bytes): {dist_out}")
-    print(f"Web deploy HTML ({docs_out.stat().st_size:,} bytes): {docs_out}")
+    print(
+        f"Embedded {len(ref_counts)} unique assets ({embedded_count} refs, {dedup_saved_refs} duplicates eliminated) "
+        f"+ {font_count} WOFF2 fonts + CSS + GSAP + deck.js"
+    )
+    print(f"Standalone HTML ({dist_out.stat().st_size:,} bytes / {dist_out.stat().st_size / 1048576:.2f} MB): {dist_out}")
+    print(f"Web deploy HTML ({docs_out.stat().st_size:,} bytes / {docs_out.stat().st_size / 1048576:.2f} MB): {docs_out}")
     return dist_out, docs_out
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build standalone offline/web HTML bundle.")
     parser.add_argument("--url", help="Public HTTPS URL to embed in the PDF cover link", default=None)
+    parser.add_argument(
+        "--no-optimize",
+        action="store_true",
+        help="Disable Retina-safe resizing/recompression and embed raw master assets (deduplication still active)",
+    )
     args = parser.parse_args()
-    build_standalone(args.url)
+    build_standalone(args.url, optimize=not args.no_optimize)
