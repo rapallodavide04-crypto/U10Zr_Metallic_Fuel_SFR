@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from build_standalone import build_standalone
+from build_standalone import build_pdf_html, build_standalone
 
 
 def _find_chromium_binary() -> Path | None:
@@ -114,21 +114,38 @@ def _export_via_headless_browser(source_html: Path, out_pdf: Path) -> None:
 
 def export_pdf() -> None:
     repo_root = Path(__file__).resolve().parents[2]
-    target_html = _ensure_fresh_standalone(repo_root)
+    _ensure_fresh_standalone(repo_root)
     out_pdf = repo_root / "dist" / "U10Zr_SFR_Rapallo.pdf"
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
 
-    try:
-        import playwright  # noqa: F401
+    with tempfile.TemporaryDirectory(prefix="u10zr_pdf_html_") as tmp_dir:
+        pdf_html = build_pdf_html(Path(tmp_dir) / "deck_pdf.html")
+        try:
+            import playwright  # noqa: F401
 
-        _export_via_playwright(target_html, out_pdf)
-        backend = "Playwright Chromium"
-    except ImportError:
-        _export_via_headless_browser(target_html, out_pdf)
-        backend = "Headless Chrome/Edge"
+            _export_via_playwright(pdf_html, out_pdf)
+            backend = "Playwright Chromium"
+        except ImportError:
+            _export_via_headless_browser(pdf_html, out_pdf)
+            backend = "Headless Chrome/Edge"
+
+    # Lossless PDF object deduplication (eliminates duplicate fonts/logos/resources across pages for faster scrolling)
+    try:
+        from pypdf import PdfReader, PdfWriter
+
+        reader = PdfReader(str(out_pdf))
+        writer = PdfWriter()
+        writer.append(reader)
+        writer.compress_identical_objects(remove_duplicates=True, remove_unreferenced=True)
+        with tempfile.NamedTemporaryFile(dir=out_pdf.parent, suffix=".pdf", delete=False) as tmp_out:
+            tmp_path = Path(tmp_out.name)
+            writer.write(tmp_out)
+        tmp_path.replace(out_pdf)
+    except Exception:
+        pass
 
     size_bytes = out_pdf.stat().st_size
-    print(f"Exported 15-slide PDF via {backend} ({size_bytes:,} bytes / {size_bytes / 1048576:.2f} MB): {out_pdf}")
+    print(f"Exported 15-slide smooth-scroll PDF via {backend} ({size_bytes:,} bytes / {size_bytes / 1048576:.2f} MB): {out_pdf}")
 
 
 if __name__ == "__main__":

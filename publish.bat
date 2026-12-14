@@ -40,7 +40,7 @@ if not defined PY_CMD (
     exit /b 1
 )
 
-echo [1/2] Generazione bundle standalone offline e docs\index.html...
+echo [1/3] Generazione bundle standalone offline e docs\index.html...
 %PY_CMD% src\web-deck\build_standalone.py
 if errorlevel 1 (
     echo.
@@ -51,7 +51,7 @@ if errorlevel 1 (
 )
 echo.
 
-echo [2/2] Esportazione PDF 15 slide (1280x720)...
+echo [2/3] Esportazione PDF 15 slide (1280x720)...
 %PY_CMD% src\web-deck\export_pdf.py
 if errorlevel 1 (
     echo.
@@ -59,6 +59,14 @@ if errorlevel 1 (
     echo.
     pause
     exit /b 1
+)
+echo.
+
+echo [3/3] Generazione PDF launcher cliccabile con QR code...
+%PY_CMD% src\web-deck\export_launcher_pdf.py
+if errorlevel 1 (
+    echo.
+    echo [WARN] export_launcher_pdf.py saltato o fallito - es. segno non installato.
 )
 echo.
 

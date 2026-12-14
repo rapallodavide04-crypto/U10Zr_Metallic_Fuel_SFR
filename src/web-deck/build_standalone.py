@@ -48,6 +48,12 @@ MAX_EDGE_FIGURE = 2400
 MAX_EDGE_PHOTO = 1920
 JPEG_QUALITY = 88
 
+# Smooth-scrolling PDF profile (baseline single-pass DCTDecode, ~240-280 DPI on 1280x720 slides)
+PDF_MAX_EDGE_FIGURE = 1500
+PDF_MAX_EDGE_PHOTO = 1280
+PDF_MAX_EDGE_LOGO = 280
+PDF_JPEG_QUALITY = 84
+
 
 def raw_to_data_uri(asset_path: Path) -> tuple[str, int]:
     raw = asset_path.read_bytes()
@@ -57,21 +63,25 @@ def raw_to_data_uri(asset_path: Path) -> tuple[str, int]:
     return f"data:{mime};base64,{encoded}", len(raw)
 
 
-def optimize_image_to_data_uri(asset_path: Path, repo_root: Path) -> tuple[str, int, str]:
+def optimize_image_to_data_uri(
+    asset_path: Path, repo_root: Path, *, pdf_mode: bool = False
+) -> tuple[str, int, str]:
     """
     Non-destructive in-memory Retina-safe resize + compression for standalone HTML & PDF.
     Never modifies files on disk in assets/.
+    In pdf_mode, emits baseline (non-progressive) 4:2:0 JPEG & compact PNG logos for fast
+    single-pass hardware DCTDecode and minimal RAM on mobile/tablet/desktop PDF viewers.
     Returns (data_uri, encoded_raw_bytes, summary_note).
     """
     ext = asset_path.suffix.lower()
     orig_bytes = asset_path.stat().st_size
 
-    # Keep SVG, fonts, and transparent PNG branding logos lossless
-    if ext in (".svg", ".woff2", ".png"):
+    # Keep SVG and fonts lossless; resize branding PNGs in pdf_mode to reduce per-page SMask RAM
+    if ext in (".svg", ".woff2") or (ext == ".png" and not pdf_mode):
         uri, nbytes = raw_to_data_uri(asset_path)
         return uri, nbytes, f"lossless ({nbytes / 1024:.1f} KB)"
 
-    if ext not in (".jpg", ".jpeg", ".webp", ".avif"):
+    if ext not in (".jpg", ".jpeg", ".webp", ".avif", ".png"):
         uri, nbytes = raw_to_data_uri(asset_path)
         return uri, nbytes, f"raw ({nbytes / 1024:.1f} KB)"
 
@@ -83,7 +93,15 @@ def optimize_image_to_data_uri(asset_path: Path, repo_root: Path) -> tuple[str, 
 
     rel_parts = asset_path.relative_to(repo_root).parts
     is_figure = "figures" in rel_parts
-    max_edge = MAX_EDGE_FIGURE if is_figure else MAX_EDGE_PHOTO
+    if pdf_mode:
+        if ext == ".png":
+            max_edge = PDF_MAX_EDGE_LOGO
+        else:
+            max_edge = PDF_MAX_EDGE_FIGURE if is_figure else PDF_MAX_EDGE_PHOTO
+        jpeg_q = PDF_JPEG_QUALITY
+    else:
+        max_edge = MAX_EDGE_FIGURE if is_figure else MAX_EDGE_PHOTO
+        jpeg_q = JPEG_QUALITY
 
     with Image.open(asset_path) as im:
         im = ImageOps.exif_transpose(im)
@@ -108,21 +126,22 @@ def optimize_image_to_data_uri(asset_path: Path, repo_root: Path) -> tuple[str, 
             if im.mode != "RGB":
                 im = im.convert("RGB")
             buf = io.BytesIO()
-            # 4:4:4 chroma (subsampling=0) for scientific plots prevents colored line/text fringing;
-            # 4:2:0 chroma (subsampling=2) for large architectural photography maximizes savings.
-            # Progressive JPEG also passes through natively as DCTDecode in Chromium PDF export.
-            subsampling = 0 if is_figure else 2
+            # Web bundle: 4:4:4 progressive JPEG for crisp 200% Lightbox zoom.
+            # PDF bundle: baseline (non-progressive) 4:2:0 JPEG for instant single-pass PDF scrolling.
+            subsampling = 2 if (pdf_mode or not is_figure) else 0
+            progressive = not pdf_mode
             im.save(
                 buf,
                 format="JPEG",
-                quality=JPEG_QUALITY,
+                quality=jpeg_q,
                 optimize=True,
-                progressive=True,
+                progressive=progressive,
                 subsampling=subsampling,
             )
             out_bytes = buf.getvalue()
             mime = "image/jpeg"
-            fmt_tag = f"JPEG q{JPEG_QUALITY} {'4:4:4' if subsampling == 0 else '4:2:0'}"
+            mode_tag = "baseline" if not progressive else "prog"
+            fmt_tag = f"JPEG q{jpeg_q} {'4:4:4' if subsampling == 0 else '4:2:0'} {mode_tag}"
 
     encoded = base64.b64encode(out_bytes).decode("ascii")
     note = (
@@ -132,7 +151,9 @@ def optimize_image_to_data_uri(asset_path: Path, repo_root: Path) -> tuple[str, 
     return f"data:{mime};base64,{encoded}", len(out_bytes), note
 
 
-def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple[Path, Path]:
+def _assemble_bundled_html(
+    web_url: str | None = None, *, optimize: bool = True, pdf_mode: bool = False, quiet: bool = False
+) -> tuple[str, Path, int, int, int, int]:
     deck_dir = Path(__file__).resolve().parent
     repo_root = deck_dir.parents[1]
 
@@ -188,7 +209,7 @@ def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple
         raise RuntimeError('Could not find <script src="deck.js" defer></script> in HTML')
     html = deck_js_pattern.sub("", html, count=1)
 
-    # 3. Inline all local ../../assets/... images with deduplication + Retina-safe optimization
+    # 3. Inline all local ../../assets/... images with deduplication + optimization
     asset_pattern = re.compile(r'src="(\.\./\.\./assets/[^"]+)"')
     all_matches = asset_pattern.findall(html)
     ref_counts = Counter(all_matches)
@@ -199,13 +220,15 @@ def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple
     embedded_count = 0
     dedup_saved_refs = 0
 
-    print("Asset optimization & deduplication report (masters in assets/ untouched):")
+    if not quiet:
+        profile_lbl = "PDF smooth-scroll profile" if pdf_mode else "Retina web/standalone profile"
+        print(f"Asset optimization & deduplication report ({profile_lbl}; masters in assets/ untouched):")
     for rel, count in sorted(ref_counts.items()):
         resolved = (deck_dir / rel).resolve()
         if not resolved.exists():
             raise FileNotFoundError(f"Missing local asset referenced in HTML: {resolved}")
         if optimize:
-            uri, _, note = optimize_image_to_data_uri(resolved, repo_root)
+            uri, _, note = optimize_image_to_data_uri(resolved, repo_root, pdf_mode=pdf_mode)
         else:
             uri, nbytes = raw_to_data_uri(resolved)
             note = f"raw ({nbytes / 1024:.1f} KB)"
@@ -215,9 +238,11 @@ def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple
             dedup_keys[rel] = key
             dedup_registry[key] = uri
             dedup_saved_refs += count - 1
-            print(f"  [dedup x{count:2d}] {resolved.name:36s} {note}")
+            if not quiet:
+                print(f"  [dedup x{count:2d}] {resolved.name:36s} {note}")
         else:
-            print(f"  [inline x1] {resolved.name:36s} {note}")
+            if not quiet:
+                print(f"  [inline x1] {resolved.name:36s} {note}")
 
     def replace_asset(match: re.Match[str]) -> str:
         nonlocal embedded_count
@@ -230,7 +255,6 @@ def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple
     html = asset_pattern.sub(replace_asset, html)
 
     # 4. Inject synchronous asset-hydration script BEFORE GSAP & deck.js right before </body>
-    #    (Inline <script defer> in <head> executes BEFORE <body> is parsed in browsers!)
     hydration_block = ""
     if dedup_registry:
         registry_json = json.dumps(dedup_registry, separators=(",", ":")).replace("</", "<\\/")
@@ -266,6 +290,22 @@ def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple
     if leftover:
         raise RuntimeError(f"Unresolved local references remain in standalone HTML: {leftover}")
 
+    return html, repo_root, len(ref_counts), embedded_count, dedup_saved_refs, font_count
+
+
+def build_pdf_html(out_path: Path, web_url: str | None = None) -> Path:
+    """Build a temporary smooth-scrolling PDF-optimized HTML bundle."""
+    html, _, _, _, _, _ = _assemble_bundled_html(web_url, optimize=True, pdf_mode=True, quiet=False)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html, encoding="utf-8")
+    return out_path
+
+
+def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple[Path, Path]:
+    html, repo_root, unique_count, embedded_count, dedup_saved_refs, font_count = _assemble_bundled_html(
+        web_url, optimize=optimize, pdf_mode=False, quiet=False
+    )
+
     dist_out = repo_root / "dist" / "U10Zr_Metallic_Fuel_SFR_standalone.html"
     docs_out = repo_root / "docs" / "index.html"
     dist_out.parent.mkdir(parents=True, exist_ok=True)
@@ -275,7 +315,7 @@ def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple
     docs_out.write_text(html, encoding="utf-8")
 
     print(
-        f"Embedded {len(ref_counts)} unique assets ({embedded_count} refs, {dedup_saved_refs} duplicates eliminated) "
+        f"Embedded {unique_count} unique assets ({embedded_count} refs, {dedup_saved_refs} duplicates eliminated) "
         f"+ {font_count} WOFF2 fonts + CSS + GSAP + deck.js"
     )
     print(f"Standalone HTML ({dist_out.stat().st_size:,} bytes / {dist_out.stat().st_size / 1048576:.2f} MB): {dist_out}")

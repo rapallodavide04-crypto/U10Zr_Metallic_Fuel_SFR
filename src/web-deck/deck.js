@@ -140,8 +140,8 @@
 
   function scaleStage() {
     if (!stage) return;
-    const vw = document.documentElement.clientWidth || window.innerWidth;
-    const vh = document.documentElement.clientHeight || window.innerHeight;
+    const vw = (viewport && viewport.clientWidth) || document.documentElement.clientWidth || window.innerWidth;
+    const vh = (viewport && viewport.clientHeight) || document.documentElement.clientHeight || window.innerHeight;
     stage.style.transform = `scale(${Math.min(vw / 1280, vh / 720)})`;
   }
 
@@ -1639,8 +1639,11 @@
     }
   }
 
+  let lastTouchSwipeAt = 0;
+
   document.querySelectorAll(".figure-card").forEach((card) => {
     card.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchSwipeAt < 450) return;
       if (e.target.closest(".fig-mini-box, .fig-legend-row, a, .cite-chip")) return;
       openLightbox(card);
     });
@@ -2138,6 +2141,157 @@
       showSlide(parseInt(e.key, 10) - 1, { revealAll: true });
     }
   });
+
+  // ---- Interactive Feature 6: Touch Swipe & Tap Navigation (Mobile / Tablet) ----
+  const TOUCH_INTERACTIVE_SELECTOR = [
+    "a",
+    "button",
+    "input",
+    "textarea",
+    ".figure-card",
+    ".cite-chip",
+    ".ref-slide-tag",
+    ".slide-footer__counter",
+    ".tradeoff-table",
+    ".s03-spec-table",
+    ".s04-phase-node",
+    ".s05-flow-board",
+    ".deck-overview",
+    ".deck-lightbox",
+    ".deck-shortcuts",
+    ".deck-notes",
+    ".deck-timer"
+  ].join(", ");
+
+  function hasOpenOverlay() {
+    return Boolean(
+      overviewModal?.classList.contains("is-open") ||
+      lightboxModal?.classList.contains("is-open") ||
+      shortcutsModal?.classList.contains("is-open") ||
+      notesPanel?.classList.contains("is-open")
+    );
+  }
+
+  let touchState = null;
+
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) {
+        touchState = null;
+        return;
+      }
+      const t = e.touches[0];
+      touchState = {
+        startX: t.clientX,
+        startY: t.clientY,
+        lastX: t.clientX,
+        lastY: t.clientY,
+        startTime: Date.now(),
+        target: e.target,
+        multiTouch: false,
+        horizontalLock: false
+      };
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!touchState) return;
+      if (e.touches.length > 1) {
+        touchState.multiTouch = true;
+        return;
+      }
+      const t = e.touches[0];
+      touchState.lastX = t.clientX;
+      touchState.lastY = t.clientY;
+      if (!hasOpenOverlay()) {
+        const dx = t.clientX - touchState.startX;
+        const dy = t.clientY - touchState.startY;
+        if (!touchState.horizontalLock && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          touchState.horizontalLock = true;
+        }
+        if (touchState.horizontalLock && e.cancelable) {
+          e.preventDefault();
+        }
+      }
+    },
+    { passive: false }
+  );
+
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      if (!touchState || touchState.multiTouch || e.changedTouches.length !== 1) {
+        touchState = null;
+        return;
+      }
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchState.startX;
+      const dy = t.clientY - touchState.startY;
+      const dt = Date.now() - touchState.startTime;
+      const target = touchState.target;
+      touchState = null;
+
+      if (hasOpenOverlay()) {
+        // Swipe down inside Figure Lightbox closes it smoothly
+        if (
+          lightboxModal?.classList.contains("is-open") &&
+          dy > 60 &&
+          Math.abs(dy) > Math.abs(dx) * 1.35 &&
+          dt < 750
+        ) {
+          closeOverlays();
+        }
+        return;
+      }
+
+      // Horizontal swipe anywhere on slide advances/retreats step or slide
+      if (Math.abs(dx) >= 32 && Math.abs(dx) > Math.abs(dy) * 1.2 && dt < 1400) {
+        lastTouchSwipeAt = Date.now();
+        if (dx < 0) {
+          advanceStepOrSlide();
+        } else {
+          retreatStepOrSlide(false);
+        }
+        return;
+      }
+
+      // Quick tap on non-interactive areas (anywhere on Slide 1 cover; left/right 35% on Slides 2-15)
+      if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 360) {
+        if (target && target.closest && target.closest(TOUCH_INTERACTIVE_SELECTOR)) {
+          return;
+        }
+        const vw = window.innerWidth || document.documentElement.clientWidth;
+        if (currentSlideIndex === 0) {
+          advanceStepOrSlide();
+        } else if (t.clientX >= vw * 0.65) {
+          advanceStepOrSlide();
+        } else if (t.clientX <= vw * 0.35) {
+          retreatStepOrSlide(false);
+        }
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchcancel",
+    () => {
+      touchState = null;
+    },
+    { passive: true }
+  );
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", () => {
+      if (window.visualViewport.scale <= 1.02) {
+        syncFullscreenState();
+      }
+    });
+  }
 
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   const initialIndex = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
