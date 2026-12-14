@@ -1,0 +1,2 @@
+﻿2026-12-14
+Users must check the terms at https://help.openalex.org/ and always check the license of any papers retrieved by the skill for any restrictions.

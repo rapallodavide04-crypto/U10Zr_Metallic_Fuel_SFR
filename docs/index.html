@@ -349,7 +349,6 @@ body {
 .chain-card--critical,
 .h2h-card--amber-soft,
 .h2h-card--alert,
-.compare-cap-card:not(.compare-cap-card--ht9),
 .kpi-card--amber,
 .kpi-card--alert,
 .bento-card--amber,
@@ -358,7 +357,9 @@ body {
   --sheen-rgb: 224, 90, 0;
 }
 
-.fig-mini-box--crimson {
+.fig-mini-box--crimson,
+.h2h-card--red,
+.compare-cap-card:not(.compare-cap-card--ht9) {
   --sheen-rgb: 220, 38, 38;
 }
 
@@ -1167,6 +1168,8 @@ body {
 
 .mandate-tile--green .mandate-tile__bullets strong { color: var(--eng-green); }
 .mandate-tile--amber .mandate-tile__bullets strong { color: var(--sodium-alert); }
+.mandate-tile__bullets .code-chip { padding: 1px 4px; }
+.mandate-tile__bullets .code-chip--punct { padding: 1px 2px 1px 4px; margin-right: -1px; }
 
 .dual-visual {
   display: grid;
@@ -1583,7 +1586,7 @@ body {
   border: 1px solid var(--border-light);
   border-left: 4px solid var(--accent-blue);
   border-radius: var(--radius-sharp);
-  padding: 9px 12px;
+  padding: 8px 10px;
   box-shadow: var(--plate-shadow);
   min-height: 0;
 }
@@ -1598,13 +1601,53 @@ body {
   animation: dbttBorderPulse 1.55s ease-in-out 1;
 }
 
+.h2h-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
 .h2h-card__tag {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.2px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   color: #475569;
+  white-space: nowrap;
+}
+
+.h2h-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 8.3px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  padding: 1.5px 5px;
+  border-radius: var(--radius-sharp);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.h2h-badge--red {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #B91C1C;
+}
+
+.h2h-badge--green {
+  background: #DCFCE7;
+  border-color: #86EFAC;
+  color: #15803D;
+}
+
+.h2h-badge--amber {
+  background: #FEF3C7;
+  border-color: #FCD34D;
+  color: #B45309;
 }
 
 .h2h-card p {
@@ -1617,6 +1660,8 @@ body {
 .h2h-card--slate { border-left-color: #475569; background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%); }
 .h2h-card--blue { border-left-color: var(--accent-blue); background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%); }
 .h2h-card--blue .h2h-card__tag { color: #1D4ED8; }
+.h2h-card--red { border-color: #FECACA; border-left-color: #DC2626; background: linear-gradient(135deg, #FFFFFF 0%, #FEE2E2 100%); }
+.h2h-card--red .h2h-card__tag { color: #B91C1C; }
 .h2h-card--amber-soft { border-left-color: #D97706; background: #FFFBEB; }
 .h2h-card--amber-soft .h2h-card__tag { color: #B45309; }
 .h2h-card--green { border-left-color: var(--eng-green); background: #F0FDF4; }
@@ -1696,15 +1741,15 @@ body {
 .compare-cap-card {
   display: flex;
   align-items: center;
-  background: #FFF7ED;
-  border: 1px solid #FED7AA;
-  border-left: 4px solid var(--sodium-alert);
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-left: 4px solid #DC2626;
   padding: 9px 12px;
   font-family: var(--font-mono);
   font-size: 11.4px;
   line-height: 1.25;
   font-weight: 700;
-  color: var(--sodium-alert);
+  color: #B91C1C;
   box-shadow: var(--plate-shadow);
 }
 
@@ -3406,7 +3451,6 @@ body.laser-active {
 .chain-card--critical:hover,
 .h2h-card--amber-soft:hover,
 .h2h-card--alert:hover,
-.compare-cap-card:not(.compare-cap-card--ht9):hover,
 .kpi-card--amber:hover,
 .kpi-card--alert:hover,
 .bento-card--amber:hover,
@@ -3422,7 +3466,9 @@ body.laser-active {
 }
 
 /* Crimson / Red Semantic Glow */
-.fig-mini-box--crimson:hover {
+.fig-mini-box--crimson:hover,
+.h2h-card--red:hover,
+.compare-cap-card:not(.compare-cap-card--ht9):hover {
   position: relative;
   z-index: 3;
   transform: translateY(-3px) !important;
@@ -4002,7 +4048,7 @@ html.export-pdf .deck-laser { display: none !important; }
                 <div class="mandate-tile__kpi"><span data-count-to="75" data-count-prefix="15&ndash;" data-count-suffix=" MWe">15&ndash;75 MWe</span></div>
                 <ul class="mandate-tile__bullets">
                   <li>&bull; <strong>Scope:</strong> Fuel&ndash;cladding selection for Oklo&rsquo;s pool-type Aurora SFR.</li>
-                  <li>&bull; <strong>Licensing:</strong> Aligned with <span class="code-chip">NUREG-2246</span> &amp; <span class="code-chip">NUREG/CR-7305</span>.</li>
+                  <li>&bull; <strong>Licensing:</strong> Aligned with <span class="code-chip">NUREG-2246</span> &amp; <span class="code-chip code-chip--punct">NUREG/CR-7305</span>.</li>
                 </ul>
               </div>
               <div class="mandate-tile mandate-tile--green">
@@ -4693,38 +4739,56 @@ html.export-pdf .deck-laser { display: none !important; }
               </div>
 
               <!-- Row 2 (Step 1: paired with Void Swelling curves) -->
-              <div class="h2h-card h2h-card--amber-soft" data-curve-target="fcc" data-step="1">
-                <span class="h2h-card__tag">02 &bull; Void Swelling (@ 200 dpa)</span>
+              <div class="h2h-card h2h-card--red" data-curve-target="fcc" data-step="1">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">02 &bull; Void Swelling (@ 200 dpa)</span>
+                  <span class="h2h-badge h2h-badge--red">DEAL-BREAKER</span>
+                </div>
                 <p>High FCC dislocation bias &rarr; steep breakaway swelling (<strong>~1%/dpa</strong>) after 45&ndash;90 dpa incubation.</p>
               </div>
               <div class="h2h-card h2h-card--green" data-curve-target="ht9" data-step="1">
-                <span class="h2h-card__tag">02 &bull; Void Swelling (@ 200 dpa)</span>
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">02 &bull; Void Swelling (@ 200 dpa)</span>
+                  <span class="h2h-badge h2h-badge--green">ADVANTAGE</span>
+                </div>
                 <p><span class="hl-green">Low BCC bias + dense lath/carbide sinks</span> &rarr;<br /><strong>&lt; 2% swelling</strong> up to 200 dpa (400&ndash;450 &deg;C).</p>
               </div>
 
               <!-- Row 3 (Step 2: paired with Charpy DBTT pulse) -->
               <div class="h2h-card h2h-card--green" data-step="2">
-                <span class="h2h-card__tag">03 &bull; Low-T Embrittlement (&lt; 400 &deg;C)</span>
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">03 &bull; Low-T Embrittlement (&lt; 400 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--green">ADVANTAGE</span>
+                </div>
                 <p>No ductile-to-brittle transition (no DBTT shift at low temperature).</p>
               </div>
-              <div class="h2h-card h2h-card--alert" data-step="2">
-                <span class="h2h-card__tag">03 &bull; Low-T Embrittlement (&lt; 400 &deg;C)</span>
+              <div class="h2h-card h2h-card--amber-soft" data-step="2">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">03 &bull; Low-T Embrittlement (&lt; 400 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--amber">TRADE-OFF</span>
+                </div>
                 <p>Loop hardening + Cr-rich &alpha;&prime; (&gt;9 wt% Cr) drive <strong>&Delta;DBTT &approx; +155 &deg;C</strong>, saturating by 10&ndash;17 dpa.</p>
               </div>
 
-              <!-- Row 4 (Step 3: paired with Verdict Banners) -->
+              <!-- Row 4 (Step 3: High-T Creep & FCCI) -->
               <div class="h2h-card h2h-card--amber-soft" data-step="3">
-                <span class="h2h-card__tag">04 &bull; High-T Creep &amp; FCCI (&gt; 600 &deg;C)</span>
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">04 &bull; High-T Creep &amp; FCCI (&gt; 600 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--amber">Ni-FCCI RISK</span>
+                </div>
                 <p>Higher initial thermal creep strength, but <strong>high Ni leaching accelerates FCCI</strong>.</p>
               </div>
               <div class="h2h-card h2h-card--alert" data-step="3">
-                <span class="h2h-card__tag">04 &bull; High-T Creep &amp; FCCI (&gt; 600 &deg;C)</span>
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">04 &bull; High-T Creep &amp; FCCI (&gt; 600 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--amber">650&nbsp;&deg;C CAP</span>
+                </div>
                 <p>Lath recovery &amp; M<sub>23</sub>C<sub>6</sub> coarsening cap thermal creep above <span class="hl-amber">600&ndash;650 &deg;C</span> (~60 MPa / 10<sup>5</sup> h at 600 &deg;C).</p>
               </div>
 
-              <!-- Bottom Aligned Banners (Step 3) -->
-              <div class="compare-cap-card" data-step="3">FCC CAP: ~10 at% BU (Runaway Void Swelling)</div>
-              <div class="compare-cap-card compare-cap-card--ht9" data-step="3">HT9 WINDOW: 400&ndash;650 &deg;C (&lt; 2% Swelling to 200 dpa)</div>
+              <!-- Bottom Aligned Banners (Step 4) -->
+              <div class="compare-cap-card" data-step="4">FCC CAP: ~10 at% BU (Runaway Void Swelling)</div>
+              <div class="compare-cap-card compare-cap-card--ht9" data-step="4">HT9 WINDOW: 400&ndash;650 &deg;C (&lt; 2% Swelling to 200 dpa)</div>
             </div>
 
             <div class="stacked-figs-2">
@@ -5343,7 +5407,7 @@ html.export-pdf .deck-laser { display: none !important; }
               </div>
               <div class="decision-box decision-box--amber" data-step="2">
                 <h4>KEY BOTTLENECKS &bull; Eutectic Margin, Joining &amp; Scale-Up</h4>
-                <p>Operating 9Cr-ODS near ~700&nbsp;&deg;C leaves only a <span class="hl-amber">~25&nbsp;&deg;C margin</span> to ~725&nbsp;&deg;C U&ndash;Fe eutectic (retaining an <strong>ID barrier</strong>).</p>
+                <p>Operating 9Cr-ODS near ~700&nbsp;&deg;C leaves only a <span class="hl-amber">~25&nbsp;&deg;C margin</span> to <span style="white-space:nowrap;">~725&nbsp;&deg;C</span> U&ndash;Fe eutectic (retaining an <strong>ID barrier</strong>).</p>
                 <p>Fusion welding coarsens Y&ndash;Ti&ndash;O nano-oxides, requiring qualified solid-state <strong>PRW end-caps</strong>, lower <strong>PM/MA tubing cost</strong>, tight He-gap QA, and <strong>TREAT (INL)</strong> transient tests.</p>
               </div>
             </div>
@@ -6534,7 +6598,7 @@ html.export-pdf .deck-laser { display: none !important; }
       return;
     }
 
-    // Slide 8: Synchronized 2x6 H2H Grid + Paired Step-Build (01 -> Step 1: 02+Curves -> Step 2: 03+DBTT Pulse -> Step 3: 04+Verdicts)
+    // Slide 8: Synchronized 2x6 H2H Grid + Paired 4-Step Build (01 -> Step 1: 02+Curves -> Step 2: 03+DBTT Pulse -> Step 3: 04 -> Step 4: Verdicts)
     if (slideNum === 8) {
       const heads = slide.querySelectorAll(".h2h-head");
       const visibleCards = isWaitingSteps
@@ -6811,11 +6875,11 @@ html.export-pdf .deck-laser { display: none !important; }
           void dbttCard.offsetWidth;
           dbttCard.classList.add("is-dbtt-pulsing");
         }
-      } else if (stepNum === 3) {
+      } else if (stepNum === 4) {
         const ht9 = slide.querySelector(".compare-cap-card--ht9");
         if (ht9) {
-          triggerShimmer(tl, ht9, 0.35);
-          if (AMBIENT_FX.slide8Emerald) tl.call(() => ht9.classList.add("is-pulsing"), null, 0.52);
+          triggerShimmer(tl, ht9, 0.28);
+          if (AMBIENT_FX.slide8Emerald) tl.call(() => ht9.classList.add("is-pulsing"), null, 0.45);
         }
       }
       return;
@@ -6924,7 +6988,7 @@ html.export-pdf .deck-laser { display: none !important; }
           slide.querySelectorAll(".s08-callout").forEach((c) => (c.style.opacity = "0"));
         } else if (stepNum === 2) {
           slide.querySelector(".s08-dbtt-card")?.classList.remove("is-dbtt-pulsing");
-        } else if (stepNum === 3) {
+        } else if (stepNum === 4) {
           slide.querySelector(".compare-cap-card--ht9")?.classList.remove("is-pulsing");
         }
       }

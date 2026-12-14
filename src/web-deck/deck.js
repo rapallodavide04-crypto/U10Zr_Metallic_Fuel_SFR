@@ -810,7 +810,7 @@
       return;
     }
 
-    // Slide 8: Synchronized 2x6 H2H Grid + Paired Step-Build (01 -> Step 1: 02+Curves -> Step 2: 03+DBTT Pulse -> Step 3: 04+Verdicts)
+    // Slide 8: Synchronized 2x6 H2H Grid + Paired 4-Step Build (01 -> Step 1: 02+Curves -> Step 2: 03+DBTT Pulse -> Step 3: 04 -> Step 4: Verdicts)
     if (slideNum === 8) {
       const heads = slide.querySelectorAll(".h2h-head");
       const visibleCards = isWaitingSteps
@@ -1087,11 +1087,11 @@
           void dbttCard.offsetWidth;
           dbttCard.classList.add("is-dbtt-pulsing");
         }
-      } else if (stepNum === 3) {
+      } else if (stepNum === 4) {
         const ht9 = slide.querySelector(".compare-cap-card--ht9");
         if (ht9) {
-          triggerShimmer(tl, ht9, 0.35);
-          if (AMBIENT_FX.slide8Emerald) tl.call(() => ht9.classList.add("is-pulsing"), null, 0.52);
+          triggerShimmer(tl, ht9, 0.28);
+          if (AMBIENT_FX.slide8Emerald) tl.call(() => ht9.classList.add("is-pulsing"), null, 0.45);
         }
       }
       return;
@@ -1200,7 +1200,7 @@
           slide.querySelectorAll(".s08-callout").forEach((c) => (c.style.opacity = "0"));
         } else if (stepNum === 2) {
           slide.querySelector(".s08-dbtt-card")?.classList.remove("is-dbtt-pulsing");
-        } else if (stepNum === 3) {
+        } else if (stepNum === 4) {
           slide.querySelector(".compare-cap-card--ht9")?.classList.remove("is-pulsing");
         }
       }
