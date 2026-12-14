@@ -67,24 +67,134 @@ def _inline_local_fonts_css(deck_dir: Path) -> str:
     return re.sub(r"url\(([^)]+)\)", repl, css)
 
 
-def _optimize_backdrop_uri(aurora_path: Path) -> str:
-    try:
-        from PIL import Image, ImageOps
+def _build_static_fonts_css(deck_dir: Path) -> str:
+    """
+    Build @font-face CSS using ONLY static fonts so Chromium embeds native /Type0
+    TrueType vector fonts instead of exploding variable WOFF2 fonts into slow /Type3
+    glyph streams (major cause of slow/blurry progressive rendering in Google Drive).
+    Falls back gracefully to _inline_local_fonts_css if fontTools/brotli is absent.
+    """
+    fonts_dir = deck_dir / "vendor" / "fonts"
+    rules: list[str] = []
 
-        with Image.open(aurora_path) as im:
-            im = ImageOps.exif_transpose(im)
-            if im.mode != "RGB":
-                im = im.convert("RGB")
-            long_edge = max(im.size)
-            if long_edge > 1280:
-                scale = 1280 / long_edge
+    # IBM Plex Mono weights 500/600/700 are already static WOFF2 -> native /Type0
+    for weight in (500, 600, 700):
+        p = fonts_dir / f"ibm-plex-mono-{weight}-latin.woff2"
+        if p.exists():
+            uri = _file_to_data_uri(p, "font/woff2")
+            rules.append(
+                f"@font-face {{ font-family: 'IBM Plex Mono'; font-style: normal; "
+                f"font-weight: {weight}; font-display: block; src: url('{uri}') format('woff2'); }}"
+            )
+
+    try:
+        from fontTools.ttLib import TTFont
+        from fontTools.varLib.instancer import instantiateVariableFont
+
+        def _add_static_instances(
+            family: str, var_filename: str, weights: tuple[int, ...]
+        ) -> None:
+            var_path = fonts_dir / var_filename
+            if not var_path.exists():
+                return
+            base_font = TTFont(str(var_path))
+            for weight in weights:
+                inst = instantiateVariableFont(base_font, {"wght": weight}, inplace=False)
+                inst.flavor = None  # Export uncompressed TrueType (.ttf) for direct /Type0 embedding
+                buf = io.BytesIO()
+                inst.save(buf)
+                uri = f"data:font/ttf;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
+                rules.append(
+                    f"@font-face {{ font-family: '{family}'; font-style: normal; "
+                    f"font-weight: {weight}; font-display: block; src: url('{uri}') format('truetype'); }}"
+                )
+
+        _add_static_instances("Plus Jakarta Sans", "plus-jakarta-sans-600-700-latin.woff2", (600, 700))
+        _add_static_instances("Inter", "inter-400-700-latin.woff2", (400, 500, 600, 700))
+        return "\n".join(rules)
+    except Exception:
+        return _inline_local_fonts_css(deck_dir)
+
+
+def _optimize_polito_logo_uri(logo_path: Path, target_width: int = 420) -> str:
+    """Keep PoliTo logo >300 DPI (4K crisp at 44px height) while cutting raw bitmap RAM."""
+    try:
+        from PIL import Image
+
+        with Image.open(logo_path) as im:
+            im = im.convert("RGBA")
+            if im.width > target_width:
+                scale = target_width / im.width
                 im = im.resize(
-                    (max(1, round(im.width * scale)), max(1, round(im.height * scale))),
+                    (target_width, max(1, round(im.height * scale))),
                     Image.Resampling.LANCZOS,
                 )
             buf = io.BytesIO()
-            im.save(buf, format="JPEG", quality=82, optimize=True, progressive=False, subsampling=2)
-            return f"data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
+            im.save(buf, format="PNG", optimize=True)
+            return f"data:image/png;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
+    except Exception:
+        return _file_to_data_uri(logo_path, "image/png")
+
+
+def _build_composited_backdrop_uri(aurora_path: Path, width: int = 1654, height: int = 2339) -> str:
+    """
+    Pre-composite the 3 full-page A4 background layers (160deg navy gradient +
+    Oklo Aurora photo at 12% opacity + vertical dark veil) into ONE flat, opaque
+    baseline 4:2:0 JPEG at 200 DPI A4 (1654x2339).
+    Eliminates all PDF Shading/Tiling Patterns and full-page Transparency Groups
+    so Google Drive renders the page crisp almost instantaneously.
+    """
+    try:
+        import math
+        import numpy as np
+        from PIL import Image, ImageOps
+
+        # 1. Base CSS linear-gradient(160deg, #164478 0%, #0B2545 52%, #06152B 100%)
+        angle = math.radians(160.0)
+        dx, dy = math.sin(angle), -math.cos(angle)
+        grad_len = abs(width * dx) + abs(height * dy)
+        xs = np.linspace(0.0, width - 1.0, width, dtype=np.float32) - (width - 1.0) * 0.5
+        ys = np.linspace(0.0, height - 1.0, height, dtype=np.float32) - (height - 1.0) * 0.5
+        proj = ys[:, None] * dy + xs[None, :] * dx
+        t = np.clip(proj / grad_len + 0.5, 0.0, 1.0)
+
+        c0 = np.array([0x16, 0x44, 0x78], dtype=np.float32)
+        c1 = np.array([0x0B, 0x25, 0x45], dtype=np.float32)
+        c2 = np.array([0x06, 0x15, 0x2B], dtype=np.float32)
+
+        t_lo = np.clip(t / 0.52, 0.0, 1.0)[..., None]
+        t_hi = np.clip((t - 0.52) / 0.48, 0.0, 1.0)[..., None]
+        mask_hi = (t >= 0.52)[..., None]
+        canvas = np.where(mask_hi, c1 + (c2 - c1) * t_hi, c0 + (c1 - c0) * t_lo)
+
+        # 2. Architectural photo backdrop (object-fit: cover; object-position: 50% 35%; opacity: 0.12)
+        with Image.open(aurora_path) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            fitted = ImageOps.fit(
+                im, (width, height), method=Image.Resampling.LANCZOS, centering=(0.5, 0.35)
+            )
+            photo = np.asarray(fitted, dtype=np.float32)
+        canvas = canvas * 0.88 + photo * 0.12
+
+        # 3. Vertical veil: rgba(11,37,69,0.58) 0% -> rgba(11,37,69,0.78) 54% -> rgba(6,21,43,0.94) 100%
+        v = np.linspace(0.0, 1.0, height, dtype=np.float32)[:, None]
+        v_lo = np.clip(v / 0.54, 0.0, 1.0)
+        v_hi = np.clip((v - 0.54) / 0.46, 0.0, 1.0)
+        vmask = v >= 0.54
+
+        v_rgb = np.where(
+            vmask[..., None],
+            c1 + (c2 - c1) * v_hi[..., None],
+            np.broadcast_to(c1, (height, 1, 3)),
+        )
+        v_alpha = np.where(vmask, 0.78 + (0.94 - 0.78) * v_hi, 0.58 + (0.78 - 0.58) * v_lo)[..., None]
+        out = np.clip(canvas * (1.0 - v_alpha) + v_rgb * v_alpha, 0.0, 255.0).astype(np.uint8)
+
+        buf = io.BytesIO()
+        Image.fromarray(out, mode="RGB").save(
+            buf, format="JPEG", quality=84, optimize=True, progressive=False, subsampling=2
+        )
+        return f"data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
     except Exception:
         return _file_to_data_uri(aurora_path, "image/jpeg")
 
@@ -107,11 +217,13 @@ def _build_qr_svg(url: str) -> str:
 
 def _render_launcher_html(repo_root: Path, url: str) -> str:
     deck_dir = repo_root / "src" / "web-deck"
-    fonts_css = _inline_local_fonts_css(deck_dir)
-    polito_logo_uri = _file_to_data_uri(
-        repo_root / "assets" / "branding" / "polito_logo_2021_white.png", "image/png"
+    fonts_css = _build_static_fonts_css(deck_dir)
+    polito_logo_uri = _optimize_polito_logo_uri(
+        repo_root / "assets" / "branding" / "polito_logo_2021_white.png"
     )
-    aurora_uri = _optimize_backdrop_uri(repo_root / "assets" / "branding" / "oklo-aurora.jpg")
+    aurora_uri = _build_composited_backdrop_uri(
+        repo_root / "assets" / "branding" / "oklo-aurora.jpg"
+    )
     qr_svg = _build_qr_svg(url)
     clean_url = url.replace("https://", "").rstrip("/")
     if "/" in clean_url:
@@ -158,11 +270,11 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       height: 297mm;
       padding: 15mm 16mm 14mm 16mm;
       color: #FFFFFF;
-      background: linear-gradient(160deg, #164478 0%, #0B2545 52%, #06152B 100%);
+      background: #0B2545;
       overflow: hidden;
     }}
 
-    /* Subtle architectural photo backdrop */
+    /* Pre-composited opaque architectural backdrop (zero PDF transparency/patterns) */
     .bg-photo {{
       position: absolute;
       inset: 0;
@@ -173,18 +285,11 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
     .bg-photo img {{
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 35%;
-      opacity: 0.12;
-    }}
-    .bg-photo::after {{
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(11, 37, 69, 0.58) 0%, rgba(11, 37, 69, 0.78) 54%, rgba(6, 21, 43, 0.94) 100%);
+      display: block;
+      object-fit: fill;
     }}
 
-    /* Centered Symmetric SFR Hexagonal Core Lattice Watermark */
+    /* Centered Symmetric SFR Hexagonal Core Lattice Watermark (pure opaque 4K vector) */
     .hex-watermark {{
       position: absolute;
       left: 50%;
@@ -193,7 +298,6 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       width: 124mm;
       height: 124mm;
       z-index: 1;
-      opacity: 0.24;
       pointer-events: none;
     }}
 
@@ -210,7 +314,7 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 5.5mm;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid #355172;
     }}
 
     .course-badge {{
@@ -221,8 +325,8 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       font-weight: 600;
       letter-spacing: 0.04em;
       color: #E2E8F0;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #203E63;
+      border: 1px solid #345072;
       border-radius: 2px;
     }}
 
@@ -251,8 +355,8 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #FDBA74;
-      background: rgba(224, 90, 0, 0.20);
-      border: 1px solid rgba(251, 146, 60, 0.42);
+      background: #37343E;
+      border: 1px solid #715646;
       border-radius: 2px;
     }}
 
@@ -307,8 +411,8 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       font-size: 11px;
       font-weight: 600;
       color: #E2E8F0;
-      background: rgba(11, 37, 69, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.30);
+      background: #0C2748;
+      border: 1px solid #364E6E;
       border-radius: 2px;
       white-space: nowrap;
     }}
@@ -458,8 +562,8 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       justify-content: center;
       text-align: center;
       padding: 13px 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: #17273D;
+      border: 1px solid #2A3A51;
       border-radius: 2px;
       gap: 5px;
     }}
@@ -492,7 +596,7 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       align-items: flex-end;
       gap: 16px;
       padding-top: 5.5mm;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1px solid #303E52;
       font-size: 12px;
       line-height: 1.55;
       color: #CBD5E1;
@@ -509,7 +613,7 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
       font-family: "IBM Plex Mono", monospace;
       font-size: 10.5px;
       color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.14);
+      background: #2B394E;
       border-radius: 2px;
     }}
 
@@ -525,9 +629,9 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
     </div>
 
     <svg class="hex-watermark" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="200" cy="196" r="176" fill="none" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.34" stroke-dasharray="6 4" />
-      <circle cx="200" cy="196" r="162" fill="none" stroke="#93C5FD" stroke-width="1.5" stroke-opacity="0.44" />
-      <g transform="translate(200, 196) scale(0.80) translate(-200, -172)" fill="none" stroke="#93C5FD" stroke-width="1.6" stroke-opacity="0.58">
+      <circle cx="200" cy="196" r="176" fill="none" stroke="#14345C" stroke-width="1" />
+      <circle cx="200" cy="196" r="162" fill="none" stroke="#1B3A60" stroke-width="1.5" />
+      <g transform="translate(200, 196) scale(0.80) translate(-200, -172)" fill="none" stroke="#204066" stroke-width="1.6">
         <polygon points="326,52 368,76 368,124 326,148 284,124 284,76" />
         <polygon points="326,196 368,220 368,268 326,292 284,268 284,220" />
         <polygon points="200,268 242,292 242,340 200,364 158,340 158,292" />
@@ -540,21 +644,21 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
         <polygon points="158,196 200,220 200,268 158,292 116,268 116,220" />
         <polygon points="116,124 158,148 158,196 116,220 74,196 74,148" />
         <polygon points="158,52 200,76 200,124 158,148 116,124 116,76" />
-        <polygon points="200,124 242,148 242,196 200,220 158,196 158,148" fill="#F59E0B" fill-opacity="0.14" stroke="#F59E0B" stroke-width="2.8" stroke-opacity="1" />
-        <circle cx="200" cy="172" r="13.5" stroke="#FBBF24" stroke-width="2.2" stroke-opacity="1" fill="#0B2545" fill-opacity="0.6" />
-        <circle cx="200" cy="172" r="8.2" fill="#E05A00" fill-opacity="0.95" stroke="#FDE68A" stroke-width="1" />
-        <circle cx="242" cy="100" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
-        <circle cx="284" cy="172" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
-        <circle cx="242" cy="244" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
-        <circle cx="158" cy="244" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
-        <circle cx="116" cy="172" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
-        <circle cx="158" cy="100" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
-        <circle cx="200" cy="144" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
-        <circle cx="224" cy="158" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
-        <circle cx="224" cy="186" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
-        <circle cx="200" cy="200" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
-        <circle cx="176" cy="186" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
-        <circle cx="176" cy="158" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
+        <polygon points="200,124 242,148 242,196 200,220 158,196 158,148" fill="#152E4C" stroke="#45463E" stroke-width="2.8" />
+        <circle cx="200" cy="172" r="13.5" stroke="#464E44" stroke-width="2.2" fill="#0B2546" />
+        <circle cx="200" cy="172" r="8.2" fill="#3D353C" stroke="#47575C" stroke-width="1" />
+        <circle cx="242" cy="100" r="5" stroke="#1B3B61" />
+        <circle cx="284" cy="172" r="5" stroke="#1B3B61" />
+        <circle cx="242" cy="244" r="5" stroke="#1B3B61" />
+        <circle cx="158" cy="244" r="5" stroke="#1B3B61" />
+        <circle cx="116" cy="172" r="5" stroke="#1B3B61" />
+        <circle cx="158" cy="100" r="5" stroke="#1B3B61" />
+        <circle cx="200" cy="144" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
+        <circle cx="224" cy="158" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
+        <circle cx="224" cy="186" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
+        <circle cx="200" cy="200" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
+        <circle cx="176" cy="186" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
+        <circle cx="176" cy="158" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
       </g>
     </svg>
 
@@ -586,7 +690,7 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
         <div class="cta-col">
           <div class="cta-eyebrow">Always Up to Date &bull; Live Web Link</div>
           <h2 class="cta-heading">Open Interactive Deck</h2>
-          <a class="cta-btn" href="{url}">LAUNCH PRESENTATION &nbsp;&nearr;</a>
+          <a class="cta-btn" href="{url}">LAUNCH PRESENTATION <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 11L11 3M5 3H11V9" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/></svg></a>
           <a class="cta-url" href="{url}">{display_url_html}</a>
           <p class="cta-hint">Click button or link &bull; Scan QR on Mobile</p>
         </div>
