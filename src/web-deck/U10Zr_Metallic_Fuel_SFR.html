@@ -13,9 +13,9 @@
 </head>
 <body>
   <div class="deck-viewport">
+    <div class="stage-ambient-glow" aria-hidden="true"></div>
+    <div class="deck-progress" aria-hidden="true"><div class="deck-progress__fill" id="deck-progress-fill"></div></div>
     <main id="deck-stage" class="deck-stage">
-      <div class="stage-ambient-glow" aria-hidden="true"></div>
-      <div class="deck-progress" aria-hidden="true"><div class="deck-progress__fill" id="deck-progress-fill"></div></div>
 
       <!-- ==================== SLIDE 1: COVER ==================== -->
       <section class="slide slide--cover" data-slide="1">
@@ -95,7 +95,7 @@
 
         <div class="cover-content">
           <div class="cover-topbar">
-            <div class="cover-badge">01TVMXY / 01TVMND &ndash; Advanced Materials for Nuclear Applications (A.Y. 2026/27)</div>
+            <div class="cover-badge">Advanced Materials for Nuclear Applications (A.Y. 2026/27)</div>
             <div class="cover-logo">
               <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
             </div>
@@ -105,10 +105,10 @@
             <div class="cover-accent-rule"></div>
             <p class="cover-subtitle">Materials Selection, Degradation Mechanisms &amp; Cladding Trade-Off</p>
             <div class="cover-tags">
-              <span class="cover-tag">U-10 wt% Zr</span>
-              <span class="cover-tag">Liquid Na Bond</span>
+              <span class="cover-tag">Oklo Aurora SFR</span>
+              <span class="cover-tag">U-10 wt% Zr Fuel</span>
               <span class="cover-tag">HT9 vs 9Cr-ODS</span>
-              <span class="cover-tag">NUREG/CR-7305</span>
+              <span class="cover-tag">Two-Stage Roadmap</span>
             </div>
             <a class="pdf-web-link" href="https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/" target="_blank" rel="noopener">Interactive Web Version (HTML) &nearr;</a>
           </div>
@@ -146,14 +146,6 @@
                   <li>&bull; <strong>Licensing:</strong> Aligned with <span class="code-chip">NUREG-2246</span> &amp; <span class="code-chip code-chip--punct">NUREG/CR-7305</span>.</li>
                 </ul>
               </div>
-              <div class="mandate-tile mandate-tile--green">
-                <div class="mandate-tile__eyebrow">Why Metallic Fuel</div>
-                <div class="mandate-tile__kpi"><span data-count-to="14.4" data-count-decimals="1" data-count-prefix="~">~14.4</span> g<sub>HM</sub>/cm&sup3;</div>
-                <ul class="mandate-tile__bullets">
-                  <li>&bull; <strong>Density:</strong> +48% theor. vs MOX (~9.7); ~10.8 smeared (75% SD, ~+30% in-pin).</li>
-                  <li>&bull; <strong>Passive safety:</strong> Axial expansion &amp; low stored heat (small Doppler swing).</li>
-                </ul>
-              </div>
               <div class="mandate-tile mandate-tile--amber">
                 <div class="mandate-tile__eyebrow">Core Operating Envelope</div>
                 <div class="mandate-tile__kpi"><span data-count-to="650" data-count-prefix="&le; " data-count-suffix=" &deg;C">&le; 650 &deg;C</span> &bull; <span data-count-to="200" data-count-prefix="100&ndash;" data-count-suffix=" dpa">100&ndash;200 dpa</span></div>
@@ -162,22 +154,17 @@
                   <li>&bull; <strong>Heritage:</strong> Grounded in legacy US EBR-II &amp; FFTF irradiations.</li>
                 </ul>
               </div>
+              <div class="mandate-tile mandate-tile--green">
+                <div class="mandate-tile__eyebrow">Why Metallic Fuel</div>
+                <div class="mandate-tile__kpi"><span data-count-to="14.4" data-count-decimals="1" data-count-prefix="~">~14.4</span> g<sub>HM</sub>/cm&sup3;</div>
+                <ul class="mandate-tile__bullets">
+                  <li>&bull; <strong>Density:</strong> +48% theor. vs MOX (~9.7); ~10.8 smeared (75% SD, ~+30% in-pin).</li>
+                  <li>&bull; <strong>Passive safety:</strong> Axial expansion &amp; low stored heat (small Doppler swing).</li>
+                </ul>
+              </div>
             </div>
 
             <div class="dual-visual">
-              <figure class="figure-card">
-                <div class="figure-card__stage">
-                  <span class="figure-card__badge">3D Materials Map</span>
-                  <img src="../../assets/figures/s02-zinkle-was-3d.jpg" alt="Zinkle Was Petti Ukai 3D materials map" data-fallback />
-                  <div class="figure-placeholder">
-                    <span class="figure-placeholder__tag">Figure Placeholder</span>
-                    <span class="figure-placeholder__path">assets/figures/s02-zinkle-was-3d.jpg</span>
-                    <span class="figure-placeholder__hint">3D Temperature vs dpa vs Corrosion map (Was et al., 2019) with SFR window highlighted.</span>
-                  </div>
-                </div>
-                <figcaption class="figure-card__caption">Adapted from Was et al., J. Nucl. Mater. 527 (2019) 151837. <span class="cite-chip" data-jump-ref="9" role="button" tabindex="0" title="Go to Reference [9] (Slide 14)">[9]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
-              </figure>
-
               <div class="aurora-col">
                 <figure class="figure-card">
                   <div class="figure-card__stage figure-card__stage--cover16x9">
@@ -193,6 +180,19 @@
                   <p><strong>Licensing Basis:</strong> NRC Aurora Fuel Qualification Report (submitted Nov 2026), aligned with NUREG-2246 &amp; NUREG/CR-7305.</p>
                 </div>
               </div>
+
+              <figure class="figure-card">
+                <div class="figure-card__stage">
+                  <span class="figure-card__badge">3D Materials Map</span>
+                  <img src="../../assets/figures/s02-zinkle-was-3d.jpg" alt="Zinkle Was Petti Ukai 3D materials map" data-fallback />
+                  <div class="figure-placeholder">
+                    <span class="figure-placeholder__tag">Figure Placeholder</span>
+                    <span class="figure-placeholder__path">assets/figures/s02-zinkle-was-3d.jpg</span>
+                    <span class="figure-placeholder__hint">3D Temperature vs dpa vs Corrosion map (Was et al., 2019) with SFR window highlighted.</span>
+                  </div>
+                </div>
+                <figcaption class="figure-card__caption">Adapted from Was et al., J. Nucl. Mater. 527 (2019) 151837. <span class="cite-chip" data-jump-ref="9" role="button" tabindex="0" title="Go to Reference [9] (Slide 14)">[9]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -232,82 +232,90 @@
                     <marker id="s03-arrowDark" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
                       <path d="M0,1 L6,3.5 L0,6 Z" fill="#334155"/>
                     </marker>
+                    <marker id="s03-arrowOrange" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                      <path d="M0,1 L6,3.5 L0,6 Z" fill="#D97706"/>
+                    </marker>
                     <pattern id="s03-slugHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                       <line x1="0" y1="0" x2="0" y2="8" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.18"/>
                     </pattern>
                   </defs>
                   <rect width="640" height="480" fill="#FFFFFF"/>
-                  <text x="28" y="28" font-size="13" font-weight="700" fill="#003B73" letter-spacing="0.3">LONGITUDINAL SECTION (SCHEMATIC — NOT TO SCALE)</text>
+                  <text x="28" y="24" font-size="13" font-weight="700" fill="#003B73" letter-spacing="0.3">LONGITUDINAL SECTION (SCHEMATIC — NOT TO SCALE)</text>
                   <g class="s03-layer s03-wire" data-pin-layer="wire" style="cursor:pointer;">
-                    <path d="M48,92 Q93.3,78 138.6,92 T229.3,92 T320,92 T410.6,92 T501.3,92 T592,92" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <path d="M48,84 Q93.3,70 138.6,84 T229.3,84 T320,84 T410.6,84 T501.3,84 T592,84" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 3"/>
                   </g>
                   <g class="s03-layer s03-clad" data-pin-layer="clad" style="cursor:pointer;">
-                    <rect x="36" y="92" width="568" height="60" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
-                    <rect x="36" y="92" width="24" height="60" rx="2" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
-                    <rect x="580" y="92" width="24" height="60" rx="2" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
-                    <rect x="60" y="99" width="520" height="46" fill="#F1F5F9"/>
+                    <rect x="36" y="84" width="568" height="60" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                    <rect x="36" y="84" width="24" height="60" rx="2" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
+                    <rect x="580" y="84" width="24" height="60" rx="2" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
+                    <rect x="60" y="91" width="520" height="46" fill="#F1F5F9"/>
                   </g>
                   <g class="s03-layer s03-na" data-pin-layer="na" style="cursor:pointer;">
-                    <rect x="60" y="99" width="222" height="46" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+                    <rect x="60" y="91" width="222" height="46" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
                   </g>
                   <g class="s03-layer s03-slug" data-pin-layer="slug" style="cursor:pointer;">
-                    <rect x="64" y="105" width="204" height="34" rx="2" fill="#1E3A8A" fill-opacity="0.82" stroke="#0B2545" stroke-width="1.2"/>
-                    <rect x="64" y="105" width="204" height="34" rx="2" fill="url(#s03-slugHatch)"/>
-                    <text x="166" y="126" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">U-10 wt% Zr Fuel Slug</text>
+                    <rect x="64" y="97" width="204" height="34" rx="2" fill="#1E3A8A" fill-opacity="0.82" stroke="#0B2545" stroke-width="1.2"/>
+                    <rect x="64" y="97" width="204" height="34" rx="2" fill="url(#s03-slugHatch)"/>
+                    <text x="166" y="118" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">U-10 wt% Zr Fuel Slug</text>
                   </g>
                   <g class="s03-layer s03-plenum" data-pin-layer="plenum" style="cursor:pointer;">
-                    <rect x="282" y="99" width="298" height="46" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
-                    <text x="431" y="119" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Fission Gas Plenum</text>
-                    <text x="431" y="134" font-size="10.5" font-weight="600" fill="#003B73" text-anchor="middle">1.4× fuel volume</text>
+                    <rect x="282" y="91" width="298" height="46" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+                    <text x="431" y="111" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Fission Gas Plenum</text>
+                    <text x="431" y="126" font-size="10.5" font-weight="600" fill="#003B73" text-anchor="middle">1.4× fuel volume</text>
                   </g>
                   <g class="s03-callout">
-                    <line class="s03-leader" x1="274.6" y1="65" x2="274.6" y2="83" stroke="#475569" stroke-width="1.2" marker-end="url(#s03-arrowDark)"/>
-                    <text x="274.6" y="60" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Helical Wire-Wrap</text>
-                    <text x="36" y="172" font-size="10.5" font-weight="600" fill="#475569" text-anchor="start">Bottom HT9 End-Plug</text>
-                    <text x="604" y="172" font-size="10.5" font-weight="600" fill="#475569" text-anchor="end">Top HT9 End-Plug (Plenum)</text>
-                    <line class="s03-leader" x1="166" y1="181" x2="166" y2="154" stroke="#334155" stroke-width="1.2" marker-end="url(#s03-arrowDark)"/>
-                    <text x="166" y="196" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">HT9 Cladding Tube</text>
-                    <path class="s03-leader" d="M390,181 L390,169 L275,169 L275,132" fill="none" stroke="#D97706" stroke-width="1.4" marker-end="url(#s03-arrowDark)"/>
-                    <text x="390" y="196" font-size="10.8" font-weight="700" fill="#C2410C" text-anchor="middle">Liquid Na Bond (25% gap → 75% fuel SD)</text>
+                    <line class="s03-leader" x1="274.6" y1="57" x2="274.6" y2="75" stroke="#475569" stroke-width="1.2" marker-end="url(#s03-arrowDark)"/>
+                    <text x="274.6" y="52" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Helical Wire-Wrap</text>
+                    <text x="36" y="162" font-size="10.5" font-weight="600" fill="#475569" text-anchor="start">Bottom HT9 End-Plug</text>
+                    <text x="604" y="162" font-size="10.5" font-weight="600" fill="#475569" text-anchor="end">Top HT9 End-Plug (Plenum)</text>
+                    <line class="s03-leader" x1="166" y1="171" x2="166" y2="146" stroke="#334155" stroke-width="1.2" marker-end="url(#s03-arrowDark)"/>
+                    <text x="166" y="185" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">HT9 Cladding Tube</text>
+                    <path class="s03-leader" d="M390,171 L390,160 L275,160 L275,124" fill="none" stroke="#D97706" stroke-width="1.4" marker-end="url(#s03-arrowOrange)"/>
+                    <text x="390" y="185" font-size="10.8" font-weight="700" fill="#C2410C" text-anchor="middle">Liquid Na Bond (25% gap → 75% fuel SD)</text>
+                    <line x1="36" y1="212" x2="604" y2="212" stroke="#334155" stroke-width="1.2"/>
+                    <line x1="36" y1="169" x2="36" y2="218" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <line x1="604" y1="169" x2="604" y2="218" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <rect x="136" y="200" width="368" height="24" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="320" y="216" font-size="10.6" font-weight="700" fill="#1E293B" text-anchor="middle">Typical commercial pin ≈ 2.0–2.5 m (fuel col. ~0.8–1.0 m)</text>
                   </g>
-                  <line x1="28" y1="226" x2="612" y2="226" stroke="#E2E8F0" stroke-width="1.5"/>
-                  <text x="28" y="256" font-size="13" font-weight="700" fill="#003B73" letter-spacing="0.3">RADIAL CROSS-SECTION (NUREG/CR-7305 REFERENCE)</text>
+                  <line x1="28" y1="238" x2="612" y2="238" stroke="#E2E8F0" stroke-width="1.5"/>
+                  <text x="28" y="262" font-size="13" font-weight="700" fill="#003B73" letter-spacing="0.3">RADIAL CROSS-SECTION (NUREG/CR-7305 REFERENCE)</text>
                   <g class="s03-layer s03-ring s03-clad" data-pin-layer="clad" style="cursor:pointer;">
-                    <circle cx="216" cy="366" r="82" fill="#CBD5E1" stroke="#334155" stroke-width="2.2"/>
+                    <circle cx="216" cy="372" r="82" fill="#CBD5E1" stroke="#334155" stroke-width="2.2"/>
                   </g>
                   <g class="s03-layer s03-ring s03-na" data-pin-layer="na" style="cursor:pointer;">
-                    <circle cx="216" cy="366" r="67" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+                    <circle cx="216" cy="372" r="67" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
                   </g>
                   <g class="s03-layer s03-ring s03-slug" data-pin-layer="slug" style="cursor:pointer;">
-                    <circle cx="216" cy="366" r="58" fill="#1E3A8A" fill-opacity="0.85" stroke="#0B2545" stroke-width="1.5"/>
-                    <circle cx="216" cy="366" r="58" fill="url(#s03-slugHatch)"/>
-                    <text x="216" y="363" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">U-10Zr</text>
-                    <text x="216" y="378" font-size="10.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Slug</text>
+                    <circle cx="216" cy="372" r="58" fill="#1E3A8A" fill-opacity="0.85" stroke="#0B2545" stroke-width="1.5"/>
+                    <circle cx="216" cy="372" r="58" fill="url(#s03-slugHatch)"/>
+                    <text x="216" y="369" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">U-10Zr</text>
+                    <text x="216" y="384" font-size="10.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Slug</text>
                   </g>
                   <g class="s03-layer s03-ring s03-wire" data-pin-layer="wire" style="cursor:pointer;">
-                    <circle cx="285" cy="305" r="10.5" fill="#94A3B8" stroke="#334155" stroke-width="1.6"/>
+                    <circle cx="285" cy="311" r="10.5" fill="#94A3B8" stroke="#334155" stroke-width="1.6"/>
                   </g>
                   <g class="s03-callout">
-                    <line class="s03-leader" x1="292" y1="301" x2="336" y2="279" stroke="#475569" stroke-width="1.2"/>
-                    <text x="340" y="282" font-size="10.5" font-weight="600" fill="#475569">Helical Wire-Wrap Spacer</text>
-                    <line class="s03-leader" x1="248" y1="340" x2="340" y2="318" stroke="#003B73" stroke-width="1.4"/>
-                    <circle cx="248" cy="340" r="2.5" fill="#FFFFFF" stroke="#003B73" stroke-width="1.4"/>
-                    <rect x="340" y="300" width="272" height="36" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
-                    <text x="352" y="322" font-size="11.2" font-weight="700" fill="#003B73">U-10Zr Fuel Slug: OD ≈ 5.0 mm (4.94 mm)</text>
-                    <line class="s03-leader" x1="278.5" y1="366" x2="340" y2="368" stroke="#D97706" stroke-width="1.4"/>
-                    <circle cx="278.5" cy="366" r="2.5" fill="#D97706"/>
-                    <rect x="340" y="350" width="272" height="36" rx="2" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
-                    <text x="352" y="372" font-size="11" font-weight="700" fill="#C2410C">Liquid Na Bond: 25% gap → 75% fuel SD</text>
-                    <line class="s03-leader" x1="284" y1="396" x2="340" y2="424" stroke="#334155" stroke-width="1.4"/>
-                    <circle cx="284" cy="396" r="2.5" fill="#334155"/>
-                    <rect x="340" y="402" width="272" height="46" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
-                    <text x="352" y="422" font-size="11.5" font-weight="700" fill="#1E293B">HT9 Cladding: OD = 6.9 mm</text>
-                    <text x="352" y="438" font-size="11" font-weight="600" fill="#475569">Wall thickness = 0.6 mm (PICT &#8804; 650 °C)</text>
-                    <line x1="112" y1="284" x2="112" y2="448" stroke="#334155" stroke-width="1.2"/>
-                    <line x1="106" y1="284" x2="132" y2="284" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
-                    <line x1="106" y1="448" x2="132" y2="448" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
-                    <rect x="28" y="353" width="74" height="26" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
-                    <text x="65" y="370" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Ø 6.9 mm</text>
+                    <line class="s03-leader" x1="292" y1="307" x2="336" y2="285" stroke="#475569" stroke-width="1.2"/>
+                    <text x="340" y="288" font-size="10.5" font-weight="600" fill="#475569">Helical Wire-Wrap Spacer</text>
+                    <line class="s03-leader" x1="248" y1="346" x2="340" y2="324" stroke="#003B73" stroke-width="1.4"/>
+                    <circle cx="248" cy="346" r="2.5" fill="#FFFFFF" stroke="#003B73" stroke-width="1.4"/>
+                    <rect x="340" y="306" width="272" height="36" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="352" y="328" font-size="11.2" font-weight="700" fill="#003B73">U-10Zr Fuel Slug: OD ≈ 5.0 mm (4.94 mm)</text>
+                    <line class="s03-leader" x1="278.5" y1="372" x2="340" y2="374" stroke="#D97706" stroke-width="1.4"/>
+                    <circle cx="278.5" cy="372" r="2.5" fill="#D97706"/>
+                    <rect x="340" y="356" width="272" height="36" rx="2" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+                    <text x="352" y="378" font-size="11" font-weight="700" fill="#C2410C">Liquid Na Bond: 25% gap → 75% fuel SD</text>
+                    <line class="s03-leader" x1="284" y1="402" x2="340" y2="430" stroke="#334155" stroke-width="1.4"/>
+                    <circle cx="284" cy="402" r="2.5" fill="#334155"/>
+                    <rect x="340" y="408" width="272" height="46" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="352" y="428" font-size="11.5" font-weight="700" fill="#1E293B">HT9 Cladding: OD = 6.9 mm</text>
+                    <text x="352" y="444" font-size="11" font-weight="600" fill="#475569">Wall thickness = 0.6 mm (PICT &#8804; 650 °C)</text>
+                    <line x1="112" y1="290" x2="112" y2="454" stroke="#334155" stroke-width="1.2"/>
+                    <line x1="106" y1="290" x2="132" y2="290" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <line x1="106" y1="454" x2="132" y2="454" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <rect x="28" y="359" width="74" height="26" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="65" y="376" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Ø 6.9 mm</text>
                   </g>
                 </svg>
               </div>
@@ -660,7 +668,7 @@
         </footer>
       </section>
 
-      <!-- ==================== SLIDE 6: SEM/EDS LEFT + VERTICAL TIMELINE RIGHT ==================== -->
+      <!-- ==================== SLIDE 6: VERTICAL TIMELINE LEFT + SEM/EDS RIGHT ==================== -->
       <section class="slide slide--content theme--amber" data-slide="6">
         <header class="slide-header">
           <div class="slide-header__top">
@@ -671,7 +679,28 @@
         </header>
 
         <div class="slide-body">
-          <div class="split-grid grid--55-45">
+          <div class="split-grid grid--45-55">
+            <div class="text-col">
+              <div class="step-flow">
+                <div class="step-item">
+                  <span class="step-item__dot">01</span>
+                  <strong>Early Gas Swelling:</strong> Rapid expansion (~30&ndash;33% vol.) closes the initial gap without excessive Fuel-Cladding Mechanical Interaction (FCMI).
+                </div>
+                <div class="step-item step-item--green" data-step="1">
+                  <span class="step-item__dot">02</span>
+                  <strong>Fission Gas Release (FGR):</strong> Interconnected porosity forms and vents <span class="hl-green">~70&ndash;80% of fission gas</span> into the plenum.
+                </div>
+                <div class="step-item step-item--amber" data-step="2">
+                  <span class="step-item__dot">03</span>
+                  <strong>Na Infiltration (Baseline Pin):</strong> In Na-bonded pins, liquid Na enters open pores, preserving thermal conductivity but creating fast transport paths for lanthanides.
+                </div>
+                <div class="step-item step-item--slate" data-step="3">
+                  <span class="step-item__dot">04</span>
+                  <strong>Radial Zr Redistribution:</strong> Thermal gradient drives Zr to the hot &gamma; center, leaving a Zr-depleted mid-radius zone inside the cooler outer rim.
+                </div>
+              </div>
+            </div>
+
             <figure class="figure-card">
               <div class="figure-card__stage">
                 <span class="figure-card__badge figure-card__badge--amber">SEM-EDS PIE</span>
@@ -679,7 +708,7 @@
                   <div class="fig-top-img fig-top-img--s06">
                     <img src="../../assets/figures/s06-swelling-zr-redistribution.webp" alt="SEM/EDS of irradiated U-10Zr fuel" data-fallback />
                   </div>
-                  <div class="fig-legend-list">
+                  <div class="fig-legend-list" data-step="4">
                     <div class="fig-legend-row">
                       <strong>A&ndash;B &bull; Annular SEM (3.3% FIMA):</strong> Inward swelling filling central void (A, 1 mm scale) &amp; interconnected gas pores (B, 200 &mu;m scale).
                     </div>
@@ -694,27 +723,6 @@
               </div>
               <figcaption class="figure-card__caption">Irradiated annular (He-bonded) U-10Zr (3.3% FIMA) cross-section &amp; SEM-EDS maps, Yao et al., Front. Nucl. Eng. 1 (2023) 1050262. <span class="cite-chip" data-jump-ref="10" role="button" tabindex="0" title="Go to Reference [10] (Slide 14)">[10]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
             </figure>
-
-            <div class="text-col">
-              <div class="step-flow">
-                <div class="step-item" data-step="1">
-                  <span class="step-item__dot">01</span>
-                  <strong>Early Gas Swelling:</strong> Rapid expansion (~30&ndash;33% vol.) closes the initial gap without excessive Fuel-Cladding Mechanical Interaction (FCMI).
-                </div>
-                <div class="step-item step-item--green" data-step="2">
-                  <span class="step-item__dot">02</span>
-                  <strong>Fission Gas Release (FGR):</strong> Interconnected porosity forms and vents <span class="hl-green">~70&ndash;80% of fission gas</span> into the plenum.
-                </div>
-                <div class="step-item step-item--amber" data-step="3">
-                  <span class="step-item__dot">03</span>
-                  <strong>Na Infiltration (Baseline Pin):</strong> In Na-bonded pins, liquid Na enters open pores, preserving thermal conductivity but creating fast transport paths for lanthanides.
-                </div>
-                <div class="step-item step-item--slate" data-step="4">
-                  <span class="step-item__dot">04</span>
-                  <strong>Radial Zr Redistribution:</strong> Thermal gradient drives Zr to the hot &gamma; center, leaving a Zr-depleted mid-radius zone inside the cooler outer rim.
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -1493,7 +1501,7 @@
               <div class="decision-box" data-stage="1">
                 <h4>R&amp;D PROPOSAL 01 &bull; ALD/CVD Duplex Inner Barrier</h4>
                 <p>With PVD line-of-sight limited (ID 5.7 mm, L/D &gt; 150), deposit an <strong>ALD ceramic barrier</strong> (Y<sub>2</sub>O<sub>3</sub>/TiN) on cladding.</p>
-                <p>Shield fuel-side with <strong>&ge;20 &mu;m compliant electroplated/CVD Cr or CVD V/Zr</strong> (&gt;7&ndash;10 &mu;m fission-recoil range) to block <strong>Ln wastage &amp; 725 &deg;C U&ndash;Fe liquefaction</strong>.</p>
+                <p>Shield fuel-side with <strong>&ge;20 &mu;m compliant electroplated/CVD Cr or CVD V/Zr</strong> (&gt;7&ndash;10 &mu;m fission-recoil range) to block <strong>Ln wastage &amp; 725&nbsp;&deg;C U&ndash;Fe liquefaction</strong>.</p>
               </div>
               <div class="decision-box decision-box--green" data-stage="2" data-step="1">
                 <h4>R&amp;D PROPOSAL 02 &bull; Recycled-Pd Doping in Annular Fuel</h4>
