@@ -968,7 +968,7 @@
       return;
     }
 
-    // Slide 8: Synchronized 2x6 H2H Grid + Paired 4-Step Build (01 -> Step 1: 02+Curves -> Step 2: 03+DBTT Pulse -> Step 3: 04 -> Step 4: Verdicts)
+    // Slide 8: Synchronized 2x6 H2H Grid + Paired 4-Step Build (01 -> Step 1: 02+Void Swelling Top -> Step 2: 03+Charpy DBTT Bottom -> Step 3: 04 -> Step 4: Verdicts)
     if (slideId === "cladding") {
       const heads = slide.querySelectorAll(".h2h-head");
       const visibleCards = isWaitingSteps
@@ -985,13 +985,13 @@
 
       if (heads.length) tl.fromTo(heads, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.09, ease: "power2.out", clearProps: "transform" }, 0.22);
       if (visibleCards.length) tl.fromTo(visibleCards, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.70, stagger: 0.06, ease: "power2.out", clearProps: "transform" }, 0.28);
-      if (plots[0]) revealFigure(tl, plots[0], "inset(0% 0% 0% 100%)", 0.32);
-      if (plots[1]) revealFigure(tl, plots[1], "inset(0% 0% 0% 100%)", 0.44);
 
       if (isWaitingSteps) {
         if (clipRect) gsap.set(clipRect, { attr: { width: 0 } });
         if (callouts.length) gsap.set(callouts, { opacity: 0 });
       } else {
+        if (plots[0]) revealFigure(tl, plots[0], "inset(0% 0% 0% 100%)", 0.32);
+        if (plots[1]) revealFigure(tl, plots[1], "inset(0% 0% 0% 100%)", 0.44);
         if (caps.length) tl.fromTo(caps, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.70, stagger: 0.11, ease: "power2.out", clearProps: "transform" }, 0.62);
         animateSlide8Swelling(slide, tl, 0.60, false);
         if (ht9) {
@@ -1210,6 +1210,9 @@
       if (slideId === "in-pile" && targets.some((el) => el.classList.contains("fig-legend-list"))) {
         resetSlide6DrawerState(slide, false);
       }
+      if (slideId === "cladding" && stepNum === 1) {
+        animateSlide8Swelling(slide, null, 0, true);
+      }
       return;
     }
 
@@ -1295,15 +1298,30 @@
     }
 
     if (slideId === "cladding") {
-      tl.fromTo(targets, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.48, stagger: 0.08, ease: "power2.out", clearProps: "transform" }, 0);
+      const h2hTargets = targets.filter((el) => !el.classList.contains("figure-card"));
+      const figTargets = targets.filter((el) => el.classList.contains("figure-card"));
+      if (h2hTargets.length) {
+        tl.fromTo(h2hTargets, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.48, stagger: 0.08, ease: "power2.out", clearProps: "transform" }, 0);
+      }
+      if (figTargets.length) {
+        gsap.killTweensOf(figTargets);
+        tl.fromTo(
+          figTargets,
+          { opacity: 0, x: 14, y: 0, scale: 0.985 },
+          { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.50, ease: "power2.out", clearProps: "transform" },
+          0.04
+        );
+      }
       if (stepNum === 1) {
-        animateSlide8Swelling(slide, tl, 0.04, false);
+        animateSlide8Swelling(slide, tl, 0.22, false);
       } else if (stepNum === 2) {
         const dbttCard = slide.querySelector(".s08-dbtt-card");
         if (dbttCard) {
-          dbttCard.classList.remove("is-dbtt-pulsing");
-          void dbttCard.offsetWidth;
-          dbttCard.classList.add("is-dbtt-pulsing");
+          tl.call(() => {
+            dbttCard.classList.remove("is-dbtt-pulsing");
+            void dbttCard.offsetWidth;
+            dbttCard.classList.add("is-dbtt-pulsing");
+          }, null, 0.24);
         }
       } else if (stepNum === 4) {
         const ht9 = slide.querySelector(".compare-cap-card--ht9");
@@ -1474,7 +1492,8 @@
     const slide = slides[currentSlideIndex];
     if (!stepBuildEnabled && slide) {
       revealAllStepsOnCurrentSlide();
-    } else if (slide) {
+    }
+    if (slide) {
       syncFooterStepDots(slide);
     }
     showToast(stepBuildEnabled ? "Step-Build: ON (S)" : "Step-Build: OFF (S)");

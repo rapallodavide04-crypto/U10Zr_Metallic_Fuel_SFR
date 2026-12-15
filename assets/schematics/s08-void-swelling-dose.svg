@@ -25,7 +25,7 @@
 
   <!-- 2% Swelling Design Reference Line (y = 312) -->
   <line x1="75" y1="312" x2="555" y2="312" stroke="#15803D" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <text x="548" y="306" font-size="9.5" font-weight="700" fill="#15803D" text-anchor="end">2% Swelling Reference</text>
+  <text x="546" y="304" font-size="9" font-weight="700" fill="#15803D" text-anchor="end">2% Swelling Reference</text>
 
   <!-- Axes -->
   <line x1="75" y1="330" x2="555" y2="330" stroke="#334155" stroke-width="1.8"/>
@@ -70,15 +70,15 @@
     </g>
 
     <g class="s08-callout">
-      <rect x="84" y="72" width="134" height="42" rx="2" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
-      <text x="92" y="89" font-size="10.2" font-weight="700" fill="#B91C1C">20% CW 316SS (FCC)</text>
-      <text x="92" y="104" font-size="9.2" fill="#7F1D1D">~1%/dpa above ~45 dpa</text>
-      <line x1="218" y1="93" x2="235" y2="93" stroke="#DC2626" stroke-width="1.2"/>
+      <rect x="81" y="70" width="128" height="40" rx="2" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+      <text x="89" y="86.5" font-size="9.8" font-weight="700" fill="#B91C1C">20% CW 316SS (FCC)</text>
+      <text x="89" y="101" font-size="9" fill="#7F1D1D">~1%/dpa above ~45 dpa</text>
+      <line x1="209" y1="90" x2="237" y2="90" stroke="#DC2626" stroke-width="1.2"/>
 
-      <rect x="358" y="72" width="154" height="42" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
-      <text x="366" y="89" font-size="10.2" font-weight="700" fill="#B45309">CW D9 / 15-15Ti (FCC)</text>
-      <text x="366" y="104" font-size="9.2" fill="#78350F">Extended incubation (~90 dpa)</text>
-      <line x1="340" y1="93" x2="358" y2="93" stroke="#D97706" stroke-width="1.2"/>
+      <rect x="358" y="70" width="154" height="40" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+      <text x="366" y="86.5" font-size="9.8" font-weight="700" fill="#B45309">CW D9 / 15-15Ti (FCC)</text>
+      <text x="366" y="101" font-size="9" fill="#78350F">Extended incubation (~90 dpa)</text>
+      <line x1="340" y1="90" x2="358" y2="90" stroke="#D97706" stroke-width="1.2"/>
     </g>
   </g>
 
@@ -104,12 +104,12 @@
 
     <!-- Callout Box for HT9 -->
     <g class="s08-callout">
-      <rect x="358" y="216" width="182" height="78" rx="2" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
-      <text x="367" y="233" font-size="10.2" font-weight="700" fill="#15803D">HT9 (12Cr BCC) &amp; 9–12Cr F/M</text>
-      <text x="367" y="248" font-size="9.3" fill="#14532D">• Phénix (115–142 dpa): ≤ 0.5%</text>
-      <text x="367" y="262" font-size="9.3" fill="#14532D">• FFTF duct (155 dpa): 0.3% (1.2% max)</text>
-      <text x="367" y="276" font-size="9.3" font-weight="600" fill="#15803D">• FFTF (200 dpa): ~0.3–0.9% (&lt;2% max)</text>
-      <line x1="431.5" y1="294" x2="431.5" y2="316" stroke="#15803D" stroke-width="1.2"/>
+      <rect x="346" y="202" width="200" height="78" rx="2" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+      <text x="355" y="220" font-size="9.8" font-weight="700" fill="#15803D">HT9 (12Cr BCC) &amp; 9–12Cr F/M</text>
+      <text x="355" y="236" font-size="9" fill="#14532D">• Phénix (115–142 dpa): ≤ 0.5%</text>
+      <text x="355" y="251" font-size="9" fill="#14532D">• FFTF duct (155 dpa): 0.3% (1.2% max)</text>
+      <text x="355" y="266" font-size="9" font-weight="600" fill="#15803D">• FFTF (200 dpa): ~0.3–0.9% (&lt;2% max)</text>
+      <line x1="431.5" y1="280" x2="431.5" y2="316" stroke="#15803D" stroke-width="1.2"/>
     </g>
   </g>
 </svg>
