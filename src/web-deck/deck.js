@@ -4,7 +4,7 @@
   const isStatic = params.get("static") === "1";
 
   // Single-line slide toggle list: add/remove any slide data-slide-id to disable/re-enable non-destructively.
-  // Available IDs: cover, mandate, pin-arch, metallurgy, fabrication, in-pile, fcci, cladding, legacy-db, mitigation, tradeoff, roadmap, glossary, references, closing
+  // Available IDs: cover, mandate, pin-arch, fabrication, metallurgy, in-pile, fcci, cladding, legacy-db, mitigation, tradeoff, roadmap, glossary, references, closing
   const DISABLED_SLIDES = ["legacy-db"];
 
   // Quick-toggle flags for ambient glow & repeating micro-animations (flip any to false to disable)
@@ -12,7 +12,7 @@
     stageHalos: true,           // Theme-reactive background glow halos across slides
     slide1CorePulse: true,      // Slide 1 core glow breath + ripple ring
     slide1HexChargeCycle: true, // Slide 1 hex lattice gradual charge -> peak -> fast discharge cycle
-    slide4PhaseWave: false,     // Slide 4 temperature wave across phase nodes
+    slide4PhaseWave: false,     // Slide 5 (metallurgy) temperature wave across phase nodes
     slide6StepWave: true,       // Slide 6 01 -> 02 -> 03 -> 04 badge pulse wave
     slide7Thermal: true,        // Slide 7 ~725 C eutectic thermal pulse
     slide8Emerald: true,        // Slide 8 HT9 window emerald pulse
@@ -915,7 +915,7 @@
       return;
     }
 
-    // Slide 6: Compact SEM-EDS Image + Caption on Entrance -> Steps 01-04 -> Step 4 Legend Drawer Unfold (A-B, C-D, E-F)
+    // Slide 6: Entrance (01 + Compact SEM-EDS Image) -> Step 1 (Legend Drawer Unfold A-B, C-D, E-F) -> Steps 2-4 (02, 03, 04)
     if (slideId === "in-pile") {
       const fig = slide.querySelector(".figure-card");
       const legendRows = slide.querySelectorAll(".fig-legend-row");
@@ -1429,7 +1429,7 @@
         ambientTween = null;
       }
       const slideId = slide.dataset.slideId || "";
-      if (slideId === "in-pile" && stepNum === 4) {
+      if (slideId === "in-pile" && slide.querySelector(`.fig-legend-list[data-step="${stepNum}"]`)) {
         killSlide6DrawerTween(true);
         const figCard = slide.querySelector(".figure-card");
         const legendList = slide.querySelector(".fig-legend-list");

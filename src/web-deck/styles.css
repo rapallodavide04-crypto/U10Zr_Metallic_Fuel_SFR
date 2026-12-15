@@ -2590,7 +2590,8 @@ html.is-fullscreen body,
 .badge--blue { background: #DBEAFE; color: var(--polito-blue); border-left: 2px solid var(--accent-blue); }
 .badge--green { background: #DCFCE7; color: var(--eng-green); border-left: 2px solid var(--eng-green); }
 .badge--amber { background: #FEF3C7; color: var(--sodium-alert); border-left: 2px solid var(--sodium-alert); }
-.badge--slate { background: #E2E8F0; color: var(--text-slate); }
+.badge--red { background: #FEE2E2; color: #B91C1C; border-left: 2px solid #DC2626; }
+.badge--slate { background: #E2E8F0; color: var(--text-slate); border-left: 2px solid #475569; }
 
 /* Slide 11: Trade-Off Table */
 .tradeoff-table-shell {
