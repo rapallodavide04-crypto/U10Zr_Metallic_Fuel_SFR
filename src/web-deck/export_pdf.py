@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from build_standalone import build_pdf_html, build_standalone
+from build_standalone import build_pdf_html, build_standalone, get_active_slide_count
 
 
 def _find_chromium_binary() -> Path | None:
@@ -144,8 +144,9 @@ def export_pdf() -> None:
     except Exception:
         pass
 
+    slide_count = get_active_slide_count(Path(__file__).resolve().parent)
     size_bytes = out_pdf.stat().st_size
-    print(f"Exported 15-slide smooth-scroll PDF via {backend} ({size_bytes:,} bytes / {size_bytes / 1048576:.2f} MB): {out_pdf}")
+    print(f"Exported {slide_count}-slide smooth-scroll PDF via {backend} ({size_bytes:,} bytes / {size_bytes / 1048576:.2f} MB): {out_pdf}")
 
 
 if __name__ == "__main__":

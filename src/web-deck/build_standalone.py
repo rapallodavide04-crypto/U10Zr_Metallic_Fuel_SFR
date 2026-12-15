@@ -55,6 +55,21 @@ PDF_MAX_EDGE_LOGO = 280
 PDF_JPEG_QUALITY = 84
 
 
+def get_active_slide_count(deck_dir: Path | None = None) -> int:
+    """Return active slide count based on the generic DISABLED_SLIDES list in deck.js."""
+    base = deck_dir or Path(__file__).resolve().parent
+    html = (base / "U10Zr_Metallic_Fuel_SFR.html").read_text(encoding="utf-8-sig")
+    js = (base / "deck.js").read_text(encoding="utf-8-sig")
+    slide_ids = re.findall(r'<section\s+class="slide\b[^>]*\bdata-slide-id="([^"]+)"', html)
+    if not slide_ids:
+        return len(re.findall(r'<section\s+class="slide\b', html))
+    disabled: set[str] = set()
+    match = re.search(r"const\s+DISABLED_SLIDES\s*=\s*\[([^\]]*)\]", js)
+    if match:
+        disabled.update(re.findall(r"""["']([^"']+)["']""", match.group(1)))
+    return sum(1 for sid in slide_ids if sid not in disabled)
+
+
 def raw_to_data_uri(asset_path: Path) -> tuple[str, int]:
     raw = asset_path.read_bytes()
     ext = asset_path.suffix.lower()

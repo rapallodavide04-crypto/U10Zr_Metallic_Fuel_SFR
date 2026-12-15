@@ -27,6 +27,8 @@ from pathlib import Path
 
 import segno
 
+from build_standalone import get_active_slide_count
+
 DEFAULT_PUBLIC_URL = "https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/"
 
 
@@ -217,6 +219,7 @@ def _build_qr_svg(url: str) -> str:
 
 def _render_launcher_html(repo_root: Path, url: str) -> str:
     deck_dir = repo_root / "src" / "web-deck"
+    slide_count = get_active_slide_count(deck_dir)
     fonts_css = _build_static_fonts_css(deck_dir)
     polito_logo_uri = _optimize_polito_logo_uri(
         repo_root / "assets" / "branding" / "polito_logo_2021_white.png"
@@ -668,7 +671,7 @@ def _render_launcher_html(repo_root: Path, url: str) -> str:
     </header>
 
     <main class="hero">
-      <div class="hero-eyebrow">Interactive Web Presentation &bull; 15 Slides</div>
+      <div class="hero-eyebrow">Interactive Web Presentation &bull; {slide_count} Slides</div>
       <h1 class="hero-title">U-10Zr Metallic Fuel for<br />Sodium Fast Reactors</h1>
       <div class="accent-rule"></div>
       <p class="hero-subtitle">Materials Selection, Degradation Mechanisms &amp; Cladding Trade-Off</p>
