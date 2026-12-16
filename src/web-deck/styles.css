@@ -2115,8 +2115,9 @@ html.is-fullscreen body,
   justify-content: center;
 }
 
-/* Slide 6: Compact Figure Card -> Smooth Downward Legend Drawer Expansion (Step 4) */
-.slide[data-slide-id="in-pile"] .fig-stack-body {
+/* Slides 6 & 7: Auto-Unfolding Legend Drawer inside Figure Card */
+.slide[data-slide-id="in-pile"] .fig-stack-body,
+.slide[data-slide-id="fcci"] .fig-stack-body {
   justify-content: flex-start;
   padding-top: 4px;
   gap: 0;
@@ -2128,16 +2129,22 @@ html.is-fullscreen body,
   gap: 7px;
 }
 
-.slide[data-slide-id="in-pile"] .figure-card {
+.slide[data-slide-id="fcci"] .fig-mini-grid-2x2 {
+  margin-top: 12px;
+}
+
+.slide[data-slide-id="in-pile"] .figure-card,
+.slide[data-slide-id="fcci"] .figure-card {
   transition: transform 0.22s ease, border-color 0.35s ease, box-shadow 0.45s ease;
 }
 
-.slide[data-slide-id="in-pile"] .figure-card.is-s06-compact {
+.figure-card.is-drawer-compact {
   align-self: start;
   height: auto;
 }
 
-.slide[data-slide-id="in-pile"] .figure-card.is-s06-compact .fig-legend-list {
+.figure-card.is-drawer-compact .fig-legend-list,
+.figure-card.is-drawer-compact .fig-mini-grid-2x2 {
   height: 0;
   margin-top: 0;
   overflow: hidden;
@@ -2146,7 +2153,7 @@ html.is-fullscreen body,
   pointer-events: none;
 }
 
-.slide[data-slide-id="in-pile"] .figure-card.is-s06-expanding {
+.figure-card.is-drawer-expanding {
   border-color: rgba(245, 158, 11, 0.72);
   box-shadow: 0 12px 30px rgba(3, 10, 24, 0.45), 0 0 0 1px rgba(245, 158, 11, 0.42), 0 0 22px rgba(224, 90, 0, 0.24);
 }
@@ -3809,13 +3816,12 @@ html.export-pdf [data-step].is-step-hidden {
   pointer-events: auto !important;
 }
 html.export-pdf .deck-stage::before { display: none !important; }
-html.export-pdf .slide[data-slide-id="in-pile"] .figure-card,
-html.export-pdf .slide[data-slide-id="in-pile"] .figure-card.is-s06-compact {
+html.export-pdf .figure-card.is-drawer-compact {
   align-self: stretch !important;
   height: 100% !important;
 }
-html.export-pdf .slide[data-slide-id="in-pile"] .fig-legend-list,
-html.export-pdf .slide[data-slide-id="in-pile"] .figure-card.is-s06-compact .fig-legend-list {
+html.export-pdf .figure-card.is-drawer-compact .fig-legend-list,
+html.export-pdf .figure-card.is-drawer-compact .fig-mini-grid-2x2 {
   height: auto !important;
   margin-top: 12px !important;
   overflow: visible !important;
@@ -3923,13 +3929,12 @@ html.export-pdf .deck-laser { display: none !important; }
     pointer-events: auto !important;
   }
   .deck-stage::before { display: none !important; }
-  .slide[data-slide-id="in-pile"] .figure-card,
-  .slide[data-slide-id="in-pile"] .figure-card.is-s06-compact {
+  .figure-card.is-drawer-compact {
     align-self: stretch !important;
     height: 100% !important;
   }
-  .slide[data-slide-id="in-pile"] .fig-legend-list,
-  .slide[data-slide-id="in-pile"] .figure-card.is-s06-compact .fig-legend-list {
+  .figure-card.is-drawer-compact .fig-legend-list,
+  .figure-card.is-drawer-compact .fig-mini-grid-2x2 {
     height: auto !important;
     margin-top: 12px !important;
     overflow: visible !important;

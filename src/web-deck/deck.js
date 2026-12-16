@@ -139,6 +139,7 @@
   let currentStepIdx = 0;
   let activeTimeline = null;
   let activeStepTimelines = [];
+  let activeDrawerTween = null;
   let ambientTween = null;
 
   function clearStepTimelines(snapToComplete) {
@@ -166,15 +167,8 @@
 
   function finalizeStaticVisuals() {
     document.querySelectorAll("[data-step].is-step-hidden").forEach((el) => el.classList.remove("is-step-hidden"));
-    document.querySelectorAll('.slide[data-slide-id="in-pile"] .figure-card').forEach((card) => {
-      card.classList.remove("is-s06-compact", "is-s06-expanding");
-      if (window.gsap) window.gsap.set(card, { clearProps: "height,alignSelf" });
-    });
-    document.querySelectorAll('.slide[data-slide-id="in-pile"] .fig-legend-list').forEach((list) => {
-      if (window.gsap) window.gsap.set(list, { clearProps: "height,marginTop,overflow,opacity" });
-    });
-    document.querySelectorAll('.slide[data-slide-id="in-pile"] .fig-legend-row').forEach((row) => {
-      if (window.gsap) window.gsap.set(row, { clearProps: "opacity,transform,clipPath" });
+    document.querySelectorAll('.slide[data-slide-id="in-pile"], .slide[data-slide-id="fcci"]').forEach((slide) => {
+      resetFigureDrawerState(slide, false);
     });
     document.querySelectorAll(".prop-compare-svg .bar-fill").forEach((bar) => {
       if (bar.dataset.targetWidth) {
@@ -319,7 +313,7 @@
       leavingTween.kill();
       leavingTween = null;
     }
-    killSlide6DrawerTween(false);
+    killFigureDrawerTween(false);
     clearStepTimelines(true);
     finalizeAllCounters();
     finalizeStaticVisuals();
@@ -561,38 +555,127 @@
     }
   }
 
-  let s06DrawerTween = null;
-
-  function killSlide6DrawerTween(snapToComplete) {
-    if (s06DrawerTween) {
-      if (snapToComplete) s06DrawerTween.progress(1);
-      s06DrawerTween.kill();
-      s06DrawerTween = null;
+  function killFigureDrawerTween(snapToComplete) {
+    if (activeDrawerTween) {
+      if (snapToComplete) activeDrawerTween.progress(1);
+      activeDrawerTween.kill();
+      activeDrawerTween = null;
     }
   }
 
-  function resetSlide6DrawerState(slide, compact) {
-    killSlide6DrawerTween(false);
-    const figCard = slide.querySelector(".figure-card");
-    const legendList = slide.querySelector(".fig-legend-list");
-    const rows = slide.querySelectorAll(".fig-legend-row");
-    if (figCard) {
-      figCard.classList.remove("is-s06-expanding");
-      figCard.classList.toggle("is-s06-compact", Boolean(compact));
-      if (window.gsap) window.gsap.set(figCard, { clearProps: "height,alignSelf" });
+  function getSlideDrawerParts(slide) {
+    const slideId = slide?.dataset?.slideId || "";
+    const figCard = slide?.querySelector(".figure-card");
+    if (!figCard) return null;
+    if (slideId === "in-pile") {
+      const drawerEl = figCard.querySelector(".fig-legend-list");
+      const items = drawerEl ? Array.from(drawerEl.querySelectorAll(".fig-legend-row")) : [];
+      return drawerEl ? { figCard, drawerEl, items, mode: "rows" } : null;
     }
-    if (legendList && window.gsap) {
-      window.gsap.set(legendList, { clearProps: "height,marginTop,overflow,opacity" });
+    if (slideId === "fcci") {
+      const drawerEl = figCard.querySelector(".fig-mini-grid-2x2");
+      const items = drawerEl ? Array.from(drawerEl.querySelectorAll(".fig-mini-box")) : [];
+      return drawerEl ? { figCard, drawerEl, items, mode: "boxes" } : null;
     }
-    if (rows.length && window.gsap) {
-      window.gsap.set(rows, { clearProps: "opacity,transform,clipPath" });
+    return null;
+  }
+
+  function resetFigureDrawerState(slide, compact) {
+    killFigureDrawerTween(false);
+    const parts = getSlideDrawerParts(slide);
+    if (!parts) return;
+    const { figCard, drawerEl, items } = parts;
+    figCard.classList.remove("is-drawer-expanding");
+    figCard.classList.toggle("is-drawer-compact", Boolean(compact));
+    if (window.gsap) {
+      window.gsap.set(figCard, { clearProps: "height,alignSelf" });
+      window.gsap.set(drawerEl, { clearProps: "height,marginTop,overflow,opacity,visibility" });
+      if (items.length) window.gsap.set(items, { clearProps: "opacity,transform,clipPath" });
+    }
+  }
+
+  function expandFigureDrawer(slide) {
+    if (!slide || !slide.classList.contains("is-active")) return;
+    const parts = getSlideDrawerParts(slide);
+    if (!parts) return;
+    const { figCard, drawerEl, items, mode } = parts;
+
+    if (!window.gsap || prefersReducedMotion || isStatic) {
+      resetFigureDrawerState(slide, false);
+      return;
+    }
+
+    killFigureDrawerTween(true);
+    const gsap = window.gsap;
+
+    // Measure compact card height (image + caption only)
+    figCard.classList.add("is-drawer-compact");
+    const startCardH = figCard.offsetHeight;
+
+    // Measure final full-height expanded card + drawer height
+    figCard.classList.remove("is-drawer-compact");
+    gsap.set(figCard, { clearProps: "height,alignSelf" });
+    gsap.set(drawerEl, { clearProps: "height,marginTop,overflow,opacity,visibility" });
+    const endCardH = figCard.offsetHeight;
+    const endDrawerH = drawerEl.offsetHeight;
+
+    // Lock compact geometry and animate smooth downward expansion + caption glide
+    figCard.classList.add("is-drawer-expanding");
+    gsap.set(figCard, { alignSelf: "start", height: startCardH });
+    gsap.set(drawerEl, { height: 0, marginTop: 0, overflow: "hidden", opacity: 1, visibility: "visible" });
+    if (mode === "rows") {
+      gsap.set(items, { opacity: 0, x: -10, clipPath: "inset(0% 100% 0% 0%)" });
+    } else {
+      gsap.set(items, { opacity: 0, y: 10, scale: 0.96 });
+    }
+
+    const drawerTl = gsap.timeline({
+      onComplete: () => {
+        figCard.classList.remove("is-drawer-expanding");
+        gsap.set(figCard, { clearProps: "height,alignSelf" });
+        gsap.set(drawerEl, { clearProps: "height,marginTop,overflow,opacity,visibility" });
+        gsap.set(items, { clearProps: "opacity,transform,clipPath" });
+        if (activeDrawerTween === drawerTl) activeDrawerTween = null;
+      },
+    });
+    activeDrawerTween = drawerTl;
+
+    drawerTl
+      .to(figCard, { height: endCardH, duration: 0.72, ease: "power3.inOut" }, 0)
+      .to(drawerEl, { height: endDrawerH, marginTop: 12, duration: 0.72, ease: "power3.inOut" }, 0);
+
+    if (mode === "rows") {
+      drawerTl.to(
+        items,
+        {
+          opacity: 1,
+          x: 0,
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.48,
+          stagger: 0.18,
+          ease: "power3.out",
+        },
+        0.16
+      );
+    } else {
+      drawerTl.to(
+        items,
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.44,
+          stagger: 0.18,
+          ease: "power3.out",
+        },
+        0.18
+      );
     }
   }
 
   function initStepStateForSlide(slide, revealAll) {
     currentSlideSteps = getSlideStepNumbers(slide);
     const hasSteps = currentSlideSteps.length > 0;
-    const slideId = slide.dataset.slideId || "";
     clearStepTimelines(false);
     if (!hasSteps) {
       currentStepIdx = 0;
@@ -602,13 +685,11 @@
     if (stepBuildEnabled && !revealAll) {
       currentStepIdx = 0;
       slide.querySelectorAll("[data-step]").forEach((el) => el.classList.add("is-step-hidden"));
-      if (slideId === "in-pile") resetSlide6DrawerState(slide, true);
       syncFooterStepDots(slide);
       return true; // waiting on steps
     } else {
       currentStepIdx = currentSlideSteps.length;
       slide.querySelectorAll("[data-step]").forEach((el) => el.classList.remove("is-step-hidden"));
-      if (slideId === "in-pile") resetSlide6DrawerState(slide, false);
       syncFooterStepDots(slide);
       return false; // fully revealed
     }
@@ -915,46 +996,43 @@
       return;
     }
 
-    // Slide 6: Entrance (01 + Compact SEM-EDS Image) -> Step 1 (Legend Drawer Unfold A-B, C-D, E-F) -> Steps 2-4 (02, 03, 04)
+    // Slide 6: Entrance (01 + Compact SEM-EDS Image -> Auto-Unfold A-F Legend Drawer) -> Step 1 (02, 03, 04 Cascade)
     if (slideId === "in-pile") {
       const fig = slide.querySelector(".figure-card");
-      const legendRows = slide.querySelectorAll(".fig-legend-row");
       const firstItem = slide.querySelector(".step-item:not([data-step])");
       const firstDot = firstItem ? firstItem.querySelector(".step-item__dot") : null;
       const items = slide.querySelectorAll(".step-item");
       const dots = slide.querySelectorAll(".step-item__dot");
 
-      if (fig) revealFigure(tl, fig, "inset(0% 0% 0% 100%)", 0.26);
+      resetFigureDrawerState(slide, true);
+      if (fig) revealFigure(tl, fig, "inset(0% 0% 0% 100%)", 0.22);
+      tl.call(() => expandFigureDrawer(slide), null, 1.18);
+
       if (isWaitingSteps) {
         if (firstItem) tl.fromTo(firstItem, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.78, ease: "power2.out", clearProps: "transform" }, 0.22);
         if (firstDot) tl.fromTo(firstDot, { scale: 0 }, { scale: 1, duration: 0.56, ease: "back.out(2)", clearProps: "transform" }, 0.28);
       } else {
-        resetSlide6DrawerState(slide, false);
         if (items.length) tl.fromTo(items, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.78, stagger: 0.15, ease: "power2.out", clearProps: "transform" }, 0.22);
         if (dots.length) tl.fromTo(dots, { scale: 0 }, { scale: 1, duration: 0.58, stagger: 0.15, ease: "back.out(2)", clearProps: "transform" }, 0.28);
-        if (legendRows.length) {
-          tl.fromTo(legendRows, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.66, stagger: 0.12, ease: "power2.out", clearProps: "transform" }, 0.48);
-        }
         startSlide6Ambient(slide);
       }
       return;
     }
 
-    // Slide 7: Causal Chain 01->02->03 (with Step-Build support) + Single Brief Pulse on 03 + Metallography 2x2
+    // Slide 7: Entrance (01 + 02 + Compact Metallography -> Auto-Unfold 2x2 Legend Boxes 1-by-1) -> Step 1 (03 Critical + Single Brief Pulse)
     if (slideId === "fcci") {
-      const firstCard = slide.querySelector(".chain-card:not([data-step])");
+      const entranceCards = slide.querySelectorAll(".chain-card:not([data-step])");
       const allCards = slide.querySelectorAll(".chain-card");
       const critical = slide.querySelector(".chain-card--critical");
       const fig = slide.querySelector(".figure-card");
-      const miniBoxes = slide.querySelectorAll(".fig-mini-box");
       if (critical) critical.classList.remove("is-pulsing");
 
-      if (fig) revealFigure(tl, fig, "inset(0% 0% 0% 100%)", 0.26);
-      if (miniBoxes.length) {
-        tl.fromTo(miniBoxes, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.66, stagger: 0.09, ease: "power2.out", clearProps: "transform" }, 0.48);
-      }
+      resetFigureDrawerState(slide, true);
+      if (fig) revealFigure(tl, fig, "inset(0% 0% 0% 100%)", 0.22);
+      tl.call(() => expandFigureDrawer(slide), null, 1.18);
+
       if (isWaitingSteps) {
-        if (firstCard) tl.fromTo(firstCard, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.78, ease: "power2.out", clearProps: "transform" }, 0.22);
+        if (entranceCards.length) tl.fromTo(entranceCards, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.78, stagger: 0.15, ease: "power2.out", clearProps: "transform" }, 0.22);
       } else {
         if (allCards.length) tl.fromTo(allCards, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.78, stagger: 0.15, ease: "power2.out", clearProps: "transform" }, 0.22);
         if (critical && AMBIENT_FX.slide7Thermal) {
@@ -1207,9 +1285,6 @@
 
     targets.forEach((el) => el.classList.remove("is-step-hidden"));
     if (!window.gsap || prefersReducedMotion || isStatic) {
-      if (slideId === "in-pile" && targets.some((el) => el.classList.contains("fig-legend-list"))) {
-        resetSlide6DrawerState(slide, false);
-      }
       if (slideId === "cladding" && stepNum === 1) {
         animateSlide8Swelling(slide, null, 0, true);
       }
@@ -1221,63 +1296,12 @@
     activeStepTimelines.push(tl);
 
     if (slideId === "in-pile") {
-      const legendList = targets.find((el) => el.classList.contains("fig-legend-list"));
-      if (legendList) {
-        killSlide6DrawerTween(true);
-        const figCard = slide.querySelector(".figure-card");
-        const rows = Array.from(legendList.querySelectorAll(".fig-legend-row"));
-        if (figCard) {
-          // Measure compact card height (image + caption only) before expanding
-          figCard.classList.add("is-s06-compact");
-          const startCardH = figCard.offsetHeight;
-
-          // Measure final full-height expanded card + legend drawer height
-          figCard.classList.remove("is-s06-compact");
-          gsap.set(figCard, { clearProps: "height,alignSelf" });
-          gsap.set(legendList, { clearProps: "height,marginTop,overflow,opacity" });
-          const endCardH = figCard.offsetHeight;
-          const endLegendH = legendList.offsetHeight;
-
-          // Lock starting compact geometry and animate smooth downward expansion + caption glide
-          figCard.classList.add("is-s06-expanding");
-          gsap.set(figCard, { alignSelf: "start", height: startCardH });
-          gsap.set(legendList, { height: 0, marginTop: 0, overflow: "hidden", opacity: 1 });
-          gsap.set(rows, { opacity: 0, x: -10, clipPath: "inset(0% 100% 0% 0%)" });
-
-          const drawerTl = gsap.timeline({
-            onComplete: () => {
-              figCard.classList.remove("is-s06-expanding");
-              gsap.set(figCard, { clearProps: "height,alignSelf" });
-              gsap.set(legendList, { clearProps: "height,marginTop,overflow,opacity" });
-              gsap.set(rows, { clearProps: "opacity,transform,clipPath" });
-              if (s06DrawerTween === drawerTl) s06DrawerTween = null;
-            },
-          });
-          s06DrawerTween = drawerTl;
-          drawerTl
-            .to(figCard, { height: endCardH, duration: 0.72, ease: "power3.inOut" }, 0)
-            .to(legendList, { height: endLegendH, marginTop: 12, duration: 0.72, ease: "power3.inOut" }, 0)
-            .to(
-              rows,
-              {
-                opacity: 1,
-                x: 0,
-                clipPath: "inset(0% 0% 0% 0%)",
-                duration: 0.50,
-                stagger: 0.14,
-                ease: "power3.out",
-              },
-              0.14
-            );
-          tl.add(drawerTl, 0);
-        }
-      } else {
-        targets.forEach((item) => {
-          const dot = item.querySelector(".step-item__dot");
-          tl.fromTo(item, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.44, ease: "power3.out", clearProps: "transform" }, 0);
-          if (dot) tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.42, ease: "back.out(2)", clearProps: "transform" }, 0.08);
-        });
-      }
+      targets.forEach((item, idx) => {
+        const dot = item.querySelector(".step-item__dot");
+        const at = idx * 0.14;
+        tl.fromTo(item, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.48, ease: "power3.out", clearProps: "transform" }, at);
+        if (dot) tl.fromTo(dot, { scale: 0 }, { scale: 1, duration: 0.42, ease: "back.out(2)", clearProps: "transform" }, at + 0.08);
+      });
       if (currentStepIdx >= currentSlideSteps.length) {
         startSlide6Ambient(slide);
       }
@@ -1396,6 +1420,9 @@
   function revealAllStepsOnCurrentSlide() {
     const slide = slides[currentSlideIndex];
     if (!slide) return;
+    if (slide.querySelector(".figure-card.is-drawer-compact") || activeDrawerTween) {
+      resetFigureDrawerState(slide, false);
+    }
     if (currentStepIdx < currentSlideSteps.length) {
       for (let i = currentStepIdx; i < currentSlideSteps.length; i++) {
         currentStepIdx = i + 1;
@@ -1429,44 +1456,6 @@
         ambientTween = null;
       }
       const slideId = slide.dataset.slideId || "";
-      if (slideId === "in-pile" && slide.querySelector(`.fig-legend-list[data-step="${stepNum}"]`)) {
-        killSlide6DrawerTween(true);
-        const figCard = slide.querySelector(".figure-card");
-        const legendList = slide.querySelector(".fig-legend-list");
-        const rows = legendList ? Array.from(legendList.querySelectorAll(".fig-legend-row")) : [];
-        if (figCard && legendList && window.gsap && !prefersReducedMotion && !isStatic) {
-          const gsap = window.gsap;
-          legendList.classList.remove("is-step-hidden");
-          figCard.classList.remove("is-s06-compact");
-          const currentCardH = figCard.offsetHeight;
-          const currentLegendH = legendList.offsetHeight;
-          figCard.classList.add("is-s06-compact");
-          const compactCardH = figCard.offsetHeight;
-          figCard.classList.remove("is-s06-compact");
-
-          gsap.set(figCard, { alignSelf: "start", height: currentCardH });
-          gsap.set(legendList, { height: currentLegendH, marginTop: 12, overflow: "hidden", opacity: 1 });
-
-          const collapseTl = gsap.timeline({
-            onComplete: () => {
-              figCard.classList.add("is-s06-compact");
-              legendList.classList.add("is-step-hidden");
-              gsap.set(figCard, { clearProps: "height,alignSelf" });
-              gsap.set(legendList, { clearProps: "height,marginTop,overflow,opacity" });
-              gsap.set(rows, { clearProps: "opacity,transform,clipPath" });
-              if (s06DrawerTween === collapseTl) s06DrawerTween = null;
-            },
-          });
-          s06DrawerTween = collapseTl;
-          collapseTl
-            .to(rows, { opacity: 0, y: -8, duration: 0.18, stagger: { each: 0.04, from: "end" }, ease: "power2.in" }, 0)
-            .to(legendList, { height: 0, marginTop: 0, duration: 0.40, ease: "power2.inOut" }, 0.06)
-            .to(figCard, { height: compactCardH, duration: 0.40, ease: "power2.inOut" }, 0.06);
-          activeStepTimelines.push(collapseTl);
-        } else {
-          resetSlide6DrawerState(slide, true);
-        }
-      }
       if (slideId === "cladding") {
         if (stepNum === 1) {
           const clipRect = slide.querySelector("#s08-plotRevealClip rect");
@@ -1478,7 +1467,7 @@
           slide.querySelector(".compare-cap-card--ht9")?.classList.remove("is-pulsing");
         }
       }
-      if (slideId === "fcci" && stepNum === 2) {
+      if (slideId === "fcci" && slide.querySelector(`.chain-card--critical[data-step="${stepNum}"]`)) {
         slide.querySelector(".chain-card--critical")?.classList.remove("is-pulsing");
       }
       syncFooterStepDots(slide);
@@ -1511,7 +1500,7 @@
       leavingTween.kill();
       leavingTween = null;
     }
-    killSlide6DrawerTween(false);
+    killFigureDrawerTween(false);
     clearStepTimelines(false);
     if (prevIndex !== clamped) {
       finalizeAllCounters();
