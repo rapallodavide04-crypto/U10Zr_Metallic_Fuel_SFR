@@ -65,10 +65,10 @@ body {
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .slide-footer__counter {
+  .slide-footer__right {
     position: relative;
   }
-  .slide-footer__counter::before {
+  .slide-footer__right::before {
     content: "";
     position: absolute;
     inset: -14px -20px;
@@ -260,13 +260,36 @@ html.is-fullscreen body,
   transition: stroke 0.2s ease, fill 0.2s ease, filter 0.2s ease;
 }
 
-.phase-node:not(.phase-node--iso):hover rect {
+.phase-node:not(.phase-node--iso):hover rect,
+.phase-node:not(.phase-node--iso).is-touch-active rect {
   stroke: #2563EB;
+  stroke-width: 1.8;
   fill: #EFF6FF;
 }
 
-.phase-node--iso:hover rect {
+.phase-node--iso:hover rect,
+.phase-node--iso.is-touch-active rect {
   filter: drop-shadow(0 0 6px rgba(21, 128, 61, 0.38));
+  stroke-width: 2.2;
+}
+
+.bullet-list li.callout-green[data-phase-link],
+.h2h-card[data-curve-target],
+.bento-card,
+.decision-box[data-stage] {
+  cursor: pointer;
+}
+
+.h2h-card--red.is-touch-active {
+  box-shadow: 0 12px 24px -6px rgba(3, 10, 24, 0.34),
+              0 0 0 2px rgba(239, 68, 68, 0.72),
+              0 0 20px rgba(220, 38, 38, 0.34);
+}
+
+.h2h-card--green.is-touch-active {
+  box-shadow: 0 12px 24px -6px rgba(3, 10, 24, 0.34),
+              0 0 0 2px rgba(34, 197, 94, 0.72),
+              0 0 20px rgba(21, 128, 61, 0.36);
 }
 
 .bullet-list li.callout-green.is-cross-lit {
@@ -2934,19 +2957,20 @@ html.is-fullscreen body,
 
 .ai-disclosure {
   width: 100%;
-  max-width: none;
-  background: rgba(255, 255, 255, 0.045);
+  margin: 0;
+  padding: 0;
+  background: transparent;
   border: none;
-  border-top: 1px solid rgba(148, 163, 184, 0.20);
   border-radius: 0;
-  padding: 7px 14px;
   text-align: left;
-  font-size: 11px;
-  line-height: 1.38;
-  color: rgba(203, 213, 225, 0.88);
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: rgba(203, 213, 225, 0.72);
   box-shadow: none;
+  position: relative;
+  z-index: 1;
 }
-.ai-disclosure strong { color: rgba(241, 245, 249, 0.94); font-weight: 600; }
+.ai-disclosure strong { color: rgba(226, 232, 240, 0.85); font-weight: 600; }
 
 /* Slide 13: Technical Glossary & Acronyms (3-Column Grid) */
 .glossary-grid-3 {
@@ -3825,7 +3849,7 @@ html.export-pdf .cite-chip {
 }
 html.export-pdf .cite-chip__arrow { display: none !important; }
 html.export-pdf .s05-step:not(:last-child)::after { transform: translateY(-50%) !important; }
-html.export-pdf .ai-disclosure { background: rgba(255, 255, 255, 0.05) !important; color: #CBD5E1 !important; }
+html.export-pdf .ai-disclosure { background: transparent !important; border: none !important; color: #CBD5E1 !important; }
 html.export-pdf .s04-temp-band,
 html.export-pdf .deck-timer,
 html.export-pdf .figure-card__stage::after,
@@ -3939,7 +3963,7 @@ html.export-pdf .deck-laser { display: none !important; }
   }
   .cite-chip__arrow { display: none !important; }
   .s05-step:not(:last-child)::after { transform: translateY(-50%) !important; }
-  .ai-disclosure { background: rgba(255, 255, 255, 0.05) !important; color: #CBD5E1 !important; }
+  .ai-disclosure { background: transparent !important; border: none !important; color: #CBD5E1 !important; }
   .s04-temp-band,
   .deck-timer,
   .figure-card__stage::after,

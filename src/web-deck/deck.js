@@ -1593,7 +1593,7 @@
 
     window.location.hash = `slide-${clamped + 1}`;
     if (prevIndex !== clamped) {
-      clearTradeTableFocus();
+      clearAllPinnedHighlights();
     }
     const isWaitingSteps = initStepStateForSlide(incoming, Boolean(opts.revealAll));
     playSlideEntrance(incoming, isWaitingSteps);
@@ -1654,13 +1654,27 @@
     });
   });
 
-  // Mitigation Levers On-Demand Micro-SVG Trigger on Lever Card Hover
+  let lastTouchInteractionAt = 0;
+  function isRecentTouch() {
+    return Date.now() - lastTouchInteractionAt < 700;
+  }
+
+  // Mitigation Levers On-Demand Micro-SVG Trigger on Lever Card Hover & Tap
   document.querySelectorAll('.slide[data-slide-id="mitigation"] .bento-card').forEach((card) => {
     let lastPlayed = 0;
     card.addEventListener("mouseenter", () => {
-      if (card.classList.contains("is-step-hidden") || prefersReducedMotion) return;
+      if (isRecentTouch() || card.classList.contains("is-step-hidden") || prefersReducedMotion) return;
       const now = Date.now();
       if (now - lastPlayed < 1400) return;
+      lastPlayed = now;
+      playLeverMicroSvg(card);
+    });
+    card.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchSwipeAt < 450) return;
+      if (card.classList.contains("is-step-hidden") || prefersReducedMotion) return;
+      if (e.target.closest("a, .cite-chip")) return;
+      const now = Date.now();
+      if (now - lastPlayed < 600) return;
       lastPlayed = now;
       playLeverMicroSvg(card);
     });
@@ -1845,21 +1859,42 @@
     }
   }
 
-  // ---- Interactive Feature 6: Bidirectional Cross-Highlighting & Q&A Jump Links ----
+  // ---- Interactive Feature 6: Bidirectional Cross-Highlighting & Q&A Jump Links (Hover + Tap-to-Toggle) ----
   // Slide 3 Bidirectional (Spec Sheet Rows <-> Pin SVG Layers)
+  const s03SlideEl = document.querySelector('.slide[data-slide-id="pin-arch"]');
   const s03Layers = document.querySelectorAll(".s03-inline-svg .s03-layer");
   const s03Rows = document.querySelectorAll(".spec-sheet tbody tr[data-pin-target]");
-  s03Rows.forEach((row) => {
+  let pinnedS03Row = null;
+
+  function applyS03RowHighlight(row) {
+    if (!row) {
+      s03Layers.forEach((layer) => layer.classList.remove("is-dimmed", "is-highlighted"));
+      s03Rows.forEach((r) => r.classList.remove("is-cross-lit"));
+      return;
+    }
     const targets = (row.dataset.pinTarget || "").split(",").map((s) => s.trim()).filter(Boolean);
+    s03Layers.forEach((layer) => {
+      const match = targets.includes(layer.dataset.pinLayer);
+      layer.classList.toggle("is-dimmed", !match);
+      layer.classList.toggle("is-highlighted", match);
+    });
+    s03Rows.forEach((r) => r.classList.toggle("is-cross-lit", r === row));
+  }
+
+  s03Rows.forEach((row) => {
     row.addEventListener("mouseenter", () => {
-      s03Layers.forEach((layer) => {
-        const match = targets.includes(layer.dataset.pinLayer);
-        layer.classList.toggle("is-dimmed", !match);
-        layer.classList.toggle("is-highlighted", match);
-      });
+      if (isRecentTouch()) return;
+      applyS03RowHighlight(row);
     });
     row.addEventListener("mouseleave", () => {
-      s03Layers.forEach((layer) => layer.classList.remove("is-dimmed", "is-highlighted"));
+      if (isRecentTouch()) return;
+      applyS03RowHighlight(pinnedS03Row);
+    });
+    row.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchSwipeAt < 450) return;
+      e.stopPropagation();
+      pinnedS03Row = pinnedS03Row === row ? null : row;
+      applyS03RowHighlight(pinnedS03Row);
     });
   });
 
@@ -1867,6 +1902,7 @@
     const layerName = layer.dataset.pinLayer;
     if (!layerName) return;
     layer.addEventListener("mouseenter", () => {
+      if (isRecentTouch()) return;
       s03Layers.forEach((other) => {
         const match = other.dataset.pinLayer === layerName;
         other.classList.toggle("is-dimmed", !match);
@@ -1878,13 +1914,23 @@
       });
     });
     layer.addEventListener("mouseleave", () => {
-      s03Layers.forEach((other) => other.classList.remove("is-dimmed", "is-highlighted"));
-      s03Rows.forEach((row) => row.classList.remove("is-cross-lit"));
+      if (isRecentTouch()) return;
+      applyS03RowHighlight(pinnedS03Row);
     });
   });
 
-  // Slide 4 Cross-Link (Node 5 >~730C gamma-BCC <-> Isotropy Advantage card) + Interactive Phase Temp Bands
+  s03SlideEl?.addEventListener("click", (e) => {
+    if (pinnedS03Row && !e.target.closest(".spec-sheet")) {
+      pinnedS03Row = null;
+      applyS03RowHighlight(null);
+    }
+  });
+
+  // Slide 5 (metallurgy) Cross-Link (Phase Temp Nodes & Isotropy Advantage <-> Interactive Phase Temp Bands)
+  const s04SlideEl = document.querySelector('.slide[data-slide-id="metallurgy"]');
   const s04IsoPairs = document.querySelectorAll('.slide[data-slide-id="metallurgy"] [data-phase-link="iso"]');
+  const s04IsoCards = document.querySelectorAll('.slide[data-slide-id="metallurgy"] [data-phase-link="iso"]:not(.phase-node)');
+  const s04PhaseNodes = document.querySelectorAll('.slide[data-slide-id="metallurgy"] .phase-node[data-phase-band]');
   const s04TempBand = document.getElementById("s04-temp-band");
   const s04TempBandLbl = s04TempBand?.querySelector(".s04-temp-band__lbl");
   const S04_PHASE_BANDS = {
@@ -1894,6 +1940,7 @@
     "4": { top: "29.7%", height: "6.1%", label: "693–~730 °C · γ₁ + γ₂ Gap", green: false },
     "5": { top: "1.4%", height: "28.3%", label: "> ~730 °C · γ-BCC Single Phase", green: true }
   };
+  let pinnedS04Band = null;
 
   function showSlide4PhaseBand(bandId) {
     if (!s04TempBand) return;
@@ -1912,21 +1959,53 @@
   function setSlide4IsoLit(active) {
     s04IsoPairs.forEach((el) => el.classList.toggle("is-cross-lit", active));
   }
-  s04IsoPairs.forEach((el) => {
-    el.addEventListener("mouseenter", () => {
-      setSlide4IsoLit(true);
-      showSlide4PhaseBand("5");
+
+  function applyS04PhaseState(bandId) {
+    showSlide4PhaseBand(bandId);
+    setSlide4IsoLit(bandId === "5");
+    s04PhaseNodes.forEach((n) => n.classList.toggle("is-touch-active", Boolean(bandId) && n.dataset.phaseBand === bandId));
+  }
+
+  s04PhaseNodes.forEach((node) => {
+    const bandId = node.dataset.phaseBand;
+    node.addEventListener("mouseenter", () => {
+      if (isRecentTouch()) return;
+      applyS04PhaseState(bandId);
     });
-    el.addEventListener("mouseleave", () => {
-      setSlide4IsoLit(false);
-      showSlide4PhaseBand(null);
+    node.addEventListener("mouseleave", () => {
+      if (isRecentTouch()) return;
+      applyS04PhaseState(pinnedS04Band);
+    });
+    node.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchSwipeAt < 450) return;
+      e.stopPropagation();
+      pinnedS04Band = pinnedS04Band === bandId ? null : bandId;
+      applyS04PhaseState(pinnedS04Band);
     });
   });
 
-  document.querySelectorAll('.slide[data-slide-id="metallurgy"] .phase-node[data-phase-band]').forEach((node) => {
-    const bandId = node.dataset.phaseBand;
-    node.addEventListener("mouseenter", () => showSlide4PhaseBand(bandId));
-    node.addEventListener("mouseleave", () => showSlide4PhaseBand(null));
+  s04IsoCards.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      if (isRecentTouch()) return;
+      applyS04PhaseState("5");
+    });
+    el.addEventListener("mouseleave", () => {
+      if (isRecentTouch()) return;
+      applyS04PhaseState(pinnedS04Band);
+    });
+    el.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchSwipeAt < 450) return;
+      e.stopPropagation();
+      pinnedS04Band = pinnedS04Band === "5" ? null : "5";
+      applyS04PhaseState(pinnedS04Band);
+    });
+  });
+
+  s04SlideEl?.addEventListener("click", (e) => {
+    if (pinnedS04Band && !e.target.closest('.phase-node, [data-phase-link="iso"]')) {
+      pinnedS04Band = null;
+      applyS04PhaseState(null);
+    }
   });
 
   // Footer Slide X / N Click -> Open Overview Command Grid
@@ -1997,20 +2076,50 @@
     showToast("Timer: HIDDEN");
   });
 
-  // Slide 8 Cross-Link (Row 02 Void Swelling H2H Cards <-> Inline Void Swelling Curves)
+  // Slide 8 Cross-Link (Row 02 Void Swelling H2H Cards <-> Inline Void Swelling Curves — Hover + Tap-to-Toggle)
+  const s08SlideEl = document.querySelector('.slide[data-slide-id="cladding"]');
   const s08CurveGroups = document.querySelectorAll(".s08-inline-svg .s08-curve-group");
-  document.querySelectorAll('.slide[data-slide-id="cladding"] .h2h-card[data-curve-target]').forEach((card) => {
+  const s08CurveCards = document.querySelectorAll('.slide[data-slide-id="cladding"] .h2h-card[data-curve-target]');
+  let pinnedS08Curve = null;
+
+  function applyS08CurveHighlight(targetCurve) {
+    if (!targetCurve) {
+      s08CurveGroups.forEach((grp) => grp.classList.remove("is-dimmed", "is-highlighted"));
+      s08CurveCards.forEach((c) => c.classList.remove("is-touch-active"));
+      return;
+    }
+    s08CurveGroups.forEach((grp) => {
+      const match = grp.dataset.curve === targetCurve;
+      grp.classList.toggle("is-dimmed", !match);
+      grp.classList.toggle("is-highlighted", match);
+    });
+    s08CurveCards.forEach((c) => c.classList.toggle("is-touch-active", c.dataset.curveTarget === targetCurve));
+  }
+
+  s08CurveCards.forEach((card) => {
     const targetCurve = card.dataset.curveTarget;
     card.addEventListener("mouseenter", () => {
-      s08CurveGroups.forEach((grp) => {
-        const match = grp.dataset.curve === targetCurve;
-        grp.classList.toggle("is-dimmed", !match);
-        grp.classList.toggle("is-highlighted", match);
-      });
+      if (isRecentTouch()) return;
+      applyS08CurveHighlight(targetCurve);
     });
     card.addEventListener("mouseleave", () => {
-      s08CurveGroups.forEach((grp) => grp.classList.remove("is-dimmed", "is-highlighted"));
+      if (isRecentTouch()) return;
+      applyS08CurveHighlight(pinnedS08Curve);
     });
+    card.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchSwipeAt < 450) return;
+      if (card.classList.contains("is-step-hidden")) return;
+      e.stopPropagation();
+      pinnedS08Curve = pinnedS08Curve === targetCurve ? null : targetCurve;
+      applyS08CurveHighlight(pinnedS08Curve);
+    });
+  });
+
+  s08SlideEl?.addEventListener("click", (e) => {
+    if (pinnedS08Curve && !e.target.closest(".h2h-card[data-curve-target]")) {
+      pinnedS08Curve = null;
+      applyS08CurveHighlight(null);
+    }
   });
 
   // Trade-Off Table Click-Only Row Focus & Column Spotlight (Zero Hover Highlight)
@@ -2070,9 +2179,12 @@
     });
   }
 
-  // Slide 12 Bidirectional Stage Highlighting (Roadmap SVG <-> Decision Cards)
+  // Slide 11 (roadmap) Bidirectional Stage Highlighting (Roadmap SVG <-> Decision Cards — Hover + Tap-to-Toggle)
+  const s12SlideEl = document.querySelector('.slide[data-slide-id="roadmap"]');
   const s12Blocks = document.querySelectorAll(".s12-inline-svg .s12-block[data-stage]");
   const s12Cards = document.querySelectorAll(".decision-box[data-stage]");
+  let pinnedS12Stage = null;
+
   function linkStage(stageId, active) {
     s12Blocks.forEach((b) => {
       const match = b.dataset.stage === stageId;
@@ -2084,13 +2196,67 @@
     });
   }
   s12Blocks.forEach((b) => {
-    b.addEventListener("mouseenter", () => linkStage(b.dataset.stage, true));
-    b.addEventListener("mouseleave", () => linkStage(b.dataset.stage, false));
+    b.addEventListener("mouseenter", () => {
+      if (isRecentTouch()) return;
+      linkStage(b.dataset.stage, true);
+    });
+    b.addEventListener("mouseleave", () => {
+      if (isRecentTouch()) return;
+      linkStage(pinnedS12Stage, Boolean(pinnedS12Stage));
+    });
   });
   s12Cards.forEach((c) => {
-    c.addEventListener("mouseenter", () => linkStage(c.dataset.stage, true));
-    c.addEventListener("mouseleave", () => linkStage(c.dataset.stage, false));
+    const stageId = c.dataset.stage;
+    c.addEventListener("mouseenter", () => {
+      if (isRecentTouch()) return;
+      linkStage(stageId, true);
+    });
+    c.addEventListener("mouseleave", () => {
+      if (isRecentTouch()) return;
+      linkStage(pinnedS12Stage, Boolean(pinnedS12Stage));
+    });
+    c.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchSwipeAt < 450) return;
+      if (c.classList.contains("is-step-hidden")) return;
+      e.stopPropagation();
+      pinnedS12Stage = pinnedS12Stage === stageId ? null : stageId;
+      linkStage(pinnedS12Stage, Boolean(pinnedS12Stage));
+    });
   });
+
+  s12SlideEl?.addEventListener("click", (e) => {
+    if (pinnedS12Stage && !e.target.closest(".decision-box[data-stage]")) {
+      pinnedS12Stage = null;
+      linkStage(null, false);
+    }
+  });
+
+  function hasAnyPinnedHighlight() {
+    const hasTablePin = Boolean(
+      tradeTable && (tradeTable.classList.contains("has-pinned") || tradeTable.classList.contains("has-col-focus"))
+    );
+    return Boolean(pinnedS03Row || pinnedS04Band || pinnedS08Curve || pinnedS12Stage || hasTablePin);
+  }
+
+  function clearAllPinnedHighlights() {
+    if (pinnedS03Row) {
+      pinnedS03Row = null;
+      applyS03RowHighlight(null);
+    }
+    if (pinnedS04Band) {
+      pinnedS04Band = null;
+      applyS04PhaseState(null);
+    }
+    if (pinnedS08Curve) {
+      pinnedS08Curve = null;
+      applyS08CurveHighlight(null);
+    }
+    if (pinnedS12Stage) {
+      pinnedS12Stage = null;
+      linkStage(null, false);
+    }
+    clearTradeTableFocus();
+  }
 
   // Slide 14 Clickable Q&A Reference Slide Tags
   document.querySelectorAll(".ref-slide-tag[data-jump-slide]").forEach((tag) => {
@@ -2190,7 +2356,7 @@
       altDigitBuffer = "";
       if (isLaserActive) toggleLaser(false);
       if (notesPanel?.classList.contains("is-open")) toggleNotes(false);
-      clearTradeTableFocus();
+      clearAllPinnedHighlights();
       closeOverlays();
       return;
     }
@@ -2256,10 +2422,14 @@
     ".figure-card",
     ".cite-chip",
     ".ref-slide-tag",
-    ".slide-footer__counter",
+    ".slide-footer__right",
     ".tradeoff-table",
-    ".s03-spec-table",
-    ".s04-phase-node",
+    ".spec-sheet",
+    ".phase-node",
+    "[data-phase-link]",
+    ".h2h-card[data-curve-target]",
+    ".bento-card",
+    ".decision-box[data-stage]",
     ".s05-flow-board",
     ".deck-overview",
     ".deck-lightbox",
@@ -2282,6 +2452,7 @@
   document.addEventListener(
     "touchstart",
     (e) => {
+      lastTouchInteractionAt = Date.now();
       if (e.touches.length !== 1) {
         touchState = null;
         return;
@@ -2329,6 +2500,7 @@
   document.addEventListener(
     "touchend",
     (e) => {
+      lastTouchInteractionAt = Date.now();
       if (!touchState || touchState.multiTouch || e.changedTouches.length !== 1) {
         touchState = null;
         return;
@@ -2364,9 +2536,13 @@
         return;
       }
 
-      // Quick tap on non-interactive areas (anywhere on Slide 1 cover; left/right 35% on Slides 2-15)
+      // Quick tap on non-interactive areas (anywhere on Slide 1 cover; left/right 35% on Slides 2-14)
       if (Math.abs(dx) < 14 && Math.abs(dy) < 14 && dt < 360) {
         if (target && target.closest && target.closest(TOUCH_INTERACTIVE_SELECTOR)) {
+          return;
+        }
+        if (hasAnyPinnedHighlight()) {
+          clearAllPinnedHighlights();
           return;
         }
         const vw = window.innerWidth || document.documentElement.clientWidth;
