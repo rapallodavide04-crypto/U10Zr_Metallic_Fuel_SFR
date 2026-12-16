@@ -1383,6 +1383,8 @@ html.is-fullscreen body,
 .s04-temp-band.is-green {
   background: rgba(21, 128, 61, 0.16);
   border-color: rgba(21, 128, 61, 0.85);
+  align-items: flex-end;
+  padding-bottom: 6px;
 }
 
 .s04-temp-band__lbl {
@@ -1400,6 +1402,53 @@ html.is-fullscreen body,
 .s04-temp-band.is-green .s04-temp-band__lbl {
   color: var(--eng-green);
   border-color: rgba(21, 128, 61, 0.5);
+}
+
+.s04-phase-callout {
+  position: absolute;
+  top: 2.6%;
+  left: 43.4%;
+  right: 11.8%;
+  font-family: var(--font-body);
+  font-size: 9.35px;
+  line-height: 1.26;
+  color: var(--text-slate);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(224, 90, 0, 0.45);
+  border-left: 3px solid var(--sodium-alert);
+  border-radius: var(--radius-sharp);
+  padding: 4px 7px;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.10);
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.22s ease, transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.s04-phase-callout strong {
+  color: #9A3412;
+  font-weight: 700;
+}
+
+.s04-phase-callout sub {
+  font-size: 74%;
+  line-height: 0;
+}
+
+.s04-phase-callout.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.s04-phase-callout.is-green {
+  background: rgba(240, 253, 244, 0.96);
+  border-color: rgba(21, 128, 61, 0.48);
+  border-left-color: var(--eng-green);
+}
+
+.s04-phase-callout.is-green strong {
+  color: #14532D;
 }
 
 /* Slide 5: Top Horizontal 3-Stage Process Pipeline */
@@ -3857,6 +3906,7 @@ html.export-pdf .cite-chip__arrow { display: none !important; }
 html.export-pdf .s05-step:not(:last-child)::after { transform: translateY(-50%) !important; }
 html.export-pdf .ai-disclosure { background: transparent !important; border: none !important; color: #CBD5E1 !important; }
 html.export-pdf .s04-temp-band,
+html.export-pdf .s04-phase-callout,
 html.export-pdf .deck-timer,
 html.export-pdf .figure-card__stage::after,
 html.export-pdf .slide-header__trace,
@@ -3970,6 +4020,7 @@ html.export-pdf .deck-laser { display: none !important; }
   .s05-step:not(:last-child)::after { transform: translateY(-50%) !important; }
   .ai-disclosure { background: transparent !important; border: none !important; color: #CBD5E1 !important; }
   .s04-temp-band,
+  .s04-phase-callout,
   .deck-timer,
   .figure-card__stage::after,
   .slide-header__trace,

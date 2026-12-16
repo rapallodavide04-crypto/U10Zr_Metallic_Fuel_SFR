@@ -1922,12 +1922,43 @@
   const s04PhaseNodes = document.querySelectorAll('.slide[data-slide-id="metallurgy"] .phase-node[data-phase-band]');
   const s04TempBand = document.getElementById("s04-temp-band");
   const s04TempBandLbl = s04TempBand?.querySelector(".s04-temp-band__lbl");
+  const s04PhaseCallout = document.getElementById("s04-phase-callout");
   const S04_PHASE_BANDS = {
-    "1": { top: "48.4%", height: "36.1%", label: "< 617 °C · α-U + δ-UZr₂", green: false },
-    "2": { top: "41.0%", height: "7.4%", label: "617–662 °C · α-U + γ₂", green: false },
-    "3": { top: "35.8%", height: "5.2%", label: "662–693 °C · β-U + γ₂", green: false },
-    "4": { top: "29.7%", height: "6.1%", label: "693–~730 °C · γ₁ + γ₂ Gap", green: false },
-    "5": { top: "1.4%", height: "28.3%", label: "> ~730 °C · γ-BCC Single Phase", green: true }
+    "1": {
+      top: "48.4%",
+      height: "36.1%",
+      label: "< 617 °C · α-U + δ-UZr₂",
+      green: false,
+      callout: "<strong>Outer rim / shutdown:</strong> Orthorhombic &alpha;-U (anisotropic growth risk) + ordered hexagonal &delta;-UZr<sub>2</sub>."
+    },
+    "2": {
+      top: "41.0%",
+      height: "7.4%",
+      label: "617–662 °C · α-U + γ₂",
+      green: false,
+      callout: "<strong>Lower transition:</strong> &delta;-UZr<sub>2</sub> decomposes into Zr-rich BCC &gamma;<sub>2</sub>; anisotropic &alpha;-U matrix remains."
+    },
+    "3": {
+      top: "35.8%",
+      height: "5.2%",
+      label: "662–693 °C · β-U + γ₂",
+      green: false,
+      callout: "<strong>Mid-radius zone:</strong> Complex tetragonal &beta;-U (very low Zr solubility &rarr; drives Zr migration)."
+    },
+    "4": {
+      top: "29.7%",
+      height: "6.1%",
+      label: "693–~730 °C · γ₁ + γ₂ Gap",
+      green: false,
+      callout: "<strong>BCC miscibility gap:</strong> U-rich &gamma;<sub>1</sub> &amp; Zr-rich &gamma;<sub>2</sub> coexist; strong chemical gradient across radius."
+    },
+    "5": {
+      top: "1.4%",
+      height: "28.3%",
+      label: "> ~730 °C · γ-BCC Single Phase",
+      green: true,
+      callout: "<strong>Hot fuel center (~750&ndash;850 &deg;C):</strong> Single-phase cubic &gamma;-BCC &mdash; isotropic swelling, no &alpha;-U distortion."
+    }
   };
   let pinnedS04Band = null;
 
@@ -1936,6 +1967,7 @@
     const cfg = S04_PHASE_BANDS[bandId];
     if (!cfg) {
       s04TempBand.classList.remove("is-visible");
+      if (s04PhaseCallout) s04PhaseCallout.classList.remove("is-visible");
       return;
     }
     s04TempBand.style.top = cfg.top;
@@ -1943,6 +1975,11 @@
     s04TempBand.classList.toggle("is-green", cfg.green);
     if (s04TempBandLbl) s04TempBandLbl.textContent = cfg.label;
     s04TempBand.classList.add("is-visible");
+    if (s04PhaseCallout) {
+      s04PhaseCallout.innerHTML = cfg.callout;
+      s04PhaseCallout.classList.toggle("is-green", cfg.green);
+      s04PhaseCallout.classList.add("is-visible");
+    }
   }
 
   function setSlide4IsoLit(active) {
