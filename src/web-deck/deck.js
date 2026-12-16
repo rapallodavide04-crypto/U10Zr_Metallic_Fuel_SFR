@@ -1925,36 +1925,36 @@
   const s04PhaseCallout = document.getElementById("s04-phase-callout");
   const S04_PHASE_BANDS = {
     "1": {
-      top: "48.4%",
-      height: "36.1%",
+      top: "49.10%",
+      height: "35.43%",
       label: "< 617 °C · α-U + δ-UZr₂",
       green: false,
       callout: "<strong>Outer rim / shutdown:</strong> Orthorhombic &alpha;-U (anisotropic growth risk) + ordered hexagonal &delta;-UZr<sub>2</sub>."
     },
     "2": {
-      top: "41.0%",
-      height: "7.4%",
+      top: "41.90%",
+      height: "7.20%",
       label: "617–662 °C · α-U + γ₂",
       green: false,
       callout: "<strong>Lower transition:</strong> &delta;-UZr<sub>2</sub> decomposes into Zr-rich BCC &gamma;<sub>2</sub>; anisotropic &alpha;-U matrix remains."
     },
     "3": {
-      top: "35.8%",
-      height: "5.2%",
+      top: "36.27%",
+      height: "5.63%",
       label: "662–693 °C · β-U + γ₂",
       green: false,
       callout: "<strong>Mid-radius zone:</strong> Complex tetragonal &beta;-U (very low Zr solubility &rarr; drives Zr migration)."
     },
     "4": {
-      top: "29.7%",
-      height: "6.1%",
+      top: "30.17%",
+      height: "6.10%",
       label: "693–~730 °C · γ₁ + γ₂ Gap",
       green: false,
       callout: "<strong>BCC miscibility gap:</strong> U-rich &gamma;<sub>1</sub> &amp; Zr-rich &gamma;<sub>2</sub> coexist; strong chemical gradient across radius."
     },
     "5": {
-      top: "1.4%",
-      height: "28.3%",
+      top: "1.44%",
+      height: "28.73%",
       label: "> ~730 °C · γ-BCC Single Phase",
       green: true,
       callout: "<strong>Hot fuel center (~750&ndash;850 &deg;C):</strong> Single-phase cubic &gamma;-BCC &mdash; isotropic swelling, no &alpha;-U distortion."
