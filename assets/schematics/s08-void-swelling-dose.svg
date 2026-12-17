@@ -54,19 +54,11 @@
   <!-- ================= CURVE GROUP 1 & 2: FCC AUSTENITICS ================= -->
   <g class="s08-curve-group" data-curve="fcc">
     <g clip-path="url(#s08-plotRevealClip)">
-      <!-- 20% CW 316SS (FCC) -->
-      <path class="s08-curve-path" d="M75,330 L155,328 Q172,326 178.5,321 L243,69" fill="none" stroke="#DC2626" stroke-width="3"/>
-      <circle class="s08-pt" cx="178.5" cy="321" r="3.5" fill="#DC2626"/>
-      <circle class="s08-pt" cx="201.5" cy="231" r="3.5" fill="#DC2626"/>
-      <circle class="s08-pt" cx="224.5" cy="141" r="3.5" fill="#DC2626"/>
-      <circle class="s08-pt" cx="243" cy="69" r="3.5" fill="#DC2626"/>
+      <!-- 20% CW 316SS (FCC) schematic steady-state ~1%/dpa trend -->
+      <path class="s08-curve-path" d="M75,330 L155,328 Q172,326 178.5,321 L243,69" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
 
-      <!-- CW D9 / 15-15Ti (FCC) -->
-      <path class="s08-curve-path" d="M75,330 L247,328 Q272,325 282,316.5 L344,73.5" fill="none" stroke="#D97706" stroke-width="2.8" stroke-dasharray="6 4"/>
-      <circle class="s08-pt" cx="282" cy="316.5" r="3.5" fill="#D97706"/>
-      <circle class="s08-pt" cx="305" cy="226.5" r="3.5" fill="#D97706"/>
-      <circle class="s08-pt" cx="328" cy="136.5" r="3.5" fill="#D97706"/>
-      <circle class="s08-pt" cx="344" cy="73.5" r="3.5" fill="#D97706"/>
+      <!-- CW D9 / 15-15Ti (FCC) schematic extended incubation trend -->
+      <path class="s08-curve-path" d="M75,330 L247,328 Q272,325 282,316.5 L344,73.5" fill="none" stroke="#D97706" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round"/>
     </g>
 
     <g class="s08-callout">
@@ -85,31 +77,30 @@
   <!-- ================= CURVE GROUP 3: HT9 12Cr (BCC) ================= -->
   <g class="s08-curve-group" data-curve="ht9">
     <g clip-path="url(#s08-plotRevealClip)">
-      <path class="s08-curve-path" d="M75,330 L213,329.5 L339.5,328.2 L401.6,327.3 L431.5,327.3 L535,324.6" fill="none" stroke="#15803D" stroke-width="3.2"/>
+      <!-- Shaded local / heat upper-bound envelope (Phénix <=0.5%, FFTF 155 dpa 1.2% local max, FFTF 200 dpa <2% max) -->
+      <path d="M75,330 L213,328.6 L339.5,325.5 L401.6,325.5 L431.5,319.2 L535,313.8 L535,324.6 L431.5,327.3 L401.6,327.3 L339.5,328.2 L213,329.5 L75,330 Z" fill="#15803D" fill-opacity="0.16"/>
+      <path d="M75,330 L213,328.6 L339.5,325.5 L401.6,325.5 L431.5,319.2 L535,313.8" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity="0.7"/>
 
-      <!-- Error/range bar at 155 dpa (x = 431.5) -->
-      <line class="s08-pt" x1="431.5" y1="327.3" x2="431.5" y2="319.2" stroke="#15803D" stroke-width="1.8"/>
-      <line class="s08-pt" x1="426.5" y1="319.2" x2="436.5" y2="319.2" stroke="#15803D" stroke-width="1.8"/>
+      <!-- Bulk average trend -->
+      <path class="s08-curve-path" d="M75,330 L213,329.5 L339.5,328.2 L401.6,327.3 L431.5,327.3 L535,324.6" fill="none" stroke="#15803D" stroke-width="3.0"/>
 
-      <!-- Error/range bar at 200 dpa (x = 535, fully inside plot area) -->
-      <line class="s08-pt" x1="535" y1="327.5" x2="535" y2="313.8" stroke="#15803D" stroke-width="1.8"/>
-      <line class="s08-pt" x1="530" y1="313.8" x2="540" y2="313.8" stroke="#15803D" stroke-width="1.8"/>
-
-      <!-- Data Points on HT9 / 9-12Cr -->
-      <circle class="s08-pt" cx="339.5" cy="328.2" r="4" fill="#15803D"/>
-      <circle class="s08-pt" cx="401.6" cy="327.3" r="4" fill="#15803D"/>
-      <circle class="s08-pt" cx="431.5" cy="327.3" r="4.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
-      <circle class="s08-pt" cx="535" cy="324.6" r="4.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+      <!-- Literature Benchmark Points on HT9 / 9-12Cr F/M (115, 142, 155, 200 dpa) -->
+      <circle class="s08-pt" cx="339.5" cy="328.2" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+      <circle class="s08-pt" cx="401.6" cy="327.3" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+      <circle class="s08-pt" cx="431.5" cy="327.3" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+      <circle class="s08-pt" cx="535" cy="324.6" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
     </g>
 
     <!-- Callout Box for HT9 -->
     <g class="s08-callout">
-      <rect x="346" y="202" width="200" height="78" rx="2" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
-      <text x="355" y="220" font-size="9.8" font-weight="700" fill="#15803D">HT9 (12Cr BCC) &amp; 9–12Cr F/M</text>
-      <text x="355" y="236" font-size="9" fill="#14532D">• Phénix (115–142 dpa): ≤ 0.5%</text>
-      <text x="355" y="251" font-size="9" fill="#14532D">• FFTF duct (155 dpa): 0.3% (1.2% max)</text>
-      <text x="355" y="266" font-size="9" font-weight="600" fill="#15803D">• FFTF (200 dpa): ~0.3–0.9% (&lt;2% max)</text>
-      <line x1="431.5" y1="280" x2="431.5" y2="316" stroke="#15803D" stroke-width="1.2"/>
+      <rect x="336" y="188" width="212" height="90" rx="2" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+      <text x="345" y="205" font-size="9.8" font-weight="700" fill="#15803D">HT9 (12Cr BCC) &amp; 9–12Cr F/M</text>
+      <text x="345" y="220" font-size="8.9" fill="#14532D">• Phénix (115–142 dpa): ≤ 0.5%</text>
+      <text x="345" y="234" font-size="8.9" fill="#14532D">• FFTF duct (155 dpa): 0.3% (1.2% local max)</text>
+      <text x="345" y="248" font-size="8.9" font-weight="600" fill="#15803D">• FFTF (200 dpa): ~0.3–0.9% (&lt;2% max)</text>
+      <line x1="345" y1="256" x2="539" y2="256" stroke="#BBF7D0" stroke-width="1"/>
+      <text x="345" y="269" font-size="8.2" font-style="italic" fill="#166534">Solid: bulk avg • Shaded: local / heat upper bound</text>
+      <line x1="431.5" y1="278" x2="431.5" y2="318" stroke="#15803D" stroke-width="1.2"/>
     </g>
   </g>
 </svg>
