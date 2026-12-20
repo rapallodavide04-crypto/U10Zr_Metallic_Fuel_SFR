@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U-10Zr Metallic Fuel for Sodium Fast Reactors — Davide Rapallo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="deck.js" defer></script>
+</head>
+<body>
+  <div class="deck-viewport">
+    <div class="stage-ambient-glow" aria-hidden="true"></div>
+    <div class="deck-progress" aria-hidden="true"><div class="deck-progress__fill" id="deck-progress-fill"></div></div>
+    <main id="deck-stage" class="deck-stage">
+
+      <!-- ==================== SLIDE 1: COVER ==================== -->
+      <section class="slide slide--cover" data-slide="1" data-slide-id="cover">
+        <div class="cover-grid-overlay"></div>
+        <div class="cover-backdrop">
+          <img src="../../assets/branding/oklo-aurora.jpg" alt="Oklo Aurora Powerhouse" data-fallback />
+        </div>
+
+        <svg class="cover-hex-grid" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.75" />
+              <stop offset="28%" stop-color="#FBBF24" stop-opacity="0.55" />
+              <stop offset="62%" stop-color="#E05A00" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#E05A00" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="hexChargeFill" gradientUnits="userSpaceOnUse" cx="200" cy="196" r="190">
+              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.95" />
+              <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.85" />
+              <stop offset="80%" stop-color="#EA580C" stop-opacity="0.70" />
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35" />
+            </radialGradient>
+          </defs>
+
+          <!-- Ambient Core Thermal Glow -->
+          <circle cx="200" cy="196" r="168" fill="url(#coreGlow)" />
+
+          <!-- Outer SFR Reactor Vessel & Core Barrel CAD Rings -->
+          <circle cx="200" cy="196" r="176" fill="none" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="6 4" />
+          <circle cx="200" cy="196" r="162" fill="none" stroke="#93C5FD" stroke-width="1.5" stroke-opacity="0.42" />
+
+          <!-- Expanding Fast-Neutron Flux Wave -->
+          <circle class="cover-core-pulse" cx="200" cy="196" r="24" fill="none" stroke="#FDE68A" stroke-width="2.2" opacity="0" />
+
+          <!-- Symmetric SFR Hexagonal Core Lattice (scaled 0.80 to fit inside r=162 Core Barrel) -->
+          <g transform="translate(200, 196) scale(0.80) translate(-200, -172)" fill="none" stroke="#93C5FD" stroke-width="1.6" stroke-opacity="0.55">
+            <!-- Outer Blanket / Reflector Ring 2 (6 symmetric hexes) -->
+            <polygon class="hex-cell hex-ring-2" points="326,52 368,76 368,124 326,148 284,124 284,76" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-2" points="326,196 368,220 368,268 326,292 284,268 284,220" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-2" points="200,268 242,292 242,340 200,364 158,340 158,292" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-2" points="74,196 116,220 116,268 74,292 32,268 32,220" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-2" points="74,52 116,76 116,124 74,148 32,124 32,76" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-2" points="200,-20 242,4 242,52 200,76 158,52 158,4" fill="url(#hexChargeFill)" fill-opacity="0" />
+
+            <!-- Inner Driver Fuel Ring 1 (6 symmetric hex assemblies) -->
+            <polygon class="hex-cell hex-ring-1" points="242,52 284,76 284,124 242,148 200,124 200,76" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-1" points="284,124 326,148 326,196 284,220 242,196 242,148" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-1" points="242,196 284,220 284,268 242,292 200,268 200,220" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-1" points="158,196 200,220 200,268 158,292 116,268 116,220" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-1" points="116,124 158,148 158,196 116,220 74,196 74,148" fill="url(#hexChargeFill)" fill-opacity="0" />
+            <polygon class="hex-cell hex-ring-1" points="158,52 200,76 200,124 158,148 116,124 116,76" fill="url(#hexChargeFill)" fill-opacity="0" />
+
+            <!-- Center HT9 Hexagonal Fuel Subassembly (Ring 0) -->
+            <polygon class="hex-cell hex-ring-0" points="200,124 242,148 242,196 200,220 158,196 158,148" fill="url(#hexChargeFill)" fill-opacity="0.12" stroke="#F59E0B" stroke-width="2.8" stroke-opacity="1" />
+
+            <!-- Central Master Fuel Pin first so JS centerCircle/coreNode select them -->
+            <circle cx="200" cy="172" r="13.5" stroke="#FBBF24" stroke-width="2.2" stroke-opacity="1" fill="#0B2545" fill-opacity="0.6" />
+            <circle cx="200" cy="172" r="8.2" fill="#E05A00" fill-opacity="0.95" stroke="#FDE68A" stroke-width="1" />
+
+            <!-- Subtle center nodes inside Ring 1 assemblies -->
+            <circle cx="242" cy="100" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
+            <circle cx="284" cy="172" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
+            <circle cx="242" cy="244" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
+            <circle cx="158" cy="244" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
+            <circle cx="116" cy="172" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
+            <circle cx="158" cy="100" r="5" stroke="#93C5FD" stroke-opacity="0.45" />
+
+            <!-- 6 Surrounding Fuel Pins inside Central Subassembly -->
+            <circle cx="200" cy="144" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
+            <circle cx="224" cy="158" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
+            <circle cx="224" cy="186" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
+            <circle cx="200" cy="200" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
+            <circle cx="176" cy="186" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
+            <circle cx="176" cy="158" r="6.5" fill="#0B2545" stroke="#FBBF24" stroke-width="1.3" stroke-opacity="0.85" />
+          </g>
+        </svg>
+
+        <div class="cover-content">
+          <div class="cover-topbar">
+            <div class="cover-badge">Advanced Materials for Nuclear Applications (A.Y. 2026/27)</div>
+            <div class="cover-logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+            </div>
+          </div>
+          <div class="cover-center">
+            <h1 class="cover-title">U-10Zr Metallic Fuel for Sodium Fast Reactors</h1>
+            <div class="cover-accent-rule"></div>
+            <p class="cover-subtitle">Materials Selection, Degradation Mechanisms &amp; Cladding Trade-Off</p>
+            <div class="cover-tags">
+              <span class="cover-tag">Oklo Aurora SFR</span>
+              <span class="cover-tag">U-10 wt% Zr Fuel</span>
+              <span class="cover-tag">HT9 vs 9Cr-ODS</span>
+              <span class="cover-tag">Two-Stage Roadmap</span>
+            </div>
+            <a class="pdf-web-link" href="https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/streamlined/" target="_blank" rel="noopener">Interactive Web Version (HTML) &nearr;</a>
+          </div>
+          <div class="cover-footer">
+            <div>
+              <strong>Davide Rapallo</strong> &bull; Matricola <strong>s324486</strong> &bull; <span class="code-chip" style="background:rgba(255,255,255,0.14);color:#fff;">s324486@studenti.polito.it</span><br />
+              Politecnico di Torino
+            </div>
+            <div style="text-align:right;">
+              <strong>Role-Play: Fuel Materials R&amp;D Engineer</strong><br />
+              Oklo Inc. (Simulated Case Study) &bull; <span class="cover-slide-counter">Slide 1 / 14</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: TOP 3-COL MANDATE + DUAL VISUAL ==================== -->
+      <section class="slide slide--content" data-slide="2" data-slide-id="mandate">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Industrial Mandate &amp; Operating Envelope</span>
+          </div>
+          <p class="slide-header__takeaway">Oklo&rsquo;s Aurora SFR operates at 400&ndash;650 &deg;C &amp; 100&ndash;200 dpa with high-density metallic fuel</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="top-bottom-stack">
+            <div class="banner-3col">
+              <div class="mandate-tile">
+                <div class="mandate-tile__eyebrow">Company Mandate</div>
+                <div class="mandate-tile__kpi"><span data-count-to="75" data-count-prefix="15&ndash;" data-count-suffix=" MWe">15&ndash;75 MWe</span></div>
+                <ul class="mandate-tile__bullets">
+                  <li>&bull; <strong>Scope:</strong> Fuel&ndash;cladding selection for Oklo&rsquo;s pool-type Aurora SFR.</li>
+                  <li>&bull; <strong>Licensing:</strong> Aligned with <span class="code-chip">NUREG-2246</span> &amp; <span class="code-chip code-chip--punct">NUREG/CR-7305</span>.</li>
+                </ul>
+              </div>
+              <div class="mandate-tile mandate-tile--amber">
+                <div class="mandate-tile__eyebrow">Core Operating Envelope</div>
+                <div class="mandate-tile__kpi"><span data-count-to="650" data-count-prefix="&le; " data-count-suffix=" &deg;C">&le; 650 &deg;C</span> &bull; <span data-count-to="200" data-count-prefix="100&ndash;" data-count-suffix=" dpa">100&ndash;200 dpa</span></div>
+                <ul class="mandate-tile__bullets">
+                  <li>&bull; <strong>Core limits:</strong> Steady-state PICT &le; 650&nbsp;&deg;C; fast-neutron dose 100&ndash;200 dpa.</li>
+                  <li>&bull; <strong>Heritage:</strong> Grounded in legacy US EBR-II &amp; FFTF irradiations.</li>
+                </ul>
+              </div>
+              <div class="mandate-tile mandate-tile--green">
+                <div class="mandate-tile__eyebrow">Why Metallic Fuel</div>
+                <div class="mandate-tile__kpi"><span data-count-to="14.4" data-count-decimals="1" data-count-prefix="~">~14.4</span> g<sub>HM</sub>/cm&sup3;</div>
+                <ul class="mandate-tile__bullets">
+                  <li>&bull; <strong>Density:</strong> +48% theor. vs MOX (~9.7); ~10.8 smeared (75% SD, ~+30% in-pin).</li>
+                  <li>&bull; <strong>Passive safety:</strong> Axial expansion &amp; low stored heat (small Doppler swing).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="dual-visual">
+              <div class="aurora-col">
+                <figure class="figure-card">
+                  <div class="figure-card__stage figure-card__stage--cover16x9">
+                    <span class="figure-card__badge">OKLO AURORA POWERHOUSE</span>
+                    <div class="aurora-media-16x9">
+                      <img src="../../assets/branding/oklo-aurora.jpg" alt="Oklo Aurora powerhouse rendering" data-fallback />
+                    </div>
+                  </div>
+                  <figcaption class="figure-card__caption">Official rendering of Oklo&rsquo;s Aurora powerhouse (Oklo Inc., 2025). <span class="cite-chip cite-chip--dark" data-jump-ref="8" role="button" tabindex="0" title="Go to Reference [8] (Slide 14)">[8]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+                </figure>
+                <div class="aurora-mini-card">
+                  <p><strong>A3F at INL:</strong> PDSA approved Dec 2025 (NSDA Nov 2025); EBR-II recycled fuel pathway for initial Aurora core loading.</p>
+                  <p><strong>Licensing Basis:</strong> NRC Aurora Fuel Qualification Report (submitted Nov 2026), aligned with NUREG-2246 &amp; NUREG/CR-7305.</p>
+                </div>
+              </div>
+
+              <figure class="figure-card">
+                <div class="figure-card__stage">
+                  <span class="figure-card__badge">3D Materials Map</span>
+                  <img src="../../assets/figures/s02-zinkle-was-3d.jpg" alt="Zinkle Was Petti Ukai 3D materials map" data-fallback />
+                  <div class="figure-placeholder">
+                    <span class="figure-placeholder__tag">Figure Placeholder</span>
+                    <span class="figure-placeholder__path">assets/figures/s02-zinkle-was-3d.jpg</span>
+                    <span class="figure-placeholder__hint">3D Temperature vs dpa vs Corrosion map (Was et al., 2019) with SFR window highlighted.</span>
+                  </div>
+                </div>
+                <figcaption class="figure-card__caption">Adapted from Was et al., J. Nucl. Mater. 527 (2019) 151837. <span class="cite-chip" data-jump-ref="9" role="button" tabindex="0" title="Go to Reference [9] (Slide 14)">[9]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 2 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 3: SCHEMATIC LEFT + SPEC SHEET RIGHT ==================== -->
+      <section class="slide slide--content" data-slide="3" data-slide-id="pin-arch">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Reference Fuel Pin Architecture</span>
+          </div>
+          <p class="slide-header__takeaway">75% smeared-density U-10Zr with Na bond and HT9 cladding accommodates early swelling</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-grid grid--56-44">
+            <figure class="figure-card">
+              <div class="figure-card__stage">
+                <span class="figure-card__badge">Vector Schematic</span>
+                <svg class="s03-inline-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="NUREG/CR-7305 Fuel Pin Cross Section Schematic">
+                  <defs>
+                    <marker id="s03-arrowDark" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                      <path d="M0,1 L6,3.5 L0,6 Z" fill="#334155"/>
+                    </marker>
+                    <marker id="s03-arrowOrange" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                      <path d="M0,1 L6,3.5 L0,6 Z" fill="#D97706"/>
+                    </marker>
+                    <pattern id="s03-slugHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="8" stroke="#1E3A5F" stroke-width="1" stroke-opacity="0.18"/>
+                    </pattern>
+                  </defs>
+                  <rect width="640" height="480" fill="#FFFFFF"/>
+                  <text x="28" y="24" font-size="13" font-weight="700" fill="#003B73" letter-spacing="0.3">LONGITUDINAL SECTION (SCHEMATIC — NOT TO SCALE)</text>
+                  <g class="s03-layer s03-wire" data-pin-layer="wire" style="cursor:pointer;">
+                    <path d="M48,84 Q93.3,70 138.6,84 T229.3,84 T320,84 T410.6,84 T501.3,84 T592,84" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 3"/>
+                  </g>
+                  <g class="s03-layer s03-clad" data-pin-layer="clad" style="cursor:pointer;">
+                    <rect x="36" y="84" width="568" height="60" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                    <rect x="36" y="84" width="24" height="60" rx="2" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
+                    <rect x="580" y="84" width="24" height="60" rx="2" fill="#475569" stroke="#1E293B" stroke-width="1.5"/>
+                    <rect x="60" y="91" width="520" height="46" fill="#F1F5F9"/>
+                  </g>
+                  <g class="s03-layer s03-na" data-pin-layer="na" style="cursor:pointer;">
+                    <rect x="60" y="91" width="222" height="46" fill="#FDE68A" stroke="#D97706" stroke-width="1"/>
+                  </g>
+                  <g class="s03-layer s03-slug" data-pin-layer="slug" style="cursor:pointer;">
+                    <rect x="64" y="97" width="204" height="34" rx="2" fill="#1E3A8A" fill-opacity="0.82" stroke="#0B2545" stroke-width="1.2"/>
+                    <rect x="64" y="97" width="204" height="34" rx="2" fill="url(#s03-slugHatch)"/>
+                    <text x="166" y="118" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">U-10 wt% Zr Fuel Slug</text>
+                  </g>
+                  <g class="s03-layer s03-plenum" data-pin-layer="plenum" style="cursor:pointer;">
+                    <rect x="282" y="91" width="298" height="46" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+                    <text x="431" y="111" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Fission Gas Plenum</text>
+                    <text x="431" y="126" font-size="10.5" font-weight="600" fill="#003B73" text-anchor="middle">1.4× fuel volume</text>
+                  </g>
+                  <g class="s03-callout">
+                    <line class="s03-leader" x1="274.6" y1="57" x2="274.6" y2="75" stroke="#475569" stroke-width="1.2" marker-end="url(#s03-arrowDark)"/>
+                    <text x="274.6" y="52" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Helical Wire-Wrap</text>
+                    <text x="36" y="162" font-size="10.5" font-weight="600" fill="#475569" text-anchor="start">Bottom HT9 End-Plug</text>
+                    <text x="604" y="162" font-size="10.5" font-weight="600" fill="#475569" text-anchor="end">Top HT9 End-Plug (Plenum)</text>
+                    <line class="s03-leader" x1="166" y1="171" x2="166" y2="146" stroke="#334155" stroke-width="1.2" marker-end="url(#s03-arrowDark)"/>
+                    <text x="166" y="185" font-size="10.5" font-weight="600" fill="#1E293B" text-anchor="middle">HT9 Cladding Tube</text>
+                    <path class="s03-leader" d="M390,171 L390,160 L275,160 L275,124" fill="none" stroke="#D97706" stroke-width="1.4" marker-end="url(#s03-arrowOrange)"/>
+                    <text x="390" y="185" font-size="10.8" font-weight="700" fill="#C2410C" text-anchor="middle">Liquid Na Bond (25% gap → 75% fuel SD)</text>
+                    <line x1="36" y1="212" x2="604" y2="212" stroke="#334155" stroke-width="1.2"/>
+                    <line x1="36" y1="169" x2="36" y2="218" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <line x1="604" y1="169" x2="604" y2="218" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <rect x="136" y="200" width="368" height="24" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="320" y="216" font-size="10.6" font-weight="700" fill="#1E293B" text-anchor="middle">Typical commercial pin ≈ 2.0–2.5 m (fuel col. ~0.8–1.0 m)</text>
+                  </g>
+                  <line x1="28" y1="238" x2="612" y2="238" stroke="#E2E8F0" stroke-width="1.5"/>
+                  <text x="28" y="262" font-size="13" font-weight="700" fill="#003B73" letter-spacing="0.3">RADIAL CROSS-SECTION (NUREG/CR-7305 REFERENCE)</text>
+                  <g class="s03-layer s03-ring s03-clad" data-pin-layer="clad" style="cursor:pointer;">
+                    <circle cx="216" cy="372" r="82" fill="#CBD5E1" stroke="#334155" stroke-width="2.2"/>
+                  </g>
+                  <g class="s03-layer s03-ring s03-na" data-pin-layer="na" style="cursor:pointer;">
+                    <circle cx="216" cy="372" r="67" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+                  </g>
+                  <g class="s03-layer s03-ring s03-slug" data-pin-layer="slug" style="cursor:pointer;">
+                    <circle cx="216" cy="372" r="58" fill="#1E3A8A" fill-opacity="0.85" stroke="#0B2545" stroke-width="1.5"/>
+                    <circle cx="216" cy="372" r="58" fill="url(#s03-slugHatch)"/>
+                    <text x="216" y="369" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">U-10Zr</text>
+                    <text x="216" y="384" font-size="10.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Slug</text>
+                  </g>
+                  <g class="s03-layer s03-ring s03-wire" data-pin-layer="wire" style="cursor:pointer;">
+                    <circle cx="285" cy="311" r="10.5" fill="#94A3B8" stroke="#334155" stroke-width="1.6"/>
+                  </g>
+                  <g class="s03-callout">
+                    <line class="s03-leader" x1="292" y1="307" x2="336" y2="285" stroke="#475569" stroke-width="1.2"/>
+                    <text x="340" y="288" font-size="10.5" font-weight="600" fill="#475569">Helical Wire-Wrap Spacer</text>
+                    <line class="s03-leader" x1="248" y1="346" x2="340" y2="324" stroke="#003B73" stroke-width="1.4"/>
+                    <circle cx="248" cy="346" r="2.5" fill="#FFFFFF" stroke="#003B73" stroke-width="1.4"/>
+                    <rect x="340" y="306" width="272" height="36" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="352" y="328" font-size="11.2" font-weight="700" fill="#003B73">U-10Zr Fuel Slug: OD ≈ 5.0 mm (4.94 mm)</text>
+                    <line class="s03-leader" x1="278.5" y1="372" x2="340" y2="374" stroke="#D97706" stroke-width="1.4"/>
+                    <circle cx="278.5" cy="372" r="2.5" fill="#D97706"/>
+                    <rect x="340" y="356" width="272" height="36" rx="2" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1"/>
+                    <text x="352" y="378" font-size="11" font-weight="700" fill="#C2410C">Liquid Na Bond: 25% gap → 75% fuel SD</text>
+                    <line class="s03-leader" x1="284" y1="402" x2="340" y2="430" stroke="#334155" stroke-width="1.4"/>
+                    <circle cx="284" cy="402" r="2.5" fill="#334155"/>
+                    <rect x="340" y="408" width="272" height="46" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="352" y="428" font-size="11.5" font-weight="700" fill="#1E293B">HT9 Cladding: OD = 6.9 mm</text>
+                    <text x="352" y="444" font-size="11" font-weight="600" fill="#475569">Wall thickness = 0.6 mm (PICT &#8804; 650 °C)</text>
+                    <line x1="112" y1="290" x2="112" y2="454" stroke="#334155" stroke-width="1.2"/>
+                    <line x1="106" y1="290" x2="132" y2="290" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <line x1="106" y1="454" x2="132" y2="454" stroke="#334155" stroke-width="1" stroke-dasharray="2 2"/>
+                    <rect x="28" y="359" width="74" height="26" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <text x="65" y="376" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Ø 6.9 mm</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="figure-card__caption">Author&rsquo;s schematic based on reference parameters in USNRC NUREG/CR-7305 (2023). <span class="cite-chip" data-jump-ref="2" role="button" tabindex="0" title="Go to Reference [2] (Slide 14)">[2]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+            </figure>
+
+            <div class="text-col">
+              <table class="spec-sheet">
+                <thead>
+                  <tr><th colspan="2">NUREG/CR-7305 Reference Pin</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-pin-target="slug,na,clad"><td>Fuel / Bond / Cladding</td><td>U-10 wt% Zr / Liquid Na / HT9</td></tr>
+                  <tr data-pin-target="slug,clad"><td>Fuel OD / Cladding OD</td><td>~5.0 mm (4.94 mm for 75% SD) / 6.9 mm (0.6 mm wall)</td></tr>
+                  <tr data-pin-target="na"><td>Smeared Density</td><td>75% max</td></tr>
+                  <tr data-pin-target="plenum"><td>Plenum-to-Fuel Ratio</td><td>1.4&times; fuel volume</td></tr>
+                  <tr data-pin-target="slug"><td>BOL Peak LHGR / Burnup</td><td>40&ndash;55 kW/m / 10 at% envelope</td></tr>
+                </tbody>
+              </table>
+
+              <ul class="bullet-list">
+                <li><strong>Thermal &amp; Mechanical Role:</strong> Liquid Na bond minimizes BOL fuel &Delta;T; 75% smeared density accommodates early swelling while the 1.4&times; plenum limits fission-gas hoop stress.</li>
+                <li class="callout-alert"><strong>Interface Limit:</strong> Steady-state Peak Inner Cladding Temperature (PICT) capped at <span class="hl-amber">650 &deg;C</span> to limit creep, Fuel-Cladding Chemical Interaction (FCCI), and liquefaction.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 3 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 4: FABRICATION, NA-BONDING & JOINING ==================== -->
+      <section class="slide slide--content" data-slide="4" data-slide-id="fabrication">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Fabrication, Na-Bonding &amp; Joining</span>
+          </div>
+          <p class="slide-header__takeaway">Injection casting, Na-bond ECT/UT, and HT9 welding with PWHT govern pin quality</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="dual-panel-row">
+            <figure class="figure-card s05-flow-card">
+              <div class="figure-card__stage s05-flow-stage">
+                <span class="figure-card__badge">Pin Fabrication Flow</span>
+                <div class="s05-flow-board" role="region" aria-label="U-10Zr pin fabrication flow">
+                  <!-- STAGE 01 -->
+                  <div class="s05-stage s05-stage--blue" data-stage-idx="1">
+                    <div class="s05-stage__head">
+                      <span>STAGE 01 &bull; VACUUM INJECTION CASTING OF U-10wt%Zr SLUGS</span>
+                      <span class="s05-stage__meta">NUREG/CR-7305 Spec</span>
+                    </div>
+                    <div class="s05-stage__grid">
+                      <div class="s05-step">
+                        <div class="s05-step__title">1A. VIM Alloy Melting</div>
+                        <div class="s05-step__line">U + 10 wt% Zr (&ge;99.9% Zr)</div>
+                        <div class="s05-step__sub">Vac. &lt; 200 &mu;m Hg (~27 Pa) / Ar</div>
+                      </div>
+                      <div class="s05-step">
+                        <div class="s05-step__title">1B. Quartz-Mold Cast</div>
+                        <div class="s05-step__line">Pressurized melt injection</div>
+                        <div class="s05-step__sub s05-step__sub--accent">ZrO<sub>2</sub>-coated silica molds</div>
+                      </div>
+                      <div class="s05-step">
+                        <div class="s05-step__title">1C. Demold &amp; Slug QA</div>
+                        <div class="s05-step__line">Shear to length &amp; weight</div>
+                        <div class="s05-step__sub s05-step__sub--bold">Density tol.: +0.3 / &minus;0.5 g/cm&sup3;</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="s05-conn-wrap" aria-hidden="true">
+                    <svg class="s05-conn-svg" viewBox="0 0 24 18" width="24" height="18">
+                      <line class="s05-conn" x1="12" y1="0" x2="12" y2="12" stroke="#003B73" stroke-width="2"/>
+                      <polygon points="7,10 17,10 12,17" fill="#003B73"/>
+                    </svg>
+                  </div>
+
+                  <!-- STAGE 02 -->
+                  <div class="s05-stage s05-stage--amber" data-stage-idx="2">
+                    <div class="s05-stage__head">
+                      <span>STAGE 02 &bull; PIN LOADING, END-CAP JOINING &amp; THERMAL Na-BONDING</span>
+                      <span class="s05-stage__meta">75% Smeared Density</span>
+                    </div>
+                    <div class="s05-stage__grid">
+                      <div class="s05-step">
+                        <div class="s05-step__title">2A. HT9 &amp; Na Loading</div>
+                        <div class="s05-step__line">Norm. 1050 &deg;C / Temp. 750 &deg;C</div>
+                        <div class="s05-step__sub s05-step__sub--accent">Purified Na (O &le; 100 ppm)</div>
+                      </div>
+                      <div class="s05-step">
+                        <div class="s05-step__title">2B. He Fill &amp; End-Weld</div>
+                        <div class="s05-step__line">He backfill (~0.1 MPa; 1.4&times; vol.)</div>
+                        <div class="s05-step__sub s05-step__sub--accent">GTAW/TIG (PRW for ODS)</div>
+                      </div>
+                      <div class="s05-step">
+                        <div class="s05-step__title">2C. PWHT &amp; 500 &deg;C Na Bond</div>
+                        <div class="s05-step__line s05-step__line--alert">Local ~750 &deg;C weld PWHT</div>
+                        <div class="s05-step__sub">(plenum end) &rarr; 500 &deg;C Na bond</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="s05-conn-wrap" aria-hidden="true">
+                    <svg class="s05-conn-svg" viewBox="0 0 24 18" width="24" height="18">
+                      <line class="s05-conn" x1="12" y1="0" x2="12" y2="12" stroke="#003B73" stroke-width="2"/>
+                      <polygon points="7,10 17,10 12,17" fill="#003B73"/>
+                    </svg>
+                  </div>
+
+                  <!-- STAGE 03 -->
+                  <div class="s05-stage s05-stage--green" data-stage-idx="3">
+                    <div class="s05-stage__head">
+                      <span>STAGE 03 &bull; NON-DESTRUCTIVE BOND &amp; CLOSURE QUALIFICATION</span>
+                      <span class="s05-stage__meta">100% Pin Inspection</span>
+                    </div>
+                    <div class="s05-stage__grid">
+                      <div class="s05-step">
+                        <div class="s05-step__title">3A. Eddy-Current / UT</div>
+                        <div class="s05-step__line">Scans annular Na bond gap</div>
+                        <div class="s05-step__sub s05-step__sub--accent">Rejects unbonded voids</div>
+                      </div>
+                      <div class="s05-step">
+                        <div class="s05-step__title">3B. X-Ray Radiography</div>
+                        <div class="s05-step__line">Verifies Na level meniscus</div>
+                        <div class="s05-step__sub s05-step__sub--bold">&amp; end-plug weld soundness</div>
+                      </div>
+                      <div class="s05-step">
+                        <div class="s05-step__title">3C. He Leak &amp; Wire-Wrap</div>
+                        <div class="s05-step__line">Mass-spec He leak check</div>
+                        <div class="s05-step__sub s05-step__sub--accent">Spiral HT9 spacer attachment</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="figure-card__caption">Metallic fuel pin fabrication flow, adapted from NUREG/CR-7305 (2023) &amp; IAEA-TECDOC-1689 (2013). <span class="cite-chip" data-jump-ref="2" role="button" tabindex="0" title="Go to Reference [2] (Slide 13)">[2]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip" data-jump-ref="7" role="button" tabindex="0" title="Go to Reference [7] (Slide 13)">[7]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <div class="figure-card__stage">
+                <span class="figure-card__badge figure-card__badge--amber">GTAW / TIG End-Plug Weld</span>
+                <div class="fig-stack-body">
+                  <div class="weld-crop-wrap">
+                    <img src="../../assets/figures/s05-fabrication-tig-weld.jpg" alt="TIG and PRW end-plug weld schematic" data-fallback />
+                  </div>
+                  <div class="fig-mini-stack-2">
+                    <div class="fig-mini-box fig-mini-box--amber">
+                      <strong>HT9 Baseline Joining (Fig. 3.4 &mdash; 6.60 mm OD class)</strong>
+                      2&deg; tapered interference fit sealed via GTAW/TIG in He chamber; localized ~750 &deg;C weld-zone PWHT (plenum end, away from fuel) tempers brittle HAZ martensite before 500 &deg;C Na-bonding.
+                    </div>
+                    <div class="fig-mini-box fig-mini-box--green">
+                      <strong>9Cr-ODS Upgrade Path</strong>
+                      Solid-state Pressurized Resistance Welding (PRW) avoids fusion-zone melting and preserves 1&ndash;3 nm Y&ndash;Ti&ndash;O nano-oxides.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="figure-card__caption">End-plug weld joint schematic (dimensions in mm; representative 6.60 mm OD / 0.45 mm wall SFR pin class), IAEA-TECDOC-1689 (2013) Fig. 3.4. <span class="cite-chip" data-jump-ref="7" role="button" tabindex="0" title="Go to Reference [7] (Slide 13)">[7]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 4 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 5: U-10ZR METALLURGY & PHASE BEHAVIOR ==================== -->
+      <section class="slide slide--content" data-slide="5" data-slide-id="metallurgy">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">U-10Zr Metallurgy &amp; Phase Behavior</span>
+          </div>
+          <p class="slide-header__takeaway">10 wt% Zr raises solidus &gt;1200 &deg;C and lowers isotropic &gamma;-BCC onset in hot core center</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="top-bottom-stack">
+            <svg class="phase-ribbon-svg" viewBox="0 0 1200 62" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="U-10Zr Solid-State Phase Transitions">
+              <defs>
+                <marker id="s04-phaseArr" markerWidth="6" markerHeight="6" refX="4.5" refY="3" orient="auto">
+                  <path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#64748B"/>
+                </marker>
+              </defs>
+
+              <rect width="1200" height="62" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+
+              <!-- Node 1 -->
+              <g class="phase-node" data-phase-band="1">
+                <rect x="8" y="7" width="212" height="48" rx="2" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+                <text x="114" y="25" font-size="11" font-weight="700" fill="#C2410C" text-anchor="middle" font-family="IBM Plex Mono, monospace">&lt;617 &#176;C</text>
+                <text x="114" y="44" font-size="13.5" font-weight="700" fill="#0B2545" text-anchor="middle">&#945;-U + &#948;-UZr<tspan dy="3" font-size="10">2</tspan></text>
+              </g>
+              <line class="phase-arrow" x1="224" y1="31" x2="242" y2="31" stroke="#64748B" stroke-width="1.6" marker-end="url(#s04-phaseArr)"/>
+
+              <!-- Node 2 -->
+              <g class="phase-node" data-phase-band="2">
+                <rect x="248" y="7" width="212" height="48" rx="2" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+                <text x="354" y="25" font-size="11" font-weight="700" fill="#C2410C" text-anchor="middle" font-family="IBM Plex Mono, monospace">617&#8211;662 &#176;C</text>
+                <text x="354" y="44" font-size="13.5" font-weight="700" fill="#0B2545" text-anchor="middle">&#945;-U + &#947;<tspan dy="3" font-size="10">2</tspan></text>
+              </g>
+              <line class="phase-arrow" x1="464" y1="31" x2="482" y2="31" stroke="#64748B" stroke-width="1.6" marker-end="url(#s04-phaseArr)"/>
+
+              <!-- Node 3 -->
+              <g class="phase-node" data-phase-band="3">
+                <rect x="488" y="7" width="212" height="48" rx="2" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+                <text x="594" y="25" font-size="11" font-weight="700" fill="#C2410C" text-anchor="middle" font-family="IBM Plex Mono, monospace">662&#8211;693 &#176;C</text>
+                <text x="594" y="44" font-size="13.5" font-weight="700" fill="#0B2545" text-anchor="middle">&#946;-U + &#947;<tspan dy="3" font-size="10">2</tspan></text>
+              </g>
+              <line class="phase-arrow" x1="704" y1="31" x2="722" y2="31" stroke="#64748B" stroke-width="1.6" marker-end="url(#s04-phaseArr)"/>
+
+              <!-- Node 4 -->
+              <g class="phase-node" data-phase-band="4">
+                <rect x="728" y="7" width="212" height="48" rx="2" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+                <text x="834" y="25" font-size="11" font-weight="700" fill="#C2410C" text-anchor="middle" font-family="IBM Plex Mono, monospace">693&#8211;~730 &#176;C</text>
+                <text x="834" y="44" font-size="12.2" font-weight="700" fill="#0B2545" text-anchor="middle">&#947;<tspan dy="2.5" font-size="9.5">1</tspan><tspan dy="-2.5"> + &#947;</tspan><tspan dy="2.5" font-size="9.5">2</tspan><tspan dy="-2.5"> (Miscibility Gap)</tspan></text>
+              </g>
+              <line class="phase-arrow" x1="944" y1="31" x2="962" y2="31" stroke="#64748B" stroke-width="1.6" marker-end="url(#s04-phaseArr)"/>
+
+              <!-- Node 5 (Isotropic — Green to match Isotropy Advantage card) -->
+              <g class="phase-node phase-node--iso" data-phase-band="5" data-phase-link="iso" style="cursor:pointer;">
+                <rect x="968" y="7" width="224" height="48" rx="2" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+                <text x="1080" y="25" font-size="11" font-weight="700" fill="#15803D" text-anchor="middle" font-family="IBM Plex Mono, monospace">&gt;~730 &#176;C (Single Phase)</text>
+                <text x="1080" y="44" font-size="13.5" font-weight="700" fill="#14532D" text-anchor="middle">&#947;-BCC (Isotropic)</text>
+              </g>
+            </svg>
+
+            <div class="split-grid grid--45-55 bottom-fill">
+              <div class="text-col">
+                <svg class="prop-compare-svg" viewBox="0 0 480 156" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="U-10Zr vs MOX Thermal Conductivity and Bulk &amp; Heavy-Metal Density">
+                  <defs>
+                    <linearGradient id="s04-barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#0B2545"/>
+                      <stop offset="100%" stop-color="#1D4ED8"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="156" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+
+                  <!-- Group 1: Thermal Conductivity at 650 °C -->
+                  <g class="prop-bar-group">
+                    <text x="14" y="21" font-size="11.5" font-weight="700" fill="#0B2545">Thermal Conductivity (W/(m&#183;K)) at 650 &#176;C</text>
+                    <text x="466" y="21" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="end">U-10Zr ~32 vs MOX ~2&#8211;4</text>
+
+                    <!-- Bar 1: U-10Zr (~32 -> 100%) -->
+                    <rect x="14" y="28" width="452" height="20" rx="2" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+                    <rect class="bar-fill" x="14" y="28" width="452" height="20" rx="2" fill="url(#s04-barGrad)"/>
+                    <text x="24" y="42" font-size="10.5" font-weight="700" fill="#FFFFFF">U-10Zr (fresh/as-cast): ~32 W/(m&#183;K)</text>
+
+                    <!-- Bar 2: MOX (~2-4 -> 10%) -->
+                    <rect x="14" y="52" width="452" height="20" rx="2" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+                    <rect class="bar-fill" x="14" y="52" width="45" height="20" rx="2" fill="#94A3B8"/>
+                    <text x="67" y="66" font-size="10.5" font-weight="700" fill="#1E293B">MOX: ~2&#8211;4</text>
+                  </g>
+
+                  <!-- Divider -->
+                  <line x1="14" y1="82" x2="466" y2="82" stroke="#E2E8F0" stroke-width="1"/>
+
+                  <!-- Group 2: Theoretical & Heavy-Metal Density (g/cm³) -->
+                  <g class="prop-bar-group">
+                    <text x="14" y="98" font-size="11.5" font-weight="700" fill="#0B2545">Bulk &amp; Heavy-Metal Density (g/cm&#179;)</text>
+                    <text x="466" y="98" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="end">16.0 vs 11.0 (+48% HM)</text>
+
+                    <!-- Bar 3: U-10Zr (15.5-16.0 -> 100%) -->
+                    <rect x="14" y="105" width="452" height="20" rx="2" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+                    <rect class="bar-fill" x="14" y="105" width="452" height="20" rx="2" fill="url(#s04-barGrad)"/>
+                    <text x="24" y="119" font-size="10" font-weight="700" fill="#FFFFFF">U-10Zr: 15.5&#8211;16.0 g/cm&#179; (TD ~16.0; ~14.4 g<tspan dy="2" font-size="7.4">HM</tspan><tspan dy="-2">/cm&#179;)</tspan></text>
+
+                    <!-- Bar 4: MOX (~11.0 -> 69%) -->
+                    <rect x="14" y="128" width="452" height="20" rx="2" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+                    <rect class="bar-fill" x="14" y="128" width="311" height="20" rx="2" fill="#475569"/>
+                    <text x="24" y="142" font-size="10" font-weight="700" fill="#FFFFFF">MOX (100% TD): ~11.0 (~9.7 g<tspan dy="2" font-size="7.4">HM</tspan><tspan dy="-2">/cm&#179;)</tspan></text>
+                  </g>
+                </svg>
+
+                <div class="prop-mini-card">
+                  <strong>Solidus &amp; Liquidus:</strong> ~1248 &deg;C solidus (1521 K) / ~1355&ndash;1360 &deg;C liquidus (vs 1135 &deg;C pure U) &bull; c<sub>p</sub> &approx; 248 J/(kg&middot;K) (650 &deg;C)
+                </div>
+
+                <ul class="bullet-list">
+                  <li class="s04-role-card">
+                    <div class="s04-role-card__title"><strong>Role of 10 wt% Zr</strong></div>
+                    <div class="s04-micro-bullets">
+                      <div class="s04-micro-bullet">&bull; <strong>Thermal &amp; chemical:</strong> Raises solidus to ~1248&nbsp;&deg;C (&ge;1135&nbsp;&deg;C if depleted) &amp; slows U&ndash;Fe interdiffusion.</div>
+                      <div class="s04-micro-bullet">&bull; <strong>10 wt% optimum:</strong> Balances solidus/barrier gain vs fissile dilution &amp; high casting liquidus (&gt;12&ndash;15 wt%).</div>
+                    </div>
+                  </li>
+                  <li class="callout-green" data-phase-link="iso"><strong>Isotropy Advantage:</strong> High-temperature <strong>&gamma;-BCC</strong> phase resists anisotropic irradiation growth seen in orthorhombic &alpha;-U.</li>
+                </ul>
+              </div>
+
+              <figure class="figure-card">
+                <div class="figure-card__stage">
+                  <span class="figure-card__badge">Phase Diagram</span>
+                  <div class="s04-phase-wrap">
+                    <div class="s04-phase-frame">
+                      <img src="../../assets/figures/s04-u-zr-phase-diagram.jpg" alt="U-Zr Binary Phase Diagram" data-fallback />
+                      <span class="s04-zr-tag">U-10 wt% Zr (22.5 at% Zr)</span>
+                      <div class="s04-temp-band" id="s04-temp-band" aria-hidden="true"><span class="s04-temp-band__lbl"></span></div>
+                      <div class="s04-phase-callout" id="s04-phase-callout" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <div class="figure-placeholder">
+                    <span class="figure-placeholder__tag">Figure Placeholder</span>
+                    <span class="figure-placeholder__path">assets/figures/s04-u-zr-phase-diagram.jpg</span>
+                    <span class="figure-placeholder__hint">U&ndash;Zr binary phase diagram with U-10 wt% Zr (22.5 at% Zr) vertical line (Yao et al., 2023, Fig. 1).</span>
+                  </div>
+                </div>
+                <figcaption class="figure-card__caption">U&ndash;Zr binary phase diagram, Yao et al., Front. Nucl. Eng. 1 (2023) 1050262. <span class="cite-chip" data-jump-ref="10" role="button" tabindex="0" title="Go to Reference [10] (Slide 13)">[10]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 5 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 6: VERTICAL TIMELINE LEFT + SEM/EDS RIGHT ==================== -->
+      <section class="slide slide--content theme--amber" data-slide="6" data-slide-id="in-pile">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">In-Pile Fuel Evolution: Swelling, FGR &amp; Zr Migration</span>
+          </div>
+          <p class="slide-header__takeaway">~30% swelling vents 70&ndash;80% of fission gas while thermal gradients drive Zr migration</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-grid grid--45-55">
+            <div class="text-col">
+              <div class="step-flow">
+                <div class="step-item">
+                  <span class="step-item__dot">01</span>
+                  <strong>Radial Zr Redistribution:</strong> Thermal gradient drives Zr to the hot &gamma; center, leaving a Zr-depleted mid-radius zone inside the cooler outer rim.
+                </div>
+                <div class="step-item step-item--slate" data-step="1">
+                  <span class="step-item__dot">02</span>
+                  <strong>Early Gas Swelling:</strong> Rapid expansion (~30&ndash;33% vol.) closes the initial gap without excessive Fuel-Cladding Mechanical Interaction (FCMI).
+                </div>
+                <div class="step-item step-item--green" data-step="1">
+                  <span class="step-item__dot">03</span>
+                  <strong>Fission Gas Release (FGR):</strong> Interconnected porosity forms and vents <span class="hl-green">~70&ndash;80% of fission gas</span> into the plenum.
+                </div>
+                <div class="step-item step-item--amber" data-step="1">
+                  <span class="step-item__dot">04</span>
+                  <strong>Na Infiltration (Baseline Pin):</strong> In Na-bonded pins, liquid Na enters open pores, preserving thermal conductivity (k<sub>th</sub>) but creating fast transport paths for lanthanides.
+                </div>
+              </div>
+            </div>
+
+            <figure class="figure-card">
+              <div class="figure-card__stage">
+                <span class="figure-card__badge figure-card__badge--amber">SEM-EDS PIE</span>
+                <div class="fig-stack-body">
+                  <div class="fig-top-img fig-top-img--s06">
+                    <img src="../../assets/figures/s06-swelling-zr-redistribution.webp" alt="SEM/EDS of irradiated U-10Zr fuel" data-fallback />
+                  </div>
+                  <div class="fig-legend-list">
+                    <div class="fig-legend-row">
+                      <strong>A&ndash;B &bull; Annular SEM (3.3% FIMA):</strong> Inward swelling filling central void (A, 1 mm scale) &amp; interconnected gas pores (B, 200 &mu;m scale).
+                    </div>
+                    <div class="fig-legend-row fig-legend-row--blue">
+                      <strong>C&ndash;D &bull; EDS U (Red) &amp; Zr (Green):</strong> Inner Zr-rich zone (left) vs Zr-depleted outer ring (right).
+                    </div>
+                    <div class="fig-legend-row fig-legend-row--amber">
+                      <strong>E&ndash;F &bull; EDS Si (Blue) &amp; Nd (Magenta):</strong> Si along zigzag boundary (likely quartz-mold trace); Nd enriched near interface (He-bond transport under study).
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="figure-card__caption">Irradiated annular (He-bonded) U-10Zr (3.3% FIMA) cross-section &amp; SEM-EDS maps, Yao et al., Front. Nucl. Eng. 1 (2023) 1050262. <span class="cite-chip" data-jump-ref="10" role="button" tabindex="0" title="Go to Reference [10] (Slide 14)">[10]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 6 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 7: TOP ALERT + FLIPPED SPLIT (TEXT LEFT / EDS RIGHT) ==================== -->
+      <section class="slide slide--content theme--amber" data-slide="7" data-slide-id="fcci">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Fuel-Cladding Chemical Interaction (FCCI) &amp; Eutectic</span>
+          </div>
+          <p class="slide-header__takeaway">Lanthanide FCCI thins HT9 at steady state; U&ndash;Fe eutectic (~725 &deg;C) limits transients</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-grid grid--42-58" style="height: 100%;">
+            <div class="text-col">
+              <div class="chain-card">
+                <div class="chain-card__tag">01 &bull; Transport Driver</div>
+                <div class="chain-card__body"><strong>Lanthanide Attack:</strong> Fission-product lanthanides (Nd, Ce, La, Pr) migrate to the cladding ID and form brittle Ln&ndash;Fe intermetallics.</div>
+              </div>
+              <div class="chain-card chain-card--amber">
+                <div class="chain-card__tag">02 &bull; Structural Degradation</div>
+                <div class="chain-card__body"><strong>Cladding Wastage:</strong> Fe depletion, Ln ingress &amp; brittle &sigma;-FeCr precipitation thin the load-bearing HT9 wall (limiting life at T &gt; 600 &deg;C).<span class="chain-card__note">(EBR-II X447 sibling pins breached at <strong>660 &deg;C</strong> &rarr; sets <strong>650 &deg;C PICT cap</strong>)</span></div>
+              </div>
+              <div class="chain-card chain-card--critical" data-step="1">
+                <div class="chain-card__tag">03 &bull; Transient Breach</div>
+                <div class="chain-card__body"><strong>Eutectic Liquefaction:</strong> U<sub>6</sub>Fe and UFe<sub>2</sub> form a low-melting <span class="hl-amber">U&ndash;Fe eutectic at ~725 &deg;C</span>, causing rapid cladding breach during transients.</div>
+              </div>
+            </div>
+
+            <figure class="figure-card">
+              <div class="figure-card__stage">
+                <span class="figure-card__badge figure-card__badge--amber">EBR-II X447/A Metallography</span>
+                <div class="fig-stack-body">
+                  <div class="fig-top-img fig-top-img--s07">
+                    <img src="../../assets/figures/s07-fcci-ebr2-eds.jpg" alt="Optical metallograph of FCCI and CCCI wastage layers in EBR-II X447/A pin DP04" data-fallback />
+                  </div>
+                  <div class="fig-mini-grid-2x2">
+                    <div class="fig-mini-box">
+                      <strong>CCCI CD (Carbon Depletion)</strong>
+                      Outer decarburized &amp; Na-corrosion layer (~15&ndash;20 &mu;m).
+                    </div>
+                    <div class="fig-mini-box fig-mini-box--green">
+                      <strong>Unaffected HT9 Cladding</strong>
+                      Intact tempered martensite wall carrying primary hoop stress.
+                    </div>
+                    <div class="fig-mini-box fig-mini-box--amber">
+                      <strong>FCCI CD (Carbon Depletion)</strong>
+                      Inner decarburized zone ahead of front (loss of tempered martensite).
+                    </div>
+                    <div class="fig-mini-box fig-mini-box--crimson">
+                      <strong>FCCI FP (Fission Product Layer)</strong>
+                      Brittle Ln (Nd, Ce, La, Pr)&ndash;Fe interaction zone (Fe-depleted, &sigma;-FeCr).
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="figure-card__caption">Optical metallograph of FCCI and CCCI wastage layers in EBR-II X447/A pin DP04, Miao et al., ANL/CFCT-21/19 (2021). <span class="cite-chip" data-jump-ref="5" role="button" tabindex="0" title="Go to Reference [5] (Slide 14)">[5]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 7 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 8: 3-COLUMN ARCHITECTURE (FCC | BCC HT9 | PLOT) ==================== -->
+      <section class="slide slide--content" data-slide="8" data-slide-id="cladding">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Cladding Metallurgy: FCC Austenitics vs BCC F/M (HT9)</span>
+          </div>
+          <p class="slide-header__takeaway">BCC HT9 limits swelling (&lt;2% at 200 dpa), trading off DBTT shift and &gt;650 &deg;C creep</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-grid grid--56-44">
+            <div class="h2h-grid">
+              <div class="h2h-head h2h-head--fcc">FCC Austenitics (316SS / D9)</div>
+              <div class="h2h-head h2h-head--ht9">BCC Tempered Martensite (HT9 Baseline)</div>
+
+              <!-- Row 1 -->
+              <div class="h2h-card h2h-card--slate">
+                <span class="h2h-card__tag">01 &bull; Microstructure &amp; Chemistry</span>
+                <p>Face-centered cubic (<span class="code-chip">316SS / Ti-modified D9</span>) austenitic matrix; high Ni (~10&ndash;15 wt%).</p>
+              </div>
+              <div class="h2h-card h2h-card--blue">
+                <span class="h2h-card__tag">01 &bull; Microstructure &amp; Chemistry</span>
+                <p>Body-centered cubic tempered martensite (<span class="code-chip code-chip--compact">Fe&ndash;12Cr&ndash;1Mo&ndash;0.5W&ndash;0.5Ni&ndash;0.3V&ndash;0.2C</span>).</p>
+              </div>
+
+              <!-- Row 2 (Step 1: paired with Void Swelling curves) -->
+              <div class="h2h-card h2h-card--red" data-curve-target="fcc" data-step="1">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">02 &bull; Void Swelling (@ 200 dpa)</span>
+                  <span class="h2h-badge h2h-badge--red">DEAL-BREAKER</span>
+                </div>
+                <p>High FCC dislocation bias &rarr; steep breakaway swelling (<strong>~1%/dpa</strong>) after 45&ndash;90 dpa incubation.</p>
+              </div>
+              <div class="h2h-card h2h-card--green" data-curve-target="ht9" data-step="1">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">02 &bull; Void Swelling (@ 200 dpa)</span>
+                  <span class="h2h-badge h2h-badge--green">ADVANTAGE</span>
+                </div>
+                <p><span class="hl-green">Low BCC bias + dense lath/carbide sinks</span> &rarr;<br /><strong>&lt; 2% swelling</strong> up to 200 dpa (400&ndash;450 &deg;C).</p>
+              </div>
+
+              <!-- Row 3 (Step 2: paired with Charpy DBTT pulse) -->
+              <div class="h2h-card h2h-card--green" data-step="2">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">03 &bull; Low-T Embrittlement (&lt; 400 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--green">ADVANTAGE</span>
+                </div>
+                <p>No ductile-to-brittle transition (no DBTT shift at low temperature).</p>
+              </div>
+              <div class="h2h-card h2h-card--amber-soft" data-step="2">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">03 &bull; Low-T Embrittlement (&lt; 400 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--amber">TRADE-OFF</span>
+                </div>
+                <p>Loop hardening + Cr-rich &alpha;&prime; (&gt;9 wt% Cr) drive <strong>&Delta;DBTT &approx; +155 &deg;C</strong> (&rarr; ~+120 &deg;C, &lt;&lt; 400 &deg;C core), saturating by 10&ndash;17 dpa.</p>
+              </div>
+
+              <!-- Row 4 (Step 3: High-T Creep & FCCI) -->
+              <div class="h2h-card h2h-card--amber-soft" data-step="3">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">04 &bull; High-T Creep &amp; FCCI (&gt; 600 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--amber">Ni-FCCI RISK</span>
+                </div>
+                <p>Higher initial thermal creep strength, but <strong>high Ni leaching accelerates FCCI</strong>.</p>
+              </div>
+              <div class="h2h-card h2h-card--alert" data-step="3">
+                <div class="h2h-card__head">
+                  <span class="h2h-card__tag">04 &bull; High-T Creep &amp; FCCI (&gt; 600 &deg;C)</span>
+                  <span class="h2h-badge h2h-badge--amber">650&nbsp;&deg;C CAP</span>
+                </div>
+                <p>Lath recovery &amp; M<sub>23</sub>C<sub>6</sub> coarsening cap thermal creep above <span class="hl-amber">600&ndash;650 &deg;C</span> (~60 MPa / 10<sup>5</sup> h at 600 &deg;C).</p>
+              </div>
+
+              <!-- Bottom Aligned Banners (Step 4) -->
+              <div class="compare-cap-card" data-step="4">FCC CAP: ~10 at% BU (Runaway Void Swelling)</div>
+              <div class="compare-cap-card compare-cap-card--ht9" data-step="4">HT9 WINDOW: 400&ndash;650 &deg;C (&lt; 2% Swelling to 200 dpa)</div>
+            </div>
+
+            <div class="stacked-figs-2">
+              <figure class="figure-card s08-swelling-card" data-step="1">
+                <div class="figure-card__stage">
+                  <span class="figure-card__badge figure-card__badge--green">Void Swelling vs Dose</span>
+                  <svg class="s08-inline-svg" xmlns="http://www.w3.org/2000/svg" viewBox="8 52 564 326" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Void swelling 316SS vs HT9">
+                    <defs>
+                      <clipPath id="s08-plotRevealClip">
+                        <rect x="75" y="55" width="485" height="280"/>
+                      </clipPath>
+                    </defs>
+                    <rect x="8" y="52" width="564" height="326" fill="#FFFFFF"/>
+                    <rect x="75" y="60" width="480" height="270" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <line x1="75" y1="285" x2="555" y2="285" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="75" y1="240" x2="555" y2="240" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="75" y1="195" x2="555" y2="195" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="75" y1="150" x2="555" y2="150" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="75" y1="105" x2="555" y2="105" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="190" y1="60" x2="190" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="305" y1="60" x2="305" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="420" y1="60" x2="420" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="535" y1="60" x2="535" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+                    <line x1="75" y1="312" x2="555" y2="312" stroke="#15803D" stroke-width="1.2" stroke-dasharray="5 3"/>
+                    <text x="546" y="304" font-size="9" font-weight="700" fill="#15803D" text-anchor="end">2% Swelling Reference</text>
+                    <line x1="75" y1="330" x2="555" y2="330" stroke="#334155" stroke-width="1.8"/>
+                    <line x1="75" y1="60" x2="75" y2="330" stroke="#334155" stroke-width="1.8"/>
+                    <text x="67" y="334" font-size="10.5" font-weight="600" fill="#334155" text-anchor="end">0%</text>
+                    <text x="67" y="289" font-size="10.5" font-weight="600" fill="#334155" text-anchor="end">5%</text>
+                    <text x="67" y="244" font-size="10.5" font-weight="600" fill="#334155" text-anchor="end">10%</text>
+                    <text x="67" y="199" font-size="10.5" font-weight="600" fill="#334155" text-anchor="end">15%</text>
+                    <text x="67" y="154" font-size="10.5" font-weight="600" fill="#334155" text-anchor="end">20%</text>
+                    <text x="67" y="109" font-size="10.5" font-weight="600" fill="#334155" text-anchor="end">25%</text>
+                    <text x="67" y="64" font-size="10.5" font-weight="600" fill="#334155" text-anchor="end">30%</text>
+                    <text x="22" y="195" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle" transform="rotate(-90 22 195)">Volumetric Void Swelling ΔV/V₀ (%)</text>
+                    <text x="75" y="348" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">0</text>
+                    <text x="190" y="348" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">50</text>
+                    <text x="305" y="348" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">100</text>
+                    <text x="420" y="348" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">150</text>
+                    <text x="535" y="348" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">200</text>
+                    <text x="315" y="370" font-size="11.5" font-weight="700" fill="#1E293B" text-anchor="middle">Fast Neutron Displacement Dose (dpa)</text>
+
+                    <g class="s08-curve-group" data-curve="fcc">
+                      <g clip-path="url(#s08-plotRevealClip)">
+                        <path class="s08-curve-path" d="M75,330 L155,328 Q172,326 178.5,321 L243,69" fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+                        <path class="s08-curve-path" d="M75,330 L247,328 Q272,325 282,316.5 L344,73.5" fill="none" stroke="#D97706" stroke-width="2.8" stroke-dasharray="6 4" stroke-linecap="round"/>
+                      </g>
+                      <g class="s08-callout">
+                        <rect x="81" y="70" width="128" height="40" rx="2" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+                        <text x="89" y="86.5" font-size="9.8" font-weight="700" fill="#B91C1C">20% CW 316SS (FCC)</text>
+                        <text x="89" y="101" font-size="9" fill="#7F1D1D">~1%/dpa above ~45 dpa</text>
+                        <line x1="209" y1="90" x2="237" y2="90" stroke="#DC2626" stroke-width="1.2"/>
+                        <rect x="358" y="70" width="154" height="40" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+                        <text x="366" y="86.5" font-size="9.8" font-weight="700" fill="#B45309">CW D9 / 15-15Ti (FCC)</text>
+                        <text x="366" y="101" font-size="9" fill="#78350F">Extended incubation (~90 dpa)</text>
+                        <line x1="340" y1="90" x2="358" y2="90" stroke="#D97706" stroke-width="1.2"/>
+                      </g>
+                    </g>
+
+                    <g class="s08-curve-group" data-curve="ht9">
+                      <g clip-path="url(#s08-plotRevealClip)">
+                        <path d="M75,330 L213,328.6 L339.5,325.5 L401.6,325.5 L431.5,319.2 L535,313.8 L535,324.6 L431.5,327.3 L401.6,327.3 L339.5,328.2 L213,329.5 L75,330 Z" fill="#15803D" fill-opacity="0.16"/>
+                        <path d="M75,330 L213,328.6 L339.5,325.5 L401.6,325.5 L431.5,319.2 L535,313.8" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity="0.7"/>
+                        <path class="s08-curve-path" d="M75,330 L213,329.5 L339.5,328.2 L401.6,327.3 L431.5,327.3 L535,324.6" fill="none" stroke="#15803D" stroke-width="3.0"/>
+                        <circle class="s08-pt" cx="339.5" cy="328.2" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+                        <circle class="s08-pt" cx="401.6" cy="327.3" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+                        <circle class="s08-pt" cx="431.5" cy="327.3" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+                        <circle class="s08-pt" cx="535" cy="324.6" r="3.8" fill="#15803D" stroke="#FFFFFF" stroke-width="1"/>
+                      </g>
+                      <g class="s08-callout">
+                        <rect x="336" y="188" width="212" height="90" rx="2" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+                        <text x="345" y="205" font-size="9.8" font-weight="700" fill="#15803D">HT9 (12Cr BCC) &amp; 9–12Cr F/M</text>
+                        <text x="345" y="220" font-size="8.9" fill="#14532D">• Phénix (115–142 dpa): ≤ 0.5%</text>
+                        <text x="345" y="234" font-size="8.9" fill="#14532D">• FFTF duct (155 dpa): 0.3% (1.2% local max)</text>
+                        <text x="345" y="248" font-size="8.9" font-weight="600" fill="#15803D">• FFTF (200 dpa): ~0.3–0.9% (&lt;2% max)</text>
+                        <line x1="345" y1="256" x2="539" y2="256" stroke="#BBF7D0" stroke-width="1"/>
+                        <text x="345" y="269" font-size="8.2" font-style="italic" fill="#166534">Solid: bulk avg • Shaded: local / heat upper bound</text>
+                        <line x1="431.5" y1="278" x2="431.5" y2="318" stroke="#15803D" stroke-width="1.2"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+                <figcaption class="figure-card__caption">Schematic compilation of volumetric void swelling vs. dose (400&ndash;450 &deg;C), from Klueh (2018), Sencer et al. (2009) &amp; NUREG/CR-7305 (2023). <span class="cite-chip" data-jump-ref="6" role="button" tabindex="0" title="Go to Reference [6] (Slide 14)">[6]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip" data-jump-ref="14" role="button" tabindex="0" title="Go to Reference [14] (Slide 14)">[14]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip" data-jump-ref="2" role="button" tabindex="0" title="Go to Reference [2] (Slide 14)">[2]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+              </figure>
+
+              <figure class="figure-card s08-dbtt-card" data-step="2">
+                <div class="figure-card__stage">
+                  <span class="figure-card__badge">Charpy &Delta;DBTT Shift</span>
+                  <img src="../../assets/figures/s08-ht9-dbtt-swelling.jpg" alt="Charpy DBTT shift of FFTF-irradiated HT9" data-fallback />
+                  <div class="figure-placeholder">
+                    <span class="figure-placeholder__tag">Figure Placeholder</span>
+                    <span class="figure-placeholder__path">assets/figures/s08-ht9-dbtt-swelling.jpg</span>
+                    <span class="figure-placeholder__hint">Charpy &Delta;DBTT curves of FFTF-irradiated HT9 (ORNL/TM-2004/176, Fig. 4).</span>
+                  </div>
+                </div>
+                <figcaption class="figure-card__caption">Charpy impact transition shift of FFTF-irradiated HT9 (12Cr-1MoVW), Klueh, ORNL/TM-2004/176 (2004). <span class="cite-chip" data-jump-ref="6" role="button" tabindex="0" title="Go to Reference [6] (Slide 14)">[6]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 8 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 9: TOP 4-KPI ROW + BOTTOM SPLIT ==================== -->
+      <section class="slide slide--content" data-slide="9" data-slide-id="legacy-db">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Legacy Irradiation Database (EBR-II &amp; FFTF)</span>
+          </div>
+          <p class="slide-header__takeaway">1,262 U-10Zr/HT9 pins (up to 14&ndash;20 at%) establish steady-state qualification basis</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="top-bottom-stack">
+            <div class="kpi-row-4">
+              <!-- Card 1 -->
+              <div class="kpi-card kpi-card--slate">
+                <div class="kpi-card__head">
+                  <span class="kpi-card__eyebrow">US Heritage</span>
+                  <span class="kpi-card__chip">EBR-II + FFTF</span>
+                </div>
+                <div class="kpi-card__val"><span data-count-to="130000" data-count-prefix="&gt;" data-count-comma="true" data-count-suffix=" Pins">&gt;130,000 Pins</span></div>
+                <div class="kpi-card__lbl">Includes &gt;13,600 U–Zr / U–Pu–Zr pins</div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="kpi-card kpi-card--blue">
+                <div class="kpi-card__head">
+                  <span class="kpi-card__eyebrow">NRC Basis</span>
+                  <span class="kpi-card__chip">NUREG/CR-7305</span>
+                </div>
+                <div class="kpi-card__val"><span data-count-to="1262" data-count-comma="true" data-count-suffix=" Pins">1,262 Pins</span></div>
+                <div class="kpi-card__lbl">404 EBR-II (11 tests) + 858 FFTF (7 tests)</div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="kpi-card kpi-card--green">
+                <div class="kpi-card__head">
+                  <span class="kpi-card__eyebrow">Peak Burnup</span>
+                  <span class="kpi-card__chip">~190&ndash;200 GWd/MTHM</span>
+                </div>
+                <div class="kpi-card__val"><span data-count-to="20" data-count-prefix="Up to ~" data-count-suffix=" at%">Up to ~20 at%</span></div>
+                <div class="kpi-card__lbl">~20 at% in EBR-II &bull; 14.3 at% in FFTF</div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="kpi-card kpi-card--alert">
+                <div class="kpi-card__head">
+                  <span class="kpi-card__eyebrow">Breach Limit</span>
+                  <span class="kpi-card__chip">EBR-II X447</span>
+                </div>
+                <div class="kpi-card__val"><span data-count-to="660" data-count-suffix=" &deg;C PICT">660 &deg;C PICT</span></div>
+                <div class="kpi-card__lbl">FCCI + creep limit &rarr; 650 &deg;C PICT cap</div>
+              </div>
+            </div>
+
+            <div class="split-grid grid--58-42 bottom-fill">
+              <figure class="figure-card">
+                <div class="figure-card__stage">
+                  <span class="figure-card__badge">EBR-II X447/A &bull; (a) DP04 &amp; (b) DP11</span>
+                  <div class="fig-stack-body">
+                    <div class="s09-strain-crop-wrap">
+                      <img src="../../assets/figures/s09-ebr2-x447-strain.jpg" alt="EBR-II X447/A HT9 cladding profilometry (DP04 and DP11)" data-fallback />
+                    </div>
+                    <div class="fig-mini-box fig-mini-box--amber s09-strain-note">
+                      <strong>Unbreached Sibling Pins (DP04 &amp; DP11):</strong> ~1.5&ndash;2% diametral strain spike at top of fuel column (z/L<sub>fuel</sub> &approx; 1.0), matched by BISON only when FCCI/CCCI wastage is modeled.
+                    </div>
+                  </div>
+                </div>
+                <figcaption class="figure-card__caption">HT9 cladding profilometry vs model (EBR-II X447/A), Miao et al., ANL/CFCT-21/19 (2021). <span class="cite-chip" data-jump-ref="5" role="button" tabindex="0" title="Go to Reference [5] (Slide 14)">[5]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+              </figure>
+
+              <div class="text-col">
+                <ul class="bullet-list">
+                  <li><strong>Qualification Basis:</strong> <strong>NUREG/CR-7305</strong> compiles 1,262 <strong style="white-space:nowrap;">U-10Zr/HT9</strong> pins across 11 EBR-II (404 pins) and 7 FFTF (858 pins) irradiations.</li>
+                  <li class="callout-green"><strong>Strain Reliability:</strong> Zero strain-induced breaches for &le; 75% smeared density below 17 at% burnup (370&ndash;615 &deg;C).</li>
+                  <li class="callout-alert"><strong>Failure Boundary:</strong> Sibling pins DP70 &amp; DP75 in EBR-II <strong>X447</strong> breached at <span class="hl-amber">660 &deg;C</span> (~10 at% BU) at the fuel-column top, setting the 650 &deg;C steady-state PICT cap.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 9 / 15</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 10: ASYMMETRIC BENTO ==================== -->
+      <section class="slide slide--content theme--green" data-slide="10" data-slide-id="mitigation">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Advanced Mitigation Levers</span>
+          </div>
+          <p class="slide-header__takeaway">Four levers address FCCI wastage, sodium-bond waste, and the 650 &deg;C HT9 creep cap</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="bento-grid-2x2">
+            <article class="bento-card">
+              <div>
+                <div class="lever-meta">
+                  <span class="lever-num">LEVER 01</span>
+                  <span class="badge badge--blue">Interface Barrier</span>
+                </div>
+                <h3 class="lever-title">Internal Anti-FCCI Barriers</h3>
+                <p class="lever-text">Co-extruded <strong>Zr liner</strong> or duplex Cr/V/Zr + ALD ceramic (TiN/Y<sub>2</sub>O<sub>3</sub>) blocks Ln&ndash;Fe &amp; U&ndash;Fe interdiffusion.</p>
+              </div>
+              <div class="lever-svg-box">
+                <svg class="lever-svg lever-svg--barrier" viewBox="4 4 412 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Contiguous Bonded Layers (Full Height 8..84): Fuel (8..112) | Thick Cr/V/Zr (112..252) + Ultra-Thin ALD (252..262) | HT9 Cladding (262..412) -->
+                  <rect x="8" y="8" width="104" height="76" rx="2" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.4"/>
+                  <rect class="svg-barrier-wall" x="112" y="8" width="140" height="76" fill="#1B3A63" stroke="#0B2545" stroke-width="1.4"/>
+                  <rect x="252" y="8" width="10" height="76" fill="#F59E0B" stroke="#B45309" stroke-width="1.1"/>
+                  <line x1="256.2" y1="9.5" x2="256.2" y2="82.5" stroke="#FEF3C7" stroke-width="1.2" stroke-opacity="0.72"/>
+                  <rect x="262" y="8" width="150" height="76" rx="2" fill="#E2E8F0" stroke="#334155" stroke-width="1.4"/>
+
+                  <!-- Protective Fuel-Side Barrier Interface (GSAP animated, full height) -->
+                  <line class="svg-barrier-shield" x1="112" y1="10" x2="112" y2="82" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="3 2"/>
+
+                  <!-- Left: U-10Zr Fuel + Blocked Ln/U Flux -->
+                  <text x="60" y="23" font-size="9.8" font-weight="700" fill="#0B2545" text-anchor="middle">U&#8211;10Zr Fuel</text>
+                  <text x="27" y="51.5" font-size="9.2" font-weight="700" fill="#C2410C" text-anchor="middle">Ln, U</text>
+                  <g class="svg-flux-left">
+                    <line x1="45" y1="48.5" x2="100" y2="48.5" stroke="#C2410C" stroke-width="2"/>
+                    <polygon points="96,44.2 105,48.5 96,52.8" fill="#C2410C"/>
+                  </g>
+                  <text x="60" y="73.5" font-size="8.2" font-weight="600" fill="#9A3412" text-anchor="middle">No Ln&#8211;Fe Wastage</text>
+
+                  <!-- Center: Homogeneous Zone Header + Fuel-Side Layer Spec + Sleek Dark-Navy/Gold ALD Tag -->
+                  <text x="182" y="23" font-size="9.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">Duplex ID Barrier</text>
+                  <text x="182" y="40" font-size="8.8" font-weight="700" fill="#BAE6FD" text-anchor="middle">&#8805;20 &#956;m Cr / V / Zr</text>
+                  <text x="182" y="51.5" font-size="6.7" font-weight="600" fill="#CBD5E1" text-anchor="middle">CVD / Electropl. &#8226; &gt;7&#8211;10 &#956;m recoil</text>
+
+                  <rect x="119" y="61" width="117" height="15" rx="2" fill="#0E223D" stroke="#F59E0B" stroke-width="0.95" stroke-opacity="0.88"/>
+                  <rect x="233.6" y="61" width="2.4" height="15" fill="#F59E0B"/>
+                  <text x="176.5" y="70.6" font-size="6.6" font-weight="700" text-anchor="middle"><tspan fill="#FDE68A">0.1&#8211;0.3 &#956;m ALD</tspan><tspan fill="#E2E8F0" font-weight="600"> (TiN / Y</tspan><tspan fill="#E2E8F0" font-weight="600" dy="1.2" font-size="4.8">2</tspan><tspan fill="#E2E8F0" font-weight="600" dy="-1.2">O</tspan><tspan fill="#E2E8F0" font-weight="600" dy="1.2" font-size="4.8">3</tspan><tspan fill="#E2E8F0" font-weight="600" dy="-1.2">)</tspan></text>
+                  <line x1="236" y1="68.5" x2="248" y2="68.5" stroke="#F59E0B" stroke-width="1.45"/>
+                  <polygon points="246.8,65.8 252,68.5 246.8,71.2" fill="#F59E0B"/>
+
+                  <!-- Right: Clean Symmetric HT9 Cladding + Blocked Fe/Cr Outward Diffusion -->
+                  <text x="337" y="23" font-size="9.8" font-weight="700" fill="#1E293B" text-anchor="middle">HT9 Cladding Wall (600 &#956;m)</text>
+                  <text x="372" y="51.5" font-size="9.4" font-weight="700" fill="#475569" text-anchor="middle">Fe, Cr</text>
+                  <g class="svg-flux-right">
+                    <line x1="351" y1="48.5" x2="273" y2="48.5" stroke="#475569" stroke-width="2"/>
+                    <polygon points="278,44.2 269,48.5 278,52.8" fill="#475569"/>
+                  </g>
+                  <text class="svg-blocked-lbl" x="337" y="73.5" font-size="8.5" font-weight="700" fill="#15803D" text-anchor="middle">Blocks 725 &#176;C U&#8211;Fe Eutectic</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="bento-card" data-step="1">
+              <div>
+                <div class="lever-meta">
+                  <span class="lever-num">LEVER 02</span>
+                  <span class="badge badge--blue">Matrix Chemistry</span>
+                </div>
+                <h3 class="lever-title">Fuel Dopants (Pd, Sn, Sb)</h3>
+                <p class="lever-text">Small Pd, Sn, or Sb additions immobilize lanthanides inside the U&ndash;Zr slug.</p>
+              </div>
+              <div class="lever-svg-box">
+                <svg class="lever-svg lever-svg--dopants" viewBox="4 4 412 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Contiguous Fuel Matrix + Protected Cladding Interface -->
+                  <rect x="8" y="8" width="302" height="76" rx="2" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.4"/>
+                  <rect x="310" y="8" width="102" height="76" rx="2" fill="#F0FDF4" stroke="#334155" stroke-width="1.4"/>
+                  <line x1="310" y1="9.5" x2="310" y2="82.5" stroke="#15803D" stroke-width="2.2" stroke-dasharray="3 2"/>
+
+                  <text x="159" y="23" font-size="9.8" font-weight="700" fill="#0B2545" text-anchor="middle">U&#8211;10Zr Matrix: Stable Intermetallic Lanthanide Traps</text>
+
+                  <!-- Trap 1: Nd -> PdLn / Pd4Ln3 (aligned on y = 48.5) -->
+                  <g class="svg-trap">
+                    <rect x="45" y="37.5" width="72" height="22" rx="11" fill="#0B2545"/>
+                    <text x="81" y="51.5" font-size="8.9" font-weight="700" fill="#FFFFFF" text-anchor="middle">PdLn / Pd&#8324;Ln&#8323;</text>
+                  </g>
+                  <g class="svg-ln-bond">
+                    <circle cx="26" cy="48.5" r="6.0" fill="#E05A00"/>
+                    <text x="26" y="51" font-size="7.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">Nd</text>
+                    <line x1="32.5" y1="48.5" x2="41.5" y2="48.5" stroke="#E05A00" stroke-width="1.5"/>
+                    <polygon points="40,46.1 44.5,48.5 40,50.9" fill="#E05A00"/>
+                  </g>
+
+                  <!-- Trap 2: Ce -> Sn-Ln -->
+                  <g class="svg-trap">
+                    <rect x="151" y="37.5" width="56" height="22" rx="11" fill="#1E3A8A"/>
+                    <text x="179" y="51.5" font-size="9.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">Sn&#8211;Ln</text>
+                  </g>
+                  <g class="svg-ln-bond">
+                    <circle cx="132" cy="48.5" r="6.0" fill="#E05A00"/>
+                    <text x="132" y="51" font-size="7.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ce</text>
+                    <line x1="138.5" y1="48.5" x2="147.5" y2="48.5" stroke="#E05A00" stroke-width="1.5"/>
+                    <polygon points="146,46.1 150.5,48.5 146,50.9" fill="#E05A00"/>
+                  </g>
+
+                  <!-- Trap 3: Ln -> Ln4Sb3 -->
+                  <g class="svg-trap">
+                    <rect x="241" y="37.5" width="56" height="22" rx="11" fill="#15803D"/>
+                    <text x="269" y="51.5" font-size="9.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ln&#8324;Sb&#8323;</text>
+                  </g>
+                  <g class="svg-ln-bond">
+                    <circle cx="222" cy="48.5" r="6.0" fill="#E05A00"/>
+                    <text x="222" y="51" font-size="7.1" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ln</text>
+                    <line x1="228.5" y1="48.5" x2="237.5" y2="48.5" stroke="#E05A00" stroke-width="1.5"/>
+                    <polygon points="236,46.1 240.5,48.5 236,50.9" fill="#E05A00"/>
+                  </g>
+
+                  <!-- Subtle Bottom Caption parallel to Lever 01 -->
+                  <text x="159" y="74.5" font-size="8.0" font-weight="600" fill="#1E3A8A" text-anchor="middle">Chemically Immobilized In-Slug (&#916;G<tspan dy="1.3" font-size="5.8">f</tspan><tspan dy="-1.3"> &lt;&lt; Ln&#8211;Fe)</tspan></text>
+
+                  <!-- Protected Cladding on Right -->
+                  <text x="361" y="23" font-size="9.8" font-weight="700" fill="#1E293B" text-anchor="middle">HT9 Cladding</text>
+                  <text x="361" y="50" font-size="9.0" font-weight="700" fill="#15803D" text-anchor="middle">Suppressed Ln Flux</text>
+                  <text x="361" y="64.5" font-size="8.1" font-weight="600" fill="#166534" text-anchor="middle">(FCCI Curtailed)</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--green" data-step="2">
+              <div>
+                <div class="lever-meta">
+                  <span class="lever-num lever-num--green">LEVER 03</span>
+                  <span class="badge badge--green">Pin Geometry</span>
+                </div>
+                <h3 class="lever-title">Annular He-Bonded (55% Smeared Density)</h3>
+                <p class="lever-text">Central void absorbs swelling; &lt;25&ndash;50 &mu;m He gap limits &Delta;T without pyrophoric Na.</p>
+              </div>
+              <div class="lever-svg-box">
+                <svg class="lever-svg lever-svg--annular" viewBox="4 4 412 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- Concentric geometry at (84, 46): ~55% smear density (Yao et al., 2023) -->
+                  <circle class="svg-ann-ring" cx="84" cy="46" r="37.5" fill="#CBD5E1" stroke="#334155" stroke-width="1.6"/>
+                  <circle class="svg-ann-ring" cx="84" cy="46" r="31" fill="#86EFAC" stroke="#15803D" stroke-width="1.1"/>
+                  <circle class="svg-ann-ring" cx="84" cy="46" r="26.8" fill="#1D4ED8" stroke="#0B2545" stroke-width="1.2"/>
+                  <circle class="svg-ann-ring" cx="84" cy="46" r="14.2" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.2"/>
+
+                  <!-- 4 Cardinal Inward-Swelling Arrows inside Annular U-10Zr Ring pointing to Central Void -->
+                  <g class="svg-ann-ring" fill="#E0F2FE" stroke="#E0F2FE" stroke-width="1.35" stroke-linecap="round">
+                    <!-- North -> Center -->
+                    <line x1="84" y1="21.5" x2="84" y2="27.2"/>
+                    <polygon points="81.7,26.8 84,30.2 86.3,26.8" stroke="none"/>
+                    <!-- South -> Center -->
+                    <line x1="84" y1="70.5" x2="84" y2="64.8"/>
+                    <polygon points="81.7,65.2 84,61.8 86.3,65.2" stroke="none"/>
+                    <!-- West -> Center -->
+                    <line x1="59.5" y1="46" x2="65.2" y2="46"/>
+                    <polygon points="64.8,43.7 68.2,46 64.8,48.3" stroke="none"/>
+                    <!-- East -> Center -->
+                    <line x1="108.5" y1="46" x2="102.8" y2="46"/>
+                    <polygon points="103.2,43.7 99.8,46 103.2,48.3" stroke="none"/>
+                  </g>
+
+                  <!-- 1. Cladding (r_mid = 34.25; y = 17, x = 102.2) -->
+                  <line class="svg-ann-line" x1="102.2" y1="17" x2="156" y2="17" stroke="#334155" stroke-width="1.4"/>
+                  <circle class="svg-ann-dot" cx="102.2" cy="17" r="2.3" fill="#334155" stroke="#FFFFFF" stroke-width="0.6"/>
+                  <text class="svg-ann-lbl" x="164" y="20.5" font-size="10.2" font-weight="700" fill="#1E293B">HT9 / ODS Cladding (No Liquid Na)</text>
+
+                  <!-- 2. He Gas Gap (r_mid = 28.9; y = 35, x = 110.7) -->
+                  <line class="svg-ann-line" x1="110.7" y1="35" x2="156" y2="35" stroke="#15803D" stroke-width="1.4"/>
+                  <circle class="svg-ann-dot" cx="110.7" cy="35" r="2.2" fill="#15803D" stroke="#FFFFFF" stroke-width="0.7"/>
+                  <text class="svg-ann-lbl" x="164" y="38.5" font-size="10.2" font-weight="700" fill="#15803D">Thin He Gap (&lt;25&#8211;50 &#956;m, Inert Bond)</text>
+
+                  <!-- 3. Annular U-10Zr (r_mid = 20.5; y = 55, x = 102.4) -->
+                  <line class="svg-ann-halo" data-halo-idx="2" x1="102.4" y1="55" x2="156" y2="55" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.82"/>
+                  <line class="svg-ann-line" x1="102.4" y1="55" x2="156" y2="55" stroke="#0B2545" stroke-width="1.4"/>
+                  <circle class="svg-ann-dot" cx="102.4" cy="55" r="2.5" fill="#FFFFFF" stroke="#0B2545" stroke-width="1.3"/>
+                  <text class="svg-ann-lbl" x="164" y="58.5" font-size="10.2" font-weight="700" fill="#0B2545">Annular U-10Zr Ring (55% SD)</text>
+
+                  <!-- 4. Central Void (center 84,46 -> 113,75 -> 156,75 with crisp white halo over rings) -->
+                  <polyline class="svg-ann-halo" data-halo-idx="3" points="84,46 113,75 156,75" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.88" stroke-linejoin="round"/>
+                  <polyline class="svg-ann-line" points="84,46 113,75 156,75" fill="none" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+                  <circle class="svg-ann-dot" cx="84" cy="46" r="2.6" fill="#475569" stroke="#FFFFFF" stroke-width="0.8"/>
+                  <text class="svg-ann-lbl" x="164" y="78.5" font-size="10.2" font-weight="600" fill="#475569">Central Void (Inward Swelling Relief)</text>
+                </svg>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--green" data-step="3">
+              <div>
+                <div class="lever-meta">
+                  <span class="lever-num lever-num--green">LEVER 04</span>
+                  <span class="badge badge--green">Advanced Cladding</span>
+                </div>
+                <h3 class="lever-title">9Cr-ODS Cladding <span class="code-chip" style="font-size:11px;vertical-align:middle;">Fe-9Cr-0.13C-2W-0.2Ti-0.35Y<sub>2</sub>O<sub>3</sub></span></h3>
+                <p class="lever-text">1&ndash;3 nm Y&ndash;Ti&ndash;O nano-oxides raise creep limit to <strong>~700 &deg;C</strong> (requires PRW weld).</p>
+              </div>
+              <div class="lever-svg-box">
+                <svg class="lever-svg lever-svg--ods" viewBox="4 4 412 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <clipPath id="s10-odsClip">
+                      <rect x="18" y="26" width="380" height="40"/>
+                    </clipPath>
+                  </defs>
+                  <rect x="8" y="8" width="404" height="76" rx="2" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+
+                  <!-- Prior Austenite / Martensite Lath Grain Boundaries (GB, protected from He) -->
+                  <polyline class="svg-grain" points="104,8 120,46 98,84" fill="none" stroke="#94A3B8" stroke-width="1.35" stroke-opacity="0.72"/>
+                  <polyline class="svg-grain" points="306,8 290,46 318,84" fill="none" stroke="#94A3B8" stroke-width="1.35" stroke-opacity="0.72"/>
+                  <text x="302" y="32.5" font-size="7.4" font-weight="700" fill="#64748B">GB</text>
+
+                  <!-- Title -->
+                  <text x="18" y="20.5" font-size="9.8" font-weight="700" fill="#0B2545">BCC Matrix: Orowan Dislocation Bowing + Interfacial He Trapping</text>
+
+                  <!-- Downward Creep Stress (sigma) Driving Orowan Dislocation Bowing -->
+                  <g fill="#475569" stroke="#475569">
+                    <line x1="136" y1="26.5" x2="136" y2="37.5" stroke-width="1.35"/>
+                    <polygon points="133.5,36.5 136,40.5 138.5,36.5" stroke="none"/>
+                    <line x1="252" y1="26.5" x2="252" y2="37.5" stroke-width="1.35"/>
+                    <polygon points="249.5,36.5 252,40.5 254.5,36.5" stroke="none"/>
+                  </g>
+                  <text x="194" y="35.5" font-size="7.8" font-weight="700" fill="#334155" text-anchor="middle">Creep Stress (&#963;)</text>
+
+                  <!-- Gliding Dislocation Pinned at Y-Ti-O Nano-Oxides (Downward Orowan Bowing under sigma) -->
+                  <path class="svg-dislocation" clip-path="url(#s10-odsClip)" d="M22,49 Q48,65 74,47 Q114,67 154,47 Q194,67 234,47 Q274,67 314,47 Q352,65 388,49" fill="none" stroke="#0B2545" stroke-width="2" stroke-dasharray="4 2.5"/>
+
+                  <!-- Coherent/Semi-coherent Y2O3 / Y2Ti2O7 Nano-Oxides (1-3 nm pinning sites) -->
+                  <circle class="svg-oxide" cx="74" cy="47" r="5.2" fill="#C2410C" stroke="#7C2D12" stroke-width="1"/>
+                  <circle class="svg-oxide" cx="154" cy="47" r="5.2" fill="#C2410C" stroke="#7C2D12" stroke-width="1"/>
+                  <circle class="svg-oxide" cx="234" cy="47" r="5.2" fill="#C2410C" stroke="#7C2D12" stroke-width="1"/>
+                  <circle class="svg-oxide" cx="314" cy="47" r="5.2" fill="#C2410C" stroke="#7C2D12" stroke-width="1"/>
+                  <!-- Additional matrix nano-oxides (away from GBs) -->
+                  <circle class="svg-oxide" cx="44" cy="36" r="3.8" fill="#C2410C" fill-opacity="0.88"/>
+                  <circle class="svg-oxide" cx="364" cy="36" r="3.8" fill="#C2410C" fill-opacity="0.88"/>
+
+                  <!-- He Bubbles Trapped Directly at Nano-Oxide / Matrix Interfaces (Away from GB) -->
+                  <circle class="svg-he" cx="68" cy="43.5" r="2.5" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+                  <circle class="svg-he" cx="148" cy="43.5" r="2.5" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+                  <circle class="svg-he" cx="160" cy="50" r="2.5" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+                  <circle class="svg-he" cx="240" cy="43.5" r="2.5" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+                  <circle class="svg-he" cx="320" cy="49.5" r="2.5" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+                  <circle class="svg-he" cx="49" cy="34" r="2.3" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+                  <circle class="svg-he" cx="359" cy="34" r="2.3" fill="#15803D" stroke="#FFFFFF" stroke-width="0.6"/>
+
+                  <!-- Legend (extra vertical breathing room above bottom amber border) -->
+                  <text x="18" y="75" font-size="8.8" font-weight="700" fill="#C2410C">&#9679; Y&#8211;Ti&#8211;O (1&#8211;3 nm)</text>
+                  <text x="140" y="75" font-size="8.8" font-weight="700" fill="#15803D">&#9679; Interface-Trapped He</text>
+                  <text x="272" y="75" font-size="8.8" font-weight="700" fill="#0B2545">--- Orowan Bowing (~700 &#176;C)</text>
+                </svg>
+              </div>
+            </article>
+          </div>
+          <p class="source-footnote">Synthesized from Xie et al. (2018), Yao et al. (2023), Seki et al. (2004), and IAEA (2013). <span class="cite-chip cite-chip--dark" data-jump-ref="15" role="button" tabindex="0" title="Go to Reference [15] (Slide 14)">[15]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip cite-chip--dark" data-jump-ref="10" role="button" tabindex="0" title="Go to Reference [10] (Slide 14)">[10]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip cite-chip--dark" data-jump-ref="16" role="button" tabindex="0" title="Go to Reference [16] (Slide 14)">[16]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip cite-chip--dark" data-jump-ref="7" role="button" tabindex="0" title="Go to Reference [7] (Slide 14)">[7]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></p>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 9 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 11: TRADE-OFF TABLE ==================== -->
+      <section class="slide slide--content" data-slide="11" data-slide-id="tradeoff">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Comparative Trade-Off Table</span>
+          </div>
+          <p class="slide-header__takeaway">Fuel selection balances NRC licensing maturity against thermal margin and waste</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="top-bottom-stack" style="height:100%; gap:10px; justify-content:space-between;">
+            <div class="tradeoff-table-shell">
+            <table class="tradeoff-table">
+            <thead>
+              <tr>
+                <th style="width:23%;">Fuel&ndash;Cladding Concept</th>
+                <th style="width:27%;">Advantages</th>
+                <th style="width:26%;">Disadvantages</th>
+                <th style="width:24%;">Limiting Factor(s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="concept-name">MOX / 15-15Ti</div>
+                  <span class="badge badge--slate">External Benchmark</span>
+                </td>
+                <td>Mature oxide/LWR fabrication &amp; European LFR/SFR heritage</td>
+                <td>8&ndash;10&times; lower k<sub>th</sub>; lower HM density; no Na-bond synergy</td>
+                <td><span class="hl-amber">Centerline T margin; 15-15Ti swelling &gt;120 dpa</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="concept-name">U-10Zr (Na) / 316SS-D9</div>
+                  <span class="badge badge--red">Rejected</span>
+                </td>
+                <td>High early creep strength; no low-T DBTT; historical EBR-II data</td>
+                <td>Severe FCC void swelling after incubation; Ni leaching/FCCI</td>
+                <td><span class="hl-amber">Void swelling</span> (~10 at% BU cap)</td>
+              </tr>
+              <tr class="row-baseline">
+                <td>
+                  <div class="concept-name">U-10Zr (Na) / HT9</div>
+                  <span class="badge badge--blue">Stage 1A / Launch</span>
+                </td>
+                <td>&lt;2% swelling at 200 dpa; <strong>1,262-pin NRC database</strong>; high thermal cond. (k<sub>th</sub>)</td>
+                <td>High-burnup FCCI wastage; RCRA-regulated pyrophoric Na waste</td>
+                <td><span class="hl-amber">Creep &gt;650&nbsp;&deg;C</span>; <span class="hl-amber">U&ndash;Fe eutectic (725&nbsp;&deg;C)</span></td>
+              </tr>
+              <tr class="row-stage1">
+                <td>
+                  <div class="concept-name">U-10Zr (Na+Barrier) / HT9</div>
+                  <span class="badge badge--blue">Stage 1B Upgrade</span>
+                </td>
+                <td>Cuts FCCI &amp; 725 &deg;C eutectic; +40% BU (10&rarr;14 at%, &minus;25&ndash;30% fuel $/MWh)</td>
+                <td>+1&ndash;1.5% upfront coating cost; minor neutronic penalty; HT9 creep cap</td>
+                <td><span class="hl-amber">HT9 thermal creep &gt;650&nbsp;&deg;C</span>; liner bonding QA</td>
+              </tr>
+              <tr class="row-target">
+                <td>
+                  <div class="concept-name">Annular U-10Zr (He, Pd/Sn)<br />/ Barrier + 9Cr-ODS</div>
+                  <span class="badge badge--green">Stage 2 Target</span>
+                </td>
+                <td>No RCRA Na waste; creep to ~700 &deg;C (+10% net MWe); low &alpha;&prime; risk</td>
+                <td>Lower gap <span style="white-space:nowrap;">k<sub>He</sub>;</span> 55% SD HM; costly PM/MA (5&ndash;10&times; HT9); low TRL</td>
+                <td><strong>PRW weld</strong> qual.; He-gap QA; <span class="hl-amber">~25&nbsp;&deg;C eutectic margin</span></td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+
+          <p class="table-footnote">Trade-off grounded in NUREG/CR-7305, PNNL-35642 (2024), IAEA-TECDOC-1689, and Xie et al. (2018). <span class="cite-chip cite-chip--dark" data-jump-ref="2" role="button" tabindex="0" title="Go to Reference [2] (Slide 14)">[2]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip cite-chip--dark" data-jump-ref="3" role="button" tabindex="0" title="Go to Reference [3] (Slide 14)">[3]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip cite-chip--dark" data-jump-ref="7" role="button" tabindex="0" title="Go to Reference [7] (Slide 14)">[7]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip cite-chip--dark" data-jump-ref="15" role="button" tabindex="0" title="Go to Reference [15] (Slide 14)">[15]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 10 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 12: TOP ROADMAP + 3-COL BOTTOM DECISION ==================== -->
+      <section class="slide slide--content theme--green" data-slide="12" data-slide-id="roadmap">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Selection, Engineering Opinion &amp; Limitations</span>
+          </div>
+          <p class="slide-header__takeaway">Two-stage roadmap pairs near-term NRC licensability with high-T core performance</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="split-grid grid--58-42">
+            <figure class="figure-card">
+              <div class="figure-card__stage">
+                <span class="figure-card__badge">Two-Stage Roadmap</span>
+                <svg class="s12-inline-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" font-family="Inter, Segoe UI, Arial, sans-serif" role="img" aria-label="Two-Stage Deployment Roadmap">
+                  <defs>
+                    <marker id="s12-stageArrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+                      <path d="M0,1 L9,5 L0,9 Z" fill="#003B73"/>
+                    </marker>
+                  </defs>
+                  <rect width="560" height="410" rx="2" fill="#FFFFFF"/>
+                  <g class="s12-block s12-stage1" data-stage="1" style="cursor:pointer;">
+                    <rect x="20" y="16" width="520" height="145" rx="2" fill="#F8FAFC" stroke="#003B73" stroke-width="2"/>
+                    <rect x="20" y="16" width="520" height="36" rx="2" fill="#003B73"/>
+                    <rect x="20" y="40" width="520" height="12" fill="#003B73"/>
+                    <text x="36" y="39" font-size="13.2" font-weight="700" fill="#FFFFFF">STAGE 1 — Near-Term Commercial (2027–2030)</text>
+                    <rect x="394" y="23" width="132" height="22" rx="2" fill="#15803D"/>
+                    <text x="460" y="38" font-size="10.2" font-weight="700" fill="#FFFFFF" text-anchor="middle">AURORA LAUNCH → 1B</text>
+                    <text x="36" y="76" font-size="12.6" font-weight="700" fill="#0B2545">1A Launch: U-10Zr (Na) / Bare HT9  →  1B Upgrade: + Zr/Cr Barrier</text>
+                    <rect x="36" y="92" width="150" height="26" rx="2" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+                    <text x="111" y="109" font-size="11" font-weight="700" fill="#003B73" text-anchor="middle">1A: ≤620 °C • ~10 at%</text>
+                    <rect x="194" y="92" width="162" height="26" rx="2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+                    <text x="275" y="109" font-size="11" font-weight="700" fill="#15803D" text-anchor="middle">1A: NUREG/CR-7305 Basis</text>
+                    <rect x="364" y="92" width="160" height="26" rx="2" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+                    <text x="444" y="109" font-size="11" font-weight="700" fill="#003B73" text-anchor="middle">1B: +Barrier → ~14 at%</text>
+                    <text x="36" y="142" font-size="10.2" font-weight="600" fill="#475569">1A uses 1,262-pin bare-HT9 basis (75% SD, &lt;2% swelling); 1B adds barrier post-qual.</text>
+                  </g>
+                  <g class="s12-block s12-bridge" data-step="1">
+                    <line class="s12-bridge-line" x1="180" y1="161" x2="180" y2="235" stroke="#003B73" stroke-width="2.4" marker-end="url(#s12-stageArrow)"/>
+                    <line class="s12-bridge-line" x1="380" y1="161" x2="380" y2="235" stroke="#003B73" stroke-width="2.4" marker-end="url(#s12-stageArrow)"/>
+                    <circle class="s12-bridge-pulse" cx="180" cy="164" r="3.6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1" opacity="0"/>
+                    <circle class="s12-bridge-pulse" cx="380" cy="164" r="3.6" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1" opacity="0"/>
+                    <rect class="s12-bridge-pill" x="44" y="184" width="472" height="32" rx="2" fill="#FFF7ED" stroke="#D97706" stroke-width="1.6"/>
+                    <text x="280" y="204" font-size="10.4" font-weight="700" fill="#C2410C" text-anchor="middle">R&amp;D Bridge: Barrier Qual. &bull; Solid-State PRW Welds &bull; He-Gap QA &bull; TREAT (INL)</text>
+                  </g>
+                  <g class="s12-block s12-stage2" data-stage="2" data-step="1" style="cursor:pointer;">
+                    <rect x="20" y="242" width="520" height="150" rx="2" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+                    <rect x="20" y="242" width="520" height="36" rx="2" fill="#15803D"/>
+                    <rect x="20" y="266" width="520" height="12" fill="#15803D"/>
+                    <text x="36" y="265" font-size="13.5" font-weight="700" fill="#FFFFFF">STAGE 2 — Next-Gen Core Optimization</text>
+                    <rect x="396" y="249" width="130" height="22" rx="2" fill="#0B2545"/>
+                    <text x="461" y="264" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">HIGH-T / Na-FREE</text>
+                    <text x="36" y="302" font-size="13" font-weight="700" fill="#0B2545">Annular U-10Zr (He, Pd/Sn) / Barrier + 9Cr-ODS</text>
+                    <rect x="36" y="318" width="136" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+                    <text x="104" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">Cladding ~700 °C</text>
+                    <rect x="184" y="318" width="144" height="26" rx="2" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+                    <text x="256" y="335" font-size="11.5" font-weight="700" fill="#C2410C" text-anchor="middle">&gt;15 at% Burnup</text>
+                    <rect x="340" y="318" width="184" height="26" rx="2" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+                    <text x="432" y="335" font-size="11.5" font-weight="700" fill="#15803D" text-anchor="middle">Zero RCRA Na Waste</text>
+                    <text x="36" y="368" font-size="10.2" font-weight="600" fill="#475569">55% SD inward relief &bull; 1–3 nm Y–Ti–O pinning &bull; PdLn/Sn–Ln + ID barrier vs 725 °C U–Fe</text>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="figure-card__caption">Author&rsquo;s two-stage deployment roadmap grounded in NUREG/CR-7305 &amp; INL/AFC R&amp;D. <span class="cite-chip" data-jump-ref="2" role="button" tabindex="0" title="Go to Reference [2] (Slide 14)">[2]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip" data-jump-ref="15" role="button" tabindex="0" title="Go to Reference [15] (Slide 14)">[15]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span> <span class="cite-chip" data-jump-ref="16" role="button" tabindex="0" title="Go to Reference [16] (Slide 14)">[16]<span class="cite-chip__arrow">&nbsp;&nearr;</span></span></figcaption>
+            </figure>
+
+            <div class="decision-stack-3">
+              <div class="decision-box" data-stage="1">
+                <h4>R&amp;D PROPOSAL 01 &bull; ALD/CVD Duplex Inner Barrier</h4>
+                <p>With PVD line-of-sight limited (ID 5.7 mm, L/D &gt; 150), deposit an <strong>ALD ceramic barrier</strong> (Y<sub>2</sub>O<sub>3</sub>/TiN) on cladding.</p>
+                <p>Shield fuel-side with <strong>&ge;20 &mu;m compliant electroplated/CVD Cr or CVD V/Zr</strong> (&gt;7&ndash;10 &mu;m fission-recoil range) to block <strong>Ln wastage &amp; 725&nbsp;&deg;C U&ndash;Fe liquefaction</strong>.</p>
+              </div>
+              <div class="decision-box decision-box--green" data-stage="2" data-step="1">
+                <h4>R&amp;D PROPOSAL 02 &bull; Recycled-Pd Doping in Annular Fuel</h4>
+                <p>Recycle <strong>noble fission-product Pd</strong> recovered from EBR-II electrorefining (~1&ndash;4 wt% Pd, scaled to burnup; modest fast-spectrum neutronic impact) inside an <strong>annular He-bonded slug</strong>.</p>
+                <p>Traps lanthanides as stable <strong>PdLn / Pd<sub>4</sub>Ln<sub>3</sub> intermetallics</strong> while eliminating <strong>RCRA-regulated pyrophoric Na waste</strong>.</p>
+              </div>
+              <div class="decision-box decision-box--amber" data-step="2">
+                <h4>KEY BOTTLENECKS &bull; Eutectic Margin, Joining &amp; Scale-Up</h4>
+                <p>Operating 9Cr-ODS near ~700&nbsp;&deg;C leaves only a <span class="hl-amber">~25&nbsp;&deg;C margin</span> to <span style="white-space:nowrap;">~725&nbsp;&deg;C</span> U&ndash;Fe eutectic (retaining an <strong>ID barrier</strong>).</p>
+                <p>Fusion welding coarsens Y&ndash;Ti&ndash;O nano-oxides, requiring qualified solid-state <strong>PRW end-caps</strong>, lower <strong>PM/MA tubing cost</strong>, tight He-gap QA, and <strong>TREAT (INL)</strong> transient tests.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 11 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 13: TECHNICAL GLOSSARY & ACRONYMS ==================== -->
+      <section class="slide slide--content" data-slide="13" data-slide-id="glossary">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Technical Glossary &amp; Acronyms</span>
+          </div>
+          <p class="slide-header__takeaway">Key technical acronyms and nuclear materials terminology referenced in this study</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="glossary-grid-3">
+            <!-- Col 1: Reactor, Pin & Licensing -->
+            <div class="glossary-col glossary-col--blue">
+              <div class="glossary-col__head">
+                <span class="glossary-col__eyebrow">COLUMN 01</span>
+                <h3>Reactor, Pin &amp; Licensing</h3>
+              </div>
+              <dl class="glossary-list">
+                <div class="glossary-row"><dt>SFR</dt><dd>Sodium Fast Reactor</dd></div>
+                <div class="glossary-row"><dt>HM</dt><dd>Heavy Metal</dd></div>
+                <div class="glossary-row"><dt>SD</dt><dd>Smeared Density</dd></div>
+                <div class="glossary-row"><dt>PICT</dt><dd>Peak Inner Cladding Temperature</dd></div>
+                <div class="glossary-row"><dt>BOL</dt><dd>Beginning of Life</dd></div>
+                <div class="glossary-row"><dt>LHGR</dt><dd>Linear Heat Generation Rate</dd></div>
+                <div class="glossary-row"><dt>TD</dt><dd>Theoretical Density</dd></div>
+                <div class="glossary-row"><dt>BU / FIMA</dt><dd>Burnup / Fissions per Initial Metal Atom</dd></div>
+                <div class="glossary-row"><dt>L/D</dt><dd>Length-to-Diameter Aspect Ratio</dd></div>
+                <div class="glossary-row"><dt>NRC / NUREG</dt><dd>US Nuclear Regulatory Commission / Technical Report</dd></div>
+                <div class="glossary-row"><dt>A3F / INL</dt><dd>Aurora Fuel Fabrication Facility / Idaho National Lab</dd></div>
+                <div class="glossary-row"><dt>NSDA / PDSA</dt><dd>Nuclear Safety Design Agreement / Preliminary Documented Safety Analysis</dd></div>
+                <div class="glossary-row"><dt>RCRA</dt><dd>Resource Conservation and Recovery Act</dd></div>
+              </dl>
+            </div>
+
+            <!-- Col 2: Materials, Irradiation & Degradation -->
+            <div class="glossary-col glossary-col--amber">
+              <div class="glossary-col__head">
+                <span class="glossary-col__eyebrow">COLUMN 02</span>
+                <h3>Materials, Irradiation &amp; Degradation</h3>
+              </div>
+              <dl class="glossary-list">
+                <div class="glossary-row"><dt>dpa</dt><dd>Displacements Per Atom</dd></div>
+                <div class="glossary-row"><dt>FCC / BCC</dt><dd>Face- / Body-Centered Cubic</dd></div>
+                <div class="glossary-row"><dt>F/M</dt><dd>Ferritic / Martensitic Steel</dd></div>
+                <div class="glossary-row"><dt>CW</dt><dd>Cold-Worked</dd></div>
+                <div class="glossary-row"><dt>FGR</dt><dd>Fission Gas Release</dd></div>
+                <div class="glossary-row"><dt>FCMI</dt><dd>Fuel-Cladding Mechanical Interaction</dd></div>
+                <div class="glossary-row"><dt>FCCI / CCCI</dt><dd>Fuel- / Coolant-Side Cladding Chemical Interaction</dd></div>
+                <div class="glossary-row"><dt>CD</dt><dd>Carbon Depletion</dd></div>
+                <div class="glossary-row"><dt>FP</dt><dd>Fission Product Layer</dd></div>
+                <div class="glossary-row"><dt>&sigma;-FeCr / &alpha;&prime;</dt><dd>Brittle Sigma Fe&ndash;Cr / Cr-Rich Alpha-Prime Phase</dd></div>
+                <div class="glossary-row"><dt>DBTT</dt><dd>Ductile-to-Brittle Transition Temperature</dd></div>
+                <div class="glossary-row"><dt>ODS</dt><dd>Oxide Dispersion Strengthened</dd></div>
+                <div class="glossary-row"><dt>PM/MA</dt><dd>Powder Metallurgy / Mechanical Alloying</dd></div>
+              </dl>
+            </div>
+
+            <!-- Col 3: Fabrication, Testing & Modeling -->
+            <div class="glossary-col glossary-col--green">
+              <div class="glossary-col__head">
+                <span class="glossary-col__eyebrow">COLUMN 03</span>
+                <h3 data-title-when-legacy="Fabrication, Testing &amp; Modeling">Fabrication, Testing &amp; Facilities</h3>
+              </div>
+              <dl class="glossary-list">
+                <div class="glossary-row"><dt>VIM</dt><dd>Vacuum Induction Melting</dd></div>
+                <div class="glossary-row"><dt>QA</dt><dd>Quality Assurance</dd></div>
+                <div class="glossary-row"><dt>GTAW / TIG</dt><dd>Gas Tungsten Arc / Tungsten Inert Gas Welding</dd></div>
+                <div class="glossary-row"><dt>PWHT</dt><dd>Post-Weld Heat Treatment</dd></div>
+                <div class="glossary-row"><dt>HAZ</dt><dd>Heat-Affected Zone</dd></div>
+                <div class="glossary-row"><dt>PRW</dt><dd>Pressurized Resistance Welding</dd></div>
+                <div class="glossary-row"><dt>ECT / UT</dt><dd>Eddy-Current / Ultrasonic Testing</dd></div>
+                <div class="glossary-row"><dt>SEM-EDS / PIE</dt><dd>Scanning Electron Microscopy&ndash;Energy Dispersive Spectroscopy / Post-Irradiation Examination</dd></div>
+                <div class="glossary-row" data-requires-slide="legacy-db"><dt>BISON</dt><dd>INL Fuel Performance Code</dd></div>
+                <div class="glossary-row" data-requires-slide="legacy-db"><dt>GCC / SCC</dt><dd>Generic / Sodium Coolant Channel Models</dd></div>
+                <div class="glossary-row" data-exclude-slide="legacy-db"><dt>EBR-II</dt><dd>Experimental Breeder Reactor-II (INL Fast Test Reactor)</dd></div>
+                <div class="glossary-row" data-exclude-slide="legacy-db"><dt>FFTF</dt><dd>Fast Flux Test Facility (Hanford Fast Test Reactor)</dd></div>
+                <div class="glossary-row"><dt>PVD / CVD / ALD</dt><dd>Physical / Chemical Vapor / Atomic Layer Deposition</dd></div>
+                <div class="glossary-row"><dt>TREAT</dt><dd>Transient Reactor Test Facility, INL</dd></div>
+                <div class="glossary-row"><dt>TRL</dt><dd>Technology Readiness Level</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 12 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 14: REFERENCES ==================== -->
+      <section class="slide slide--content" data-slide="14" data-slide-id="references">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Primary References</span>
+          </div>
+          <p class="slide-header__takeaway">Primary peer-reviewed literature and regulatory reports supporting this case study</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="ref-grid-2">
+            <div class="ref-card ref-card--reg">
+              <div class="ref-card__head">
+                <span class="ref-card__eyebrow">NORM &amp; LAB BASIS</span>
+                <h3>Regulatory Reports, Handbooks &amp; Industrial Basis</h3>
+              </div>
+              <ol class="ref-list">
+                <li class="ref-item" data-ref="1">
+                  <span class="ref-num">[1]</span>
+                  <div class="ref-text"><strong>USNRC (2022)</strong> &mdash; <a class="ref-link" href="https://www.nrc.gov/docs/ML2206/ML22063A131.pdf" target="_blank" rel="noopener"><em>Fuel Qualification for Advanced Reactors</em>, <strong>NUREG-2246</strong> (ML22063A131)&nbsp;&nearr;</a> <span class="ref-slide-tag" data-jump-slide="2" data-slide-refs="mandate" role="button" tabindex="0" title="Jump to Slide 2">S02</span></div>
+                </li>
+                <li class="ref-item" data-ref="2">
+                  <span class="ref-num">[2]</span>
+                  <div class="ref-text"><strong>USNRC (2023)</strong> &mdash; <a class="ref-link" href="https://www.nrc.gov/docs/ML2321/ML23214A065.pdf" target="_blank" rel="noopener"><em>Metal Fuel Qualification</em>, <strong>NUREG/CR-7305</strong> (ML23214A065) &nearr;</a> <span class="ref-slide-tag" data-jump-slide="2" data-slide-refs="mandate,pin-arch" role="button" tabindex="0" title="Jump to Slide 2">S02&ndash;03</span><span class="ref-slide-tag" data-jump-slide="4" data-slide-refs="fabrication" role="button" tabindex="0" title="Jump to Slide 4">S04</span><span class="ref-slide-tag" data-jump-slide="8" data-slide-refs="cladding,legacy-db" role="button" tabindex="0" title="Jump to Slide 8">S08</span><span class="ref-slide-tag" data-jump-slide="10" data-slide-refs="tradeoff,roadmap" role="button" tabindex="0" title="Jump to Slide 10">S10&ndash;11</span></div>
+                </li>
+                <li class="ref-item" data-ref="3">
+                  <span class="ref-num">[3]</span>
+                  <div class="ref-text"><strong>Wray &amp; Geelhood (2024)</strong> &mdash; <a class="ref-link" href="https://www.osti.gov/biblio/3030076" target="_blank" rel="noopener"><em>SFR Metallic Fuel Degradation</em>, <strong>PNNL-35642</strong> &nearr;</a> <span class="ref-slide-tag" data-jump-slide="10" data-slide-refs="tradeoff" role="button" tabindex="0" title="Jump to Slide 10">S10</span></div>
+                </li>
+                <li class="ref-item" data-ref="4">
+                  <span class="ref-num">[4]</span>
+                  <div class="ref-text"><strong>Janney (2018)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.2172/1469797" target="_blank" rel="noopener"><em>Metallic Fuels Handbook, Parts 1 &amp; 2</em>, <strong>INL/EXT-15-36520-Rev003</strong> &nearr;</a> <span class="ref-slide-tag" data-jump-slide="5" data-slide-refs="metallurgy" role="button" tabindex="0" title="Jump to Slide 5">S05</span><span class="ref-slide-tag" data-jump-slide="10" data-slide-refs="tradeoff" role="button" tabindex="0" title="Jump to Slide 10">S10</span></div>
+                </li>
+                <li class="ref-item" data-ref="5">
+                  <span class="ref-num">[5]</span>
+                  <div class="ref-text"><strong>Miao et al. (2021)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.2172/1828881" target="_blank" rel="noopener"><em>BISON Metallic Fuel V&amp;V Using EBR-II Data</em>, <strong>ANL/CFCT-21/19</strong> &nearr;</a> <span class="ref-slide-tag" data-jump-slide="7" data-slide-refs="fcci" role="button" tabindex="0" title="Jump to Slide 7">S07</span><span class="ref-slide-tag" data-jump-slide="9" data-slide-refs="legacy-db" role="button" tabindex="0" title="Jump to Slide 9">S09</span></div>
+                </li>
+                <li class="ref-item" data-ref="6">
+                  <span class="ref-num">[6]</span>
+                  <div class="ref-text"><strong>Klueh (2004; 2018)</strong> &mdash; <a class="ref-link" href="https://www.osti.gov/biblio/885938" target="_blank" rel="noopener"><em>Elevated-Temp. F/M Steels</em>, <strong>ORNL/TM-2004/176</strong> &nearr;</a>; <a class="ref-link" href="https://doi.org/10.1080/14786435.2018.1497307" target="_blank" rel="noopener"><em>Analysis of swelling behaviour of F/M steels</em>, <em>Phil. Mag.</em> 98, 2618&ndash;2636 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="8" data-slide-refs="cladding" role="button" tabindex="0" title="Jump to Slide 8">S08</span></div>
+                </li>
+                <li class="ref-item" data-ref="7">
+                  <span class="ref-num">[7]</span>
+                  <div class="ref-text"><strong>IAEA (2013)</strong> &mdash; <a class="ref-link" href="https://www.iaea.org/publications/8881/design-manufacturing-and-irradiation-behaviour-of-fast-reactor-fuel" target="_blank" rel="noopener"><em>Design, Manufacturing &amp; Irradiation Behaviour of Fast Reactor Fuel</em>, <strong>IAEA-TECDOC-1689</strong> &nearr;</a> <span class="ref-slide-tag" data-jump-slide="4" data-slide-refs="fabrication" role="button" tabindex="0" title="Jump to Slide 4">S04</span><span class="ref-slide-tag" data-jump-slide="9" data-slide-refs="mitigation,tradeoff" role="button" tabindex="0" title="Jump to Slide 9">S09&ndash;10</span></div>
+                </li>
+                <li class="ref-item" data-ref="8">
+                  <span class="ref-num">[8]</span>
+                  <div class="ref-text"><strong>Oklo Inc. / DOE-INL (2025&ndash;2026)</strong> &mdash; <a class="ref-link" href="https://oklo.com/newsroom/" target="_blank" rel="noopener"><em>A3F PDSA Approval (Dec 2025) &amp; NRC Aurora Fuel Qualification Report (Nov 2026)</em> &nearr;</a> <span class="ref-slide-tag" data-jump-slide="2" data-slide-refs="mandate" role="button" tabindex="0" title="Jump to Slide 2">S02</span></div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="ref-card ref-card--lit">
+              <div class="ref-card__head">
+                <span class="ref-card__eyebrow">SCIENTIFIC LITERATURE</span>
+                <h3>Peer-Reviewed Journal Literature</h3>
+              </div>
+              <ol class="ref-list">
+                <li class="ref-item" data-ref="9">
+                  <span class="ref-num">[9]</span>
+                  <div class="ref-text"><strong>Was, Petti, Ukai &amp; Zinkle (2019)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2019.151837" target="_blank" rel="noopener"><em>Materials for future nuclear energy systems</em>, <em>J. Nucl. Mater.</em> 527, 151837 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="2" data-slide-refs="mandate" role="button" tabindex="0" title="Jump to Slide 2">S02</span></div>
+                </li>
+                <li class="ref-item" data-ref="10">
+                  <span class="ref-num">[10]</span>
+                  <div class="ref-text"><strong>Yao et al. (2023)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.3389/fnuen.2022.1050262" target="_blank" rel="noopener"><em>PIE &amp; materials informatics for annular U-10Zr</em>, <em>Front. Nucl. Eng.</em> 1, 1050262 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="5" data-slide-refs="metallurgy" role="button" tabindex="0" title="Jump to Slide 5">S05</span><span class="ref-slide-tag" data-jump-slide="6" data-slide-refs="in-pile" role="button" tabindex="0" title="Jump to Slide 6">S06</span><span class="ref-slide-tag" data-jump-slide="9" data-slide-refs="mitigation" role="button" tabindex="0" title="Jump to Slide 9">S09</span></div>
+                </li>
+                <li class="ref-item" data-ref="11">
+                  <span class="ref-num">[11]</span>
+                  <div class="ref-text"><strong>Crawford, Porter &amp; Hayes (2007)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2007.05.010" target="_blank" rel="noopener"><em>Fuels for SFRs: US perspective</em>, <em>J. Nucl. Mater.</em> 371, 202&ndash;231 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="3" data-slide-refs="pin-arch" role="button" tabindex="0" title="Jump to Slide 3">S03</span><span class="ref-slide-tag" data-jump-slide="5" data-slide-refs="metallurgy" role="button" tabindex="0" title="Jump to Slide 5">S05</span><span class="ref-slide-tag" data-jump-slide="9" data-slide-refs="legacy-db" role="button" tabindex="0" title="Jump to Slide 9">S09</span></div>
+                </li>
+                <li class="ref-item" data-ref="12">
+                  <span class="ref-num">[12]</span>
+                  <div class="ref-text"><strong>Carmack et al. (2016)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2016.02.019" target="_blank" rel="noopener"><em>FCCI in FFTF MFF-3 / MFF-5 U-10Zr/HT9</em>, <em>J. Nucl. Mater.</em> 473, 167&ndash;177 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="7" data-slide-refs="fcci" role="button" tabindex="0" title="Jump to Slide 7">S07</span></div>
+                </li>
+                <li class="ref-item" data-ref="13">
+                  <span class="ref-num">[13]</span>
+                  <div class="ref-text"><strong>Wang et al. (2022)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2022.153754" target="_blank" rel="noopener"><em>Small-scale mechanical testing &amp; EDS of HT9 FCCI</em>, <em>J. Nucl. Mater.</em> 566, 153754 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="7" data-slide-refs="fcci" role="button" tabindex="0" title="Jump to Slide 7">S07</span></div>
+                </li>
+                <li class="ref-item" data-ref="14">
+                  <span class="ref-num">[14]</span>
+                  <div class="ref-text"><strong>Sencer, Kennedy, Cole, Maloy &amp; Garner (2009)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2009.06.010" target="_blank" rel="noopener"><em>Microstructural analysis of HT9 duct at 155 dpa in FFTF</em>, <em>J. Nucl. Mater.</em> 393, 235&ndash;241 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="8" data-slide-refs="cladding" role="button" tabindex="0" title="Jump to Slide 8">S08</span></div>
+                </li>
+                <li class="ref-item" data-ref="15">
+                  <span class="ref-num">[15]</span>
+                  <div class="ref-text"><strong>Xie et al. (2018)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.pnucene.2018.08.019" target="_blank" rel="noopener"><em>Lanthanide migration &amp; immobilization</em>, <em>Prog. Nucl. Energy</em> 109, 233&ndash;238&nbsp;&nearr;</a> <span class="ref-slide-tag" data-jump-slide="9" data-slide-refs="mitigation,tradeoff,roadmap" role="button" tabindex="0" title="Jump to Slide 9">S09&ndash;11</span></div>
+                </li>
+                <li class="ref-item" data-ref="16">
+                  <span class="ref-num">[16]</span>
+                  <div class="ref-text"><strong>Seki et al. (2004)</strong> &mdash; <a class="ref-link" href="https://doi.org/10.1016/j.jnucmat.2004.04.172" target="_blank" rel="noopener"><em>Pressurized Resistance Welding in 9Cr-ODS steels</em>, <em>J. Nucl. Mater.</em> 329&ndash;333, 1534&ndash;1538 &nearr;</a> <span class="ref-slide-tag" data-jump-slide="4" data-slide-refs="fabrication" role="button" tabindex="0" title="Jump to Slide 4">S04</span><span class="ref-slide-tag" data-jump-slide="9" data-slide-refs="mitigation,tradeoff,roadmap" role="button" tabindex="0" title="Jump to Slide 9">S09&ndash;11</span></div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 13 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SLIDE 15: THANK YOU & AI DISCLOSURE ==================== -->
+      <section class="slide slide--content" data-slide="15" data-slide-id="closing">
+        <header class="slide-header">
+          <div class="slide-header__top">
+            <span class="slide-header__fixed">U-10Zr Metallic Fuel for Sodium Fast Reactors</span>
+            <span class="slide-header__section">Closing &amp; AI Disclosure</span>
+          </div>
+          <p class="slide-header__takeaway">Staged metallic fuel deployment enables licensable SFRs now and hotter cores next</p>
+        </header>
+
+        <div class="slide-body">
+          <div class="thankyou-wrap" style="position:relative;">
+            <svg class="closing-hex-watermark" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="closingGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#E05A00" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#E05A00" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle class="closing-glow-circle" cx="180" cy="180" r="145" fill="url(#closingGlow)" />
+              <circle cx="180" cy="180" r="154" fill="none" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.26" stroke-dasharray="6 4" />
+              <circle cx="180" cy="180" r="142" fill="none" stroke="#93C5FD" stroke-width="1.3" stroke-opacity="0.34" />
+              <g transform="translate(180, 180) scale(0.70) translate(-200, -172)" fill="none" stroke="#93C5FD" stroke-width="1.6" stroke-opacity="0.38">
+                <!-- Outer Blanket Ring 2 -->
+                <polygon points="326,52 368,76 368,124 326,148 284,124 284,76" />
+                <polygon points="326,196 368,220 368,268 326,292 284,268 284,220" />
+                <polygon points="200,268 242,292 242,340 200,364 158,340 158,292" />
+                <polygon points="74,196 116,220 116,268 74,292 32,268 32,220" />
+                <polygon points="74,52 116,76 116,124 74,148 32,124 32,76" />
+                <polygon points="200,-20 242,4 242,52 200,76 158,52 158,4" />
+                <!-- Inner Driver Ring 1 -->
+                <polygon points="242,52 284,76 284,124 242,148 200,124 200,76" />
+                <polygon points="284,124 326,148 326,196 284,220 242,196 242,148" />
+                <polygon points="242,196 284,220 284,268 242,292 200,268 200,220" />
+                <polygon points="158,196 200,220 200,268 158,292 116,268 116,220" />
+                <polygon points="116,124 158,148 158,196 116,220 74,196 74,148" />
+                <polygon points="158,52 200,76 200,124 158,148 116,124 116,76" />
+                <!-- Center Subassembly Ring 0 -->
+                <polygon points="200,124 242,148 242,196 200,220 158,196 158,148" stroke="#F59E0B" stroke-width="2.4" stroke-opacity="0.72" />
+                <circle cx="200" cy="172" r="12" stroke="#FBBF24" stroke-width="1.8" stroke-opacity="0.7" />
+                <circle cx="200" cy="172" r="6.5" fill="#E05A00" fill-opacity="0.65" stroke="none" />
+              </g>
+            </svg>
+            <div class="thankyou-main" style="position:relative;z-index:1;">
+              <h2 class="thankyou-title anim-item">Thank you for your attention</h2>
+              <svg class="thankyou-rule" viewBox="0 0 260 6" width="260" height="6" aria-hidden="true">
+                <line x1="0" y1="3" x2="260" y2="3" stroke="#E05A00" stroke-width="4" stroke-linecap="butt" />
+              </svg>
+              <p class="thankyou-sub anim-item">Questions &amp; Discussion</p>
+              <p class="thankyou-contact anim-item">Davide Rapallo &nbsp;|&nbsp; s324486@studenti.polito.it &nbsp;|&nbsp; Politecnico di Torino</p>
+            </div>
+
+            <p class="ai-disclosure anim-item">
+              <strong>AI disclosure:</strong> AI assisted with literature structuring, slide layout, and wording; all technical data, phase limits, and micrographs were independently verified against primary sources.
+            </p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="slide-footer__left-group">
+            <span class="slide-footer__logo">
+              <img src="../../assets/branding/polito_logo_2021_white.png" alt="Politecnico di Torino" data-fallback />
+              <span class="slide-footer__logo-fallback">PoliTo</span>
+            </span>
+            <span class="slide-footer__left">Davide Rapallo &ndash; s324486@studenti.polito.it</span>
+          </div>
+          <div class="slide-footer__right-group">
+            <span class="slide-footer__company">Oklo Inc. (Simulated Case Study)</span>
+            <span class="slide-footer__right">Slide 14 / 14</span>
+          </div>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Interactive Overlays (Hidden in Print / PDF Export) -->
+  <div id="deck-overview" class="deck-overview" aria-hidden="true">
+    <div class="deck-overview__head">
+      <div class="deck-overview__title">Slide Command Grid &mdash; U-10Zr Metallic Fuel</div>
+      <div class="deck-overview__hint">Click any slide to jump &bull; Press G or Esc to close</div>
+    </div>
+    <div id="deck-overview-grid" class="deck-overview__grid"></div>
+  </div>
+
+  <div id="deck-lightbox" class="deck-lightbox" aria-hidden="true">
+    <div class="deck-lightbox__card">
+      <button id="lightbox-close" class="deck-lightbox__close" type="button">ESC &times;</button>
+      <div id="lightbox-stage" class="deck-lightbox__stage"></div>
+      <div id="lightbox-caption" class="deck-lightbox__caption"></div>
+    </div>
+  </div>
+
+  <div id="deck-shortcuts" class="deck-shortcuts" aria-hidden="true">
+    <div class="deck-shortcuts__panel">
+      <h3>Presentation Controls</h3>
+      <div class="shortcut-list">
+        <span class="shortcut-key">&rarr; / &darr; / Space</span><span>Next Step or Slide</span>
+        <span class="shortcut-key">&larr; / &uarr;</span><span>Previous Step or Slide (Shift+&larr; skips slide)</span>
+        <span class="shortcut-key">S / A</span><span>Toggle Step-Build (S) &bull; Reveal All Steps (A)</span>
+        <span class="shortcut-key">T / Shift+T</span><span>Toggle 10-Min Presenter Timer / Reset</span>
+        <span class="shortcut-key">N</span><span>Toggle Speaker Notes Drawer</span>
+        <span class="shortcut-key">G</span><span id="shortcut-overview-lbl">Toggle 14-Slide Overview Grid</span>
+        <span class="shortcut-key">L</span><span>Toggle Sodium Laser Pointer</span>
+        <span class="shortcut-key">Click Figure</span><span>Zoom / Inspect Figure in Q&amp;A</span>
+        <span class="shortcut-key">F</span><span>Toggle Fullscreen</span>
+        <span class="shortcut-key">1&ndash;9</span><span>Jump to Slide 1&ndash;9</span>
+        <span class="shortcut-key" id="shortcut-alt-key">Alt + 1..14</span><span>Hold Alt + Digits &rarr; Jump to Any Slide</span>
+        <span class="shortcut-key">Esc</span><span>Close Active Overlay</span>
+      </div>
+    </div>
+  </div>
+
+  <aside id="deck-notes" class="deck-notes" aria-hidden="true">
+    <div class="deck-notes__head">
+      <div class="deck-notes__title">
+        <span>Speaker Notes</span>
+        <span id="deck-notes-slide-lbl" class="deck-notes__badge">Slide 1 / 14</span>
+      </div>
+      <button id="deck-notes-close" class="deck-notes__close" type="button" title="Close (N / Esc)">&times;</button>
+    </div>
+    <textarea id="deck-notes-input" class="deck-notes__input" placeholder="No notes yet for this slide. Type to draft locally (saved in browser) or edit content/speaker-notes.md."></textarea>
+    <div class="deck-notes__foot">Hidden in PDF export &bull; Saved locally &bull; Press N or Esc to close</div>
+  </aside>
+
+  <div id="deck-timer" class="deck-timer" aria-hidden="true">00:00 / 10:00</div>
+
+  <div id="deck-toast" class="deck-toast" aria-live="polite" aria-hidden="true"></div>
+
+  <div id="deck-laser" class="deck-laser" aria-hidden="true"></div>
+</body>
+</html>

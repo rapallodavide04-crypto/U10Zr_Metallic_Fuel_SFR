@@ -1,23 +1,21 @@
 """
-Build a self-contained, offline-ready single-file HTML bundle from src/web-deck/U10Zr_Metallic_Fuel_SFR.html.
+Build self-contained, offline-ready single-file HTML bundles for any U-10Zr SFR deck variant.
 
-Features (100% non-destructive — master assets in assets/ are never modified):
-  - Asset deduplication (0% quality loss): any asset referenced multiple times (e.g. oklo-aurora.jpg,
-    polito_logo_2021_white.png) is stored once in an inline JS asset map and hydrated synchronously
-    onto <img data-asset="..."> before deck.js executes.
-  - Retina-safe on-the-fly image optimization (Pillow, in-memory): limits long edge to 2400 px for
-    scientific figures (3.5x-4x supersampling on 1280x720 slides / 300 DPI PDF) and 1920 px for
-    cover/rendering photography, encoded as progressive JPEG (q=88; 4:4:4 chroma for crisp plots &
-    text) for native DCTDecode passthrough in PDF export. Pass --no-optimize to embed raw masters.
-
-Outputs:
-  - dist/U10Zr_Metallic_Fuel_SFR_standalone.html  (portable anywhere on PC/USB)
-  - docs/index.html                                (ready for GitHub Pages /docs & Cloudflare Pages)
+Variants (defined in tools/deck-build/deck_variants.py):
+  - full        : src/web-deck-full/U10Zr_Metallic_Fuel_SFR_full.html
+                  -> dist/U10Zr_Metallic_Fuel_SFR_Full_standalone.html + docs/index.html
+  - streamlined : src/web-deck-streamlined/U10Zr_Metallic_Fuel_SFR_streamlined.html
+                  -> dist/U10Zr_Metallic_Fuel_SFR_Streamlined_standalone.html + docs/streamlined/index.html
+  - original    : src/web-deck-original/U10Zr_Metallic_Fuel_SFR.html (frozen baseline)
+                  -> dist/U10Zr_Metallic_Fuel_SFR_Original_standalone.html + docs/original/index.html
+  - active      : builds both editable variants (full + streamlined), leaving original untouched
+  - all         : builds all three variants
 
 Usage:
-  python src/web-deck/build_standalone.py
-  python src/web-deck/build_standalone.py --url "https://username.github.io/u10zr-sfr-case-study/"
-  python src/web-deck/build_standalone.py --no-optimize
+  py -3 tools/deck-build/build_standalone.py --variant full
+  py -3 tools/deck-build/build_standalone.py --variant streamlined
+  py -3 tools/deck-build/build_standalone.py --variant active
+  py -3 tools/deck-build/build_standalone.py --variant full --url "https://..." --no-optimize
 """
 
 from __future__ import annotations
@@ -30,6 +28,14 @@ import mimetypes
 import re
 from collections import Counter
 from pathlib import Path
+
+from deck_variants import (
+    PRIMARY_WEB_VARIANT,
+    REPO_ROOT,
+    DeckVariant,
+    get_variant,
+    resolve_variants,
+)
 
 MIME_OVERRIDES = {
     ".svg": "image/svg+xml",
@@ -55,11 +61,11 @@ PDF_MAX_EDGE_LOGO = 280
 PDF_JPEG_QUALITY = 84
 
 
-def get_active_slide_count(deck_dir: Path | None = None) -> int:
+def get_active_slide_count(variant: DeckVariant | str = PRIMARY_WEB_VARIANT) -> int:
     """Return active slide count based on the generic DISABLED_SLIDES list in deck.js."""
-    base = deck_dir or Path(__file__).resolve().parent
-    html = (base / "U10Zr_Metallic_Fuel_SFR.html").read_text(encoding="utf-8-sig")
-    js = (base / "deck.js").read_text(encoding="utf-8-sig")
+    v = variant if isinstance(variant, DeckVariant) else get_variant(variant)
+    html = v.html_path.read_text(encoding="utf-8-sig")
+    js = (v.deck_dir / "deck.js").read_text(encoding="utf-8-sig")
     slide_ids = re.findall(r'<section\s+class="slide\b[^>]*\bdata-slide-id="([^"]+)"', html)
     if not slide_ids:
         return len(re.findall(r'<section\s+class="slide\b', html))
@@ -167,12 +173,17 @@ def optimize_image_to_data_uri(
 
 
 def _assemble_bundled_html(
-    web_url: str | None = None, *, optimize: bool = True, pdf_mode: bool = False, quiet: bool = False
+    variant: DeckVariant,
+    web_url: str | None = None,
+    *,
+    optimize: bool = True,
+    pdf_mode: bool = False,
+    quiet: bool = False,
 ) -> tuple[str, Path, int, int, int, int]:
-    deck_dir = Path(__file__).resolve().parent
-    repo_root = deck_dir.parents[1]
+    deck_dir = variant.deck_dir
+    repo_root = REPO_ROOT
 
-    html_path = deck_dir / "U10Zr_Metallic_Fuel_SFR.html"
+    html_path = variant.html_path
     css_path = deck_dir / "styles.css"
     js_path = deck_dir / "deck.js"
     gsap_path = deck_dir / "vendor" / "gsap.min.js"
@@ -204,24 +215,24 @@ def _assemble_bundled_html(
             r'\s*<link\s+href="https://fonts\.googleapis\.com/css2\?[^"]+"\s+rel="stylesheet"\s*/?>'
         )
         if not gfont_links_pattern.search(html):
-            raise RuntimeError("Could not find Google Fonts <link> tags in HTML")
+            raise RuntimeError(f"Could not find Google Fonts <link> tags in {html_path}")
         html = gfont_links_pattern.sub(lambda _: f"\n  <style>\n{fonts_css}\n  </style>", html, count=1)
 
     # 1. Inline styles.css
     css_link_pattern = re.compile(r'<link\s+rel="stylesheet"\s+href="styles\.css"\s*/?>')
     if not css_link_pattern.search(html):
-        raise RuntimeError('Could not find <link rel="stylesheet" href="styles.css" /> in HTML')
+        raise RuntimeError(f'Could not find <link rel="stylesheet" href="styles.css" /> in {html_path}')
     html = css_link_pattern.sub(lambda _: f"<style>\n{css}\n  </style>", html, count=1)
 
     # 2. Remove external GSAP & deck.js script tags from <head>
     gsap_pattern = re.compile(r'\s*<script\s+src="(?:vendor/gsap\.min\.js|https://[^"]*gsap\.min\.js)"\s+defer></script>')
     if not gsap_pattern.search(html):
-        raise RuntimeError("Could not find GSAP <script> tag in HTML")
+        raise RuntimeError(f"Could not find GSAP <script> tag in {html_path}")
     html = gsap_pattern.sub("", html, count=1)
 
     deck_js_pattern = re.compile(r'\s*<script\s+src="deck\.js"\s+defer></script>')
     if not deck_js_pattern.search(html):
-        raise RuntimeError('Could not find <script src="deck.js" defer></script> in HTML')
+        raise RuntimeError(f'Could not find <script src="deck.js" defer></script> in {html_path}')
     html = deck_js_pattern.sub("", html, count=1)
 
     # 3. Inline all local ../../assets/... images with deduplication + optimization
@@ -237,7 +248,7 @@ def _assemble_bundled_html(
 
     if not quiet:
         profile_lbl = "PDF smooth-scroll profile" if pdf_mode else "Retina web/standalone profile"
-        print(f"Asset optimization & deduplication report ({profile_lbl}; masters in assets/ untouched):")
+        print(f"[{variant.name}] Asset optimization & deduplication ({profile_lbl}; masters in assets/ untouched):")
     for rel, count in sorted(ref_counts.items()):
         resolved = (deck_dir / rel).resolve()
         if not resolved.exists():
@@ -284,18 +295,19 @@ def _assemble_bundled_html(
     safe_gsap = gsap_js.replace("</script", "<\\/script")
     safe_deck = js.replace("</script", "<\\/script")
     if "</body>" not in html:
-        raise RuntimeError("Could not find </body> in HTML")
+        raise RuntimeError(f"Could not find </body> in {html_path}")
     html = html.replace(
         "</body>",
         f"{hydration_block}  <script>\n{safe_gsap}\n  </script>\n  <script>\n{safe_deck}\n  </script>\n</body>",
         1,
     )
 
-    # 5. Optionally update the PDF web link URL
-    if web_url:
+    # 5. Update the PDF web link URL (explicit --url overrides variant default)
+    effective_url = web_url or variant.public_url
+    if effective_url:
         html = re.sub(
             r'(<a\s+class="pdf-web-link"\s+href=")[^"]+(")',
-            rf"\g<1>{web_url}\g<2>",
+            rf"\g<1>{effective_url}\g<2>",
             html,
             count=1,
         )
@@ -308,43 +320,62 @@ def _assemble_bundled_html(
     return html, repo_root, len(ref_counts), embedded_count, dedup_saved_refs, font_count
 
 
-def build_pdf_html(out_path: Path, web_url: str | None = None) -> Path:
-    """Build a temporary smooth-scrolling PDF-optimized HTML bundle."""
-    html, _, _, _, _, _ = _assemble_bundled_html(web_url, optimize=True, pdf_mode=True, quiet=False)
+def build_pdf_html(
+    out_path: Path,
+    variant: DeckVariant | str = PRIMARY_WEB_VARIANT,
+    web_url: str | None = None,
+) -> Path:
+    """Build a temporary smooth-scrolling PDF-optimized HTML bundle for the requested variant."""
+    v = variant if isinstance(variant, DeckVariant) else get_variant(variant)
+    html, _, _, _, _, _ = _assemble_bundled_html(v, web_url, optimize=True, pdf_mode=True, quiet=False)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
     return out_path
 
 
-def build_standalone(web_url: str | None = None, optimize: bool = True) -> tuple[Path, Path]:
-    html, repo_root, unique_count, embedded_count, dedup_saved_refs, font_count = _assemble_bundled_html(
-        web_url, optimize=optimize, pdf_mode=False, quiet=False
+def build_standalone(
+    variant: DeckVariant | str = PRIMARY_WEB_VARIANT,
+    web_url: str | None = None,
+    optimize: bool = True,
+) -> tuple[Path, Path | None]:
+    v = variant if isinstance(variant, DeckVariant) else get_variant(variant)
+    html, _, unique_count, embedded_count, dedup_saved_refs, font_count = _assemble_bundled_html(
+        v, web_url, optimize=optimize, pdf_mode=False, quiet=False
     )
 
-    dist_out = repo_root / "dist" / "U10Zr_Metallic_Fuel_SFR_standalone.html"
-    docs_out = repo_root / "docs" / "index.html"
+    dist_out = v.standalone_out
     dist_out.parent.mkdir(parents=True, exist_ok=True)
-    docs_out.parent.mkdir(parents=True, exist_ok=True)
-
     dist_out.write_text(html, encoding="utf-8")
-    docs_out.write_text(html, encoding="utf-8")
+
+    docs_out = v.docs_out
+    if docs_out is not None:
+        docs_out.parent.mkdir(parents=True, exist_ok=True)
+        docs_out.write_text(html, encoding="utf-8")
 
     print(
-        f"Embedded {unique_count} unique assets ({embedded_count} refs, {dedup_saved_refs} duplicates eliminated) "
+        f"[{v.name}] Embedded {unique_count} unique assets ({embedded_count} refs, {dedup_saved_refs} duplicates eliminated) "
         f"+ {font_count} WOFF2 fonts + CSS + GSAP + deck.js"
     )
-    print(f"Standalone HTML ({dist_out.stat().st_size:,} bytes / {dist_out.stat().st_size / 1048576:.2f} MB): {dist_out}")
-    print(f"Web deploy HTML ({docs_out.stat().st_size:,} bytes / {docs_out.stat().st_size / 1048576:.2f} MB): {docs_out}")
+    print(f"[{v.name}] Standalone HTML ({dist_out.stat().st_size:,} bytes / {dist_out.stat().st_size / 1048576:.2f} MB): {dist_out}")
+    if docs_out is not None:
+        print(f"[{v.name}] Web deploy HTML ({docs_out.stat().st_size:,} bytes / {docs_out.stat().st_size / 1048576:.2f} MB): {docs_out}")
     return dist_out, docs_out
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Build standalone offline/web HTML bundle.")
-    parser.add_argument("--url", help="Public HTTPS URL to embed in the PDF cover link", default=None)
+    parser = argparse.ArgumentParser(description="Build standalone offline/web HTML bundle(s).")
+    parser.add_argument(
+        "--variant",
+        default=PRIMARY_WEB_VARIANT,
+        choices=["original", "full", "streamlined", "active", "all"],
+        help=f"Deck variant to build (default: {PRIMARY_WEB_VARIANT}; 'active' = full + streamlined).",
+    )
+    parser.add_argument("--url", help="Public HTTPS URL override for the PDF cover link", default=None)
     parser.add_argument(
         "--no-optimize",
         action="store_true",
         help="Disable Retina-safe resizing/recompression and embed raw master assets (deduplication still active)",
     )
     args = parser.parse_args()
-    build_standalone(args.url, optimize=not args.no_optimize)
+    for target in resolve_variants(args.variant):
+        build_standalone(target, web_url=args.url, optimize=not args.no_optimize)

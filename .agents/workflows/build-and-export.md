@@ -1,8 +1,30 @@
-# Build and Export Workflow
+# Build and Export Workflow (3-Version Deck Architecture)
 
-1. Open `src/web-deck/index.html` in a browser (or serve locally) to review interactive step-by-step animations (Arrow keys / Space).
-2. Run PDF export via Playwright:
-   ```bash
-   python src/web-deck/export_pdf.py
+## Variants (`tools/deck-build/deck_variants.py`)
+- **`original`** (`src/web-deck-original/U10Zr_Metallic_Fuel_SFR.html`): Frozen baseline (READ-ONLY) → `docs/original/index.html` (`.../original/`).
+- **`full`** (`src/web-deck-full/U10Zr_Metallic_Fuel_SFR_full.html`): Full Technical / Approfondita (primary web & upload deck) → `docs/index.html` (`.../`).
+- **`streamlined`** (`src/web-deck-streamlined/U10Zr_Metallic_Fuel_SFR_streamlined.html`): Streamlined / Compatta (lighter live-speaking deck) → `docs/streamlined/index.html` (`.../streamlined/`).
+
+## Commands
+1. Review any variant directly in a browser by opening its HTML file (or via the root shortcuts `U10Zr_Metallic_Fuel_SFR_Original.lnk`, `U10Zr_Metallic_Fuel_SFR_Full.lnk`, `U10Zr_Metallic_Fuel_SFR_Streamlined.lnk`).
+2. Build offline standalone HTML & GitHub Pages deploy (`docs/`, binding each variant's Slide 1 `.pdf-web-link` to its exact GitHub Pages URL):
+   ```powershell
+   py -3 tools/deck-build/build_standalone.py --variant full
+   py -3 tools/deck-build/build_standalone.py --variant streamlined
+   py -3 tools/deck-build/build_standalone.py --variant active
    ```
-3. Verify `dist/U10Zr_SFR_Rapallo.pdf` contains 14 `16:9` pages with `opacity: 1` on all elements and zero text overflow.
+3. Export 16:9 (`1280×720`) smooth-scroll PDFs to `dist/`:
+   ```powershell
+   py -3 tools/deck-build/export_pdf.py --variant full
+   py -3 tools/deck-build/export_pdf.py --variant streamlined
+   py -3 tools/deck-build/export_pdf.py --variant active
+   ```
+   Outputs (each linking to its own GitHub Pages HTML version on Slide 1):
+   - `dist/U10Zr_SFR_Rapallo_Full_Technical.pdf` → `https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/`
+   - `dist/U10Zr_SFR_Rapallo_Streamlined.pdf` → `https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/streamlined/`
+   - `dist/U10Zr_SFR_Rapallo_Original.pdf` → `https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/original/`
+4. Regenerate clickable A4 Cover & QR Launcher PDFs (single `U10Zr_SFR_Web_Launcher.pdf` + dual stacked Full & Compact `U10Zr_SFR_Web_Launcher_Dual.pdf`):
+   ```powershell
+   py -3 tools/deck-build/export_launcher_pdf.py --mode both
+   ```
+5. Or run `publish.bat` (`publish.bat [active|full|streamlined|all]`) to execute steps 2–4 and optionally commit & push to GitHub.

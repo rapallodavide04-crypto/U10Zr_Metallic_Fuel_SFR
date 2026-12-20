@@ -2,8 +2,12 @@
 setlocal EnableExtensions
 cd /d "%~dp0"
 
+set "TARGET_VARIANT=%~1"
+if not defined TARGET_VARIANT set "TARGET_VARIANT=active"
+
 echo ============================================================================
 echo  U-10Zr Metallic Fuel for SFRs - Build Standalone, Export PDF ^& Publish
+echo  Target variant: %TARGET_VARIANT%  (options: active, full, streamlined, all)
 echo ============================================================================
 echo.
 
@@ -40,8 +44,8 @@ if not defined PY_CMD (
     exit /b 1
 )
 
-echo [1/3] Generazione bundle standalone offline e docs\index.html...
-%PY_CMD% src\web-deck\build_standalone.py
+echo [1/3] Generazione bundle standalone offline e docs\ (%TARGET_VARIANT%)...
+%PY_CMD% tools\deck-build\build_standalone.py --variant %TARGET_VARIANT%
 if errorlevel 1 (
     echo.
     echo [ERRORE] build_standalone.py ha restituito un errore. Operazione interrotta.
@@ -51,8 +55,8 @@ if errorlevel 1 (
 )
 echo.
 
-echo [2/3] Esportazione PDF slide (1280x720)...
-%PY_CMD% src\web-deck\export_pdf.py
+echo [2/3] Esportazione PDF slide 1280x720 (%TARGET_VARIANT%)...
+%PY_CMD% tools\deck-build\export_pdf.py --variant %TARGET_VARIANT%
 if errorlevel 1 (
     echo.
     echo [ERRORE] export_pdf.py ha restituito un errore. Operazione interrotta.
@@ -62,8 +66,8 @@ if errorlevel 1 (
 )
 echo.
 
-echo [3/3] Generazione PDF launcher cliccabile con QR code...
-%PY_CMD% src\web-deck\export_launcher_pdf.py
+echo [3/3] Generazione PDF launcher cliccabili con QR code (singolo + dual)...
+%PY_CMD% tools\deck-build\export_launcher_pdf.py --mode both
 if errorlevel 1 (
     echo.
     echo [WARN] export_launcher_pdf.py saltato o fallito - es. segno non installato.

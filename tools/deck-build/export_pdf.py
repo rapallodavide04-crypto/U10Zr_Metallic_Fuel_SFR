@@ -1,10 +1,12 @@
 """
-Export the optimized standalone offline deck (dist/U10Zr_Metallic_Fuel_SFR_standalone.html?export=pdf)
-to dist/U10Zr_SFR_Rapallo.pdf (15 pages, 1280x720 16:9).
+Export any U-10Zr SFR deck variant to a smooth-scrolling 1280x720 16:9 PDF in dist/.
 
-Automatically rebuilds the standalone bundle first if missing or stale so the PDF always receives
-all 11 offline WOFF2 fonts, deduplicated branding assets, and Retina-safe 2400px JPEG figures
-(native DCTDecode passthrough -> crisp 300 DPI output at ~3-6 MB instead of ~28+ MB).
+Outputs by variant (see tools/deck-build/deck_variants.py):
+  - full        -> dist/U10Zr_SFR_Rapallo_Full_Technical.pdf
+  - streamlined -> dist/U10Zr_SFR_Rapallo_Streamlined.pdf
+  - original    -> dist/U10Zr_SFR_Rapallo_Original.pdf (frozen baseline)
+  - active      -> exports full + streamlined (leaves original untouched)
+  - all         -> exports all three variants
 
 Uses Playwright Chromium if installed; otherwise falls back automatically to local
 Google Chrome / Microsoft Edge headless (`--headless=new --print-to-pdf`).
@@ -12,12 +14,14 @@ Google Chrome / Microsoft Edge headless (`--headless=new --print-to-pdf`).
 
 from __future__ import annotations
 
+import argparse
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
 from build_standalone import build_pdf_html, build_standalone, get_active_slide_count
+from deck_variants import PRIMARY_WEB_VARIANT, DeckVariant, get_variant, resolve_variants
 
 
 def _find_chromium_binary() -> Path | None:
@@ -37,21 +41,20 @@ def _find_chromium_binary() -> Path | None:
     return None
 
 
-def _ensure_fresh_standalone(repo_root: Path) -> Path:
-    deck_dir = repo_root / "src" / "web-deck"
-    standalone_html = repo_root / "dist" / "U10Zr_Metallic_Fuel_SFR_standalone.html"
+def _ensure_fresh_standalone(variant: DeckVariant) -> Path:
+    standalone_html = variant.standalone_out
     inputs = [
-        deck_dir / "U10Zr_Metallic_Fuel_SFR.html",
-        deck_dir / "styles.css",
-        deck_dir / "deck.js",
-        deck_dir / "build_standalone.py",
+        variant.html_path,
+        variant.deck_dir / "styles.css",
+        variant.deck_dir / "deck.js",
+        Path(__file__).resolve().parent / "build_standalone.py",
     ]
     needs_build = not standalone_html.exists()
     if not needs_build:
         out_mtime = standalone_html.stat().st_mtime
         needs_build = any(p.exists() and p.stat().st_mtime > out_mtime for p in inputs)
     if needs_build:
-        build_standalone()
+        build_standalone(variant)
     return standalone_html
 
 
@@ -112,14 +115,14 @@ def _export_via_headless_browser(source_html: Path, out_pdf: Path) -> None:
             )
 
 
-def export_pdf() -> None:
-    repo_root = Path(__file__).resolve().parents[2]
-    _ensure_fresh_standalone(repo_root)
-    out_pdf = repo_root / "dist" / "U10Zr_SFR_Rapallo.pdf"
+def export_pdf(variant: DeckVariant | str = PRIMARY_WEB_VARIANT) -> Path:
+    v = variant if isinstance(variant, DeckVariant) else get_variant(variant)
+    _ensure_fresh_standalone(v)
+    out_pdf = v.pdf_out
     out_pdf.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="u10zr_pdf_html_") as tmp_dir:
-        pdf_html = build_pdf_html(Path(tmp_dir) / "deck_pdf.html")
+        pdf_html = build_pdf_html(Path(tmp_dir) / f"deck_pdf_{v.name}.html", variant=v)
         try:
             import playwright  # noqa: F401
 
@@ -144,10 +147,23 @@ def export_pdf() -> None:
     except Exception:
         pass
 
-    slide_count = get_active_slide_count(Path(__file__).resolve().parent)
+    slide_count = get_active_slide_count(v)
     size_bytes = out_pdf.stat().st_size
-    print(f"Exported {slide_count}-slide smooth-scroll PDF via {backend} ({size_bytes:,} bytes / {size_bytes / 1048576:.2f} MB): {out_pdf}")
+    print(
+        f"[{v.name}] Exported {slide_count}-slide smooth-scroll PDF via {backend} "
+        f"({size_bytes:,} bytes / {size_bytes / 1048576:.2f} MB): {out_pdf}"
+    )
+    return out_pdf
 
 
 if __name__ == "__main__":
-    export_pdf()
+    parser = argparse.ArgumentParser(description="Export U-10Zr SFR presentation variant(s) to PDF.")
+    parser.add_argument(
+        "--variant",
+        default=PRIMARY_WEB_VARIANT,
+        choices=["original", "full", "streamlined", "active", "all"],
+        help=f"Deck variant to export (default: {PRIMARY_WEB_VARIANT}; 'active' = full + streamlined).",
+    )
+    args = parser.parse_args()
+    for target in resolve_variants(args.variant):
+        export_pdf(target)
