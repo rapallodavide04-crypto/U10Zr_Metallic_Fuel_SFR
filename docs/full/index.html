@@ -2285,17 +2285,46 @@ html.is-fullscreen body,
 }
 
 /* Slides 6 & 7: Auto-Unfolding Legend Drawer inside Figure Card */
-.slide[data-slide-id="in-pile"] .fig-stack-body,
+.slide[data-slide-id="in-pile"] .fig-stack-body {
+  justify-content: space-between;
+  padding-top: 2px;
+  gap: 0;
+}
+
 .slide[data-slide-id="fcci"] .fig-stack-body {
   justify-content: flex-start;
   padding-top: 4px;
   gap: 0;
 }
 
+.slide[data-slide-id="in-pile"] .fig-top-img--s06 {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.slide[data-slide-id="in-pile"] .fig-top-img--s06 img {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.slide[data-slide-id="in-pile"] .figure-card.is-drawer-compact .fig-top-img--s06 {
+  flex: 0 0 auto;
+}
+
 .slide[data-slide-id="in-pile"] .fig-legend-list {
-  justify-content: flex-start;
-  margin-top: 12px;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  flex: 0 0 auto;
+  margin-top: 10px;
   gap: 7px;
+}
+
+.slide[data-slide-id="in-pile"] .fig-legend-row {
+  display: block;
+  align-content: center;
+  padding: 5px 10px;
 }
 
 .slide[data-slide-id="fcci"] .fig-mini-grid-2x2 {
@@ -4496,8 +4525,8 @@ html.export-pdf .deck-laser { display: none !important; }
               </table>
 
               <ul class="bullet-list">
-                <li><strong>Thermal &amp; Mechanical Role:</strong> Liquid Na bond minimizes BOL fuel &Delta;T; 75% smeared density accommodates early swelling while the 1.4&times; plenum limits fission-gas hoop stress.</li>
-                <li class="callout-alert"><strong>Interface Limit:</strong> Steady-state Peak Inner Cladding Temperature (PICT) capped at <span class="hl-amber">650 &deg;C</span> to limit creep, Fuel-Cladding Chemical Interaction (FCCI), and liquefaction.</li>
+                <li><strong>Thermal &amp; Mechanical Role:</strong> Liquid Na cuts BOL &Delta;T; 75% smeared density absorbs swelling; 1.4&times; plenum caps gas stress.</li>
+                <li class="callout-alert"><strong>Interface Limit:</strong> Steady-state PICT capped at <span class="hl-amber">650 &deg;C</span> to limit HT9 creep, lanthanide FCCI, and eutectic liquefaction.</li>
               </ul>
             </div>
           </div>
@@ -4865,7 +4894,7 @@ html.export-pdf .deck-laser { display: none !important; }
                   </div>
                   <div class="fig-legend-list">
                     <div class="fig-legend-row">
-                      <strong>A&ndash;B &bull; Annular SEM:</strong> Inward swelling filling central void (A, 1 mm scale) &amp; interconnected gas pores (B, 200 &mu;m scale).
+                      <strong>A&ndash;B &bull; Annular SEM:</strong> Inward swelling filling central void &amp; interconnected gas pores.
                     </div>
                     <div class="fig-legend-row fig-legend-row--blue">
                       <strong>C&ndash;D &bull; U (Red) &amp; Zr (Green):</strong> Inner Zr-rich zone vs Zr-depleted outer ring.
@@ -5025,7 +5054,7 @@ html.export-pdf .deck-laser { display: none !important; }
                   <span class="h2h-card__tag">03 &bull; Low-T Embrittlement (&lt; 400 &deg;C)</span>
                   <span class="h2h-badge h2h-badge--amber">TRADE-OFF</span>
                 </div>
-                <p>Loop hardening drives <strong>&Delta;DBTT &approx; +155&nbsp;&deg;C</strong> (&rarr;&nbsp;~+120&nbsp;&deg;C, &lt;&lt;400&nbsp;&deg;C), saturating at 10&ndash;17&nbsp;dpa.</p>
+                <p>Loop hardening: <strong>&Delta;DBTT &approx; +155&nbsp;&deg;C</strong> (&rarr;&nbsp;~+120&nbsp;&deg;C); saturates at 10&ndash;17&nbsp;dpa.</p>
               </div>
 
               <!-- Row 4 (Step 3: High-T Creep & FCCI) -->

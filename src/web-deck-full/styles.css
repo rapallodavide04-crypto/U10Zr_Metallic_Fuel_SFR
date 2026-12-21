@@ -2175,17 +2175,46 @@ html.is-fullscreen body,
 }
 
 /* Slides 6 & 7: Auto-Unfolding Legend Drawer inside Figure Card */
-.slide[data-slide-id="in-pile"] .fig-stack-body,
+.slide[data-slide-id="in-pile"] .fig-stack-body {
+  justify-content: space-between;
+  padding-top: 2px;
+  gap: 0;
+}
+
 .slide[data-slide-id="fcci"] .fig-stack-body {
   justify-content: flex-start;
   padding-top: 4px;
   gap: 0;
 }
 
+.slide[data-slide-id="in-pile"] .fig-top-img--s06 {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.slide[data-slide-id="in-pile"] .fig-top-img--s06 img {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.slide[data-slide-id="in-pile"] .figure-card.is-drawer-compact .fig-top-img--s06 {
+  flex: 0 0 auto;
+}
+
 .slide[data-slide-id="in-pile"] .fig-legend-list {
-  justify-content: flex-start;
-  margin-top: 12px;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  flex: 0 0 auto;
+  margin-top: 10px;
   gap: 7px;
+}
+
+.slide[data-slide-id="in-pile"] .fig-legend-row {
+  display: block;
+  align-content: center;
+  padding: 5px 10px;
 }
 
 .slide[data-slide-id="fcci"] .fig-mini-grid-2x2 {

@@ -4124,7 +4124,7 @@ body.laser-active {
   color: #C2410C;
 }
 
-/* Slide 7: Larger 01-03 chain cards + readable 4-box DP04 labels */
+/* Slide 7: Larger 01-03 chain cards + full-height enlarged DP04 metallography (no bottom legend boxes) */
 .chain-card__body {
   font-size: 16.2px;
   line-height: 1.45;
@@ -4133,17 +4133,28 @@ body.laser-active {
   font-size: 13.6px;
   margin-top: 6px;
 }
-.slide[data-slide-id="fcci"] .fig-mini-box {
-  font-size: 12.8px;
-  line-height: 1.4;
-  padding: 11px 13px;
+.slide[data-slide-id="fcci"] .figure-card {
+  height: 100%;
+  align-self: stretch;
 }
-.slide[data-slide-id="fcci"] .fig-mini-box strong {
-  display: inline;
-  font-family: var(--font-mono);
-  font-size: 12.6px;
-  margin-bottom: 0;
-  letter-spacing: 0.01em;
+.slide[data-slide-id="fcci"] .figure-card__stage {
+  padding: 10px 14px 10px;
+}
+.slide[data-slide-id="fcci"] .fig-stack-body {
+  height: 100%;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+.slide[data-slide-id="fcci"] .fig-top-img--s07 {
+  flex: 1 1 auto;
+  height: 100%;
+}
+.slide[data-slide-id="fcci"] .fig-top-img--s07 img {
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* Slide 8: Full-height 3-Row Spacious Grid + Larger Charts */
