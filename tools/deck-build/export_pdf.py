@@ -21,7 +21,7 @@ import tempfile
 from pathlib import Path
 
 from build_standalone import build_pdf_html, build_standalone, get_active_slide_count
-from deck_variants import PRIMARY_WEB_VARIANT, DeckVariant, get_variant, resolve_variants
+from deck_variants import DEFAULT_EDITABLE_VARIANT, DeckVariant, get_variant, resolve_variants
 
 
 def _find_chromium_binary() -> Path | None:
@@ -115,7 +115,7 @@ def _export_via_headless_browser(source_html: Path, out_pdf: Path) -> None:
             )
 
 
-def export_pdf(variant: DeckVariant | str = PRIMARY_WEB_VARIANT) -> Path:
+def export_pdf(variant: DeckVariant | str = DEFAULT_EDITABLE_VARIANT) -> Path:
     v = variant if isinstance(variant, DeckVariant) else get_variant(variant)
     _ensure_fresh_standalone(v)
     out_pdf = v.pdf_out
@@ -160,9 +160,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Export U-10Zr SFR presentation variant(s) to PDF.")
     parser.add_argument(
         "--variant",
-        default=PRIMARY_WEB_VARIANT,
+        default=DEFAULT_EDITABLE_VARIANT,
         choices=["original", "full", "streamlined", "active", "all"],
-        help=f"Deck variant to export (default: {PRIMARY_WEB_VARIANT}; 'active' = full + streamlined).",
+        help=f"Deck variant to export (default: {DEFAULT_EDITABLE_VARIANT}; 'active' = full + streamlined).",
     )
     args = parser.parse_args()
     for target in resolve_variants(args.variant):

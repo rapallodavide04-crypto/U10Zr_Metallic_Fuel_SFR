@@ -5,7 +5,7 @@
 
   // Single-line slide toggle list: add/remove any slide data-slide-id to disable/re-enable non-destructively.
   // Available IDs: cover, mandate, pin-arch, fabrication, metallurgy, in-pile, fcci, cladding, legacy-db, mitigation, tradeoff, roadmap, glossary, references, closing
-  const DISABLED_SLIDES = ["legacy-db"];
+  const DISABLED_SLIDES = ["legacy-db", "glossary"];
 
   // Quick-toggle flags for ambient glow & repeating micro-animations (flip any to false to disable)
   const AMBIENT_FX = {
@@ -26,7 +26,7 @@
     1: "", 2: "", 3: "", 4: "", 5: "", 6: "", 7: "",
     8: "", 9: "", 10: "", 11: "", 12: "", 13: "", 14: "", 15: ""
   };
-  const NOTES_STORAGE_KEY = "u10zr_sfr_slide_notes_v1";
+  const NOTES_STORAGE_KEY = "u10zr_sfr_streamlined_notes_v1";
 
   if (isExportPdf) {
     document.documentElement.classList.add("export-pdf");
@@ -1046,7 +1046,7 @@
       return;
     }
 
-    // Slide 8: Synchronized 2x6 H2H Grid + Paired 4-Step Build (01 -> Step 1: 02+Void Swelling Top -> Step 2: 03+Charpy DBTT Bottom -> Step 3: 04 -> Step 4: Verdicts)
+    // Slide 8: Synchronized 2x5 H2H Grid + Paired 3-Step Build (Entrance: 01+Void Swelling Top -> Step 1: 02+Charpy DBTT Bottom -> Step 2: 03 -> Step 3: Verdicts)
     if (slideId === "cladding") {
       const heads = slide.querySelectorAll(".h2h-head");
       const visibleCards = isWaitingSteps
@@ -1056,22 +1056,17 @@
       const ht9 = slide.querySelector(".compare-cap-card--ht9");
       const dbttCard = slide.querySelector(".s08-dbtt-card");
       const plots = slide.querySelectorAll(".stacked-figs-2 .figure-card");
-      const clipRect = slide.querySelector("#s08-plotRevealClip rect");
-      const callouts = slide.querySelectorAll(".s08-callout");
       if (ht9) ht9.classList.remove("is-pulsing");
       if (dbttCard) dbttCard.classList.remove("is-dbtt-pulsing");
 
       if (heads.length) tl.fromTo(heads, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.09, ease: "power2.out", clearProps: "transform" }, 0.22);
       if (visibleCards.length) tl.fromTo(visibleCards, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.70, stagger: 0.06, ease: "power2.out", clearProps: "transform" }, 0.28);
 
-      if (isWaitingSteps) {
-        if (clipRect) gsap.set(clipRect, { attr: { width: 0 } });
-        if (callouts.length) gsap.set(callouts, { opacity: 0 });
-      } else {
-        if (plots[0]) revealFigure(tl, plots[0], "inset(0% 0% 0% 100%)", 0.32);
+      if (plots[0]) revealFigure(tl, plots[0], "inset(0% 0% 0% 100%)", 0.32);
+      animateSlide8Swelling(slide, tl, 0.52, false);
+      if (!isWaitingSteps) {
         if (plots[1]) revealFigure(tl, plots[1], "inset(0% 0% 0% 100%)", 0.44);
         if (caps.length) tl.fromTo(caps, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.70, stagger: 0.11, ease: "power2.out", clearProps: "transform" }, 0.62);
-        animateSlide8Swelling(slide, tl, 0.60, false);
         if (ht9) {
           triggerShimmer(tl, ht9, 0.86);
           if (AMBIENT_FX.slide8Emerald) tl.call(() => ht9.classList.add("is-pulsing"), null, 0.98);
@@ -1337,8 +1332,6 @@
         );
       }
       if (stepNum === 1) {
-        animateSlide8Swelling(slide, tl, 0.22, false);
-      } else if (stepNum === 2) {
         const dbttCard = slide.querySelector(".s08-dbtt-card");
         if (dbttCard) {
           tl.call(() => {
@@ -1347,7 +1340,7 @@
             dbttCard.classList.add("is-dbtt-pulsing");
           }, null, 0.24);
         }
-      } else if (stepNum === 4) {
+      } else if (stepNum === 3) {
         const ht9 = slide.querySelector(".compare-cap-card--ht9");
         if (ht9) {
           triggerShimmer(tl, ht9, 0.28);
@@ -1458,12 +1451,8 @@
       const slideId = slide.dataset.slideId || "";
       if (slideId === "cladding") {
         if (stepNum === 1) {
-          const clipRect = slide.querySelector("#s08-plotRevealClip rect");
-          if (clipRect) clipRect.setAttribute("width", "0");
-          slide.querySelectorAll(".s08-callout").forEach((c) => (c.style.opacity = "0"));
-        } else if (stepNum === 2) {
           slide.querySelector(".s08-dbtt-card")?.classList.remove("is-dbtt-pulsing");
-        } else if (stepNum === 4) {
+        } else if (stepNum === 3) {
           slide.querySelector(".compare-cap-card--ht9")?.classList.remove("is-pulsing");
         }
       }
@@ -1852,7 +1841,7 @@
   // Slide 3 Bidirectional (Spec Sheet Rows <-> Pin SVG Layers)
   const s03SlideEl = document.querySelector('.slide[data-slide-id="pin-arch"]');
   const s03Layers = document.querySelectorAll(".s03-inline-svg .s03-layer");
-  const s03Rows = document.querySelectorAll(".spec-sheet tbody tr[data-pin-target]");
+  const s03Rows = document.querySelectorAll('.slide[data-slide-id="pin-arch"] [data-pin-target]');
   let pinnedS03Row = null;
 
   function applyS03RowHighlight(row) {
@@ -1909,7 +1898,7 @@
   });
 
   s03SlideEl?.addEventListener("click", (e) => {
-    if (pinnedS03Row && !e.target.closest(".spec-sheet")) {
+    if (pinnedS03Row && !e.target.closest("[data-pin-target]")) {
       pinnedS03Row = null;
       applyS03RowHighlight(null);
     }

@@ -3,11 +3,11 @@ Build self-contained, offline-ready single-file HTML bundles for any U-10Zr SFR 
 
 Variants (defined in tools/deck-build/deck_variants.py):
   - full        : src/web-deck-full/U10Zr_Metallic_Fuel_SFR_full.html
-                  -> dist/U10Zr_Metallic_Fuel_SFR_Full_standalone.html + docs/index.html
+                  -> dist/U10Zr_Metallic_Fuel_SFR_Full_standalone.html + docs/full/index.html
   - streamlined : src/web-deck-streamlined/U10Zr_Metallic_Fuel_SFR_streamlined.html
                   -> dist/U10Zr_Metallic_Fuel_SFR_Streamlined_standalone.html + docs/streamlined/index.html
   - original    : src/web-deck-original/U10Zr_Metallic_Fuel_SFR.html (frozen baseline)
-                  -> dist/U10Zr_Metallic_Fuel_SFR_Original_standalone.html + docs/original/index.html
+                  -> dist/U10Zr_Metallic_Fuel_SFR_Original_standalone.html + docs/index.html
   - active      : builds both editable variants (full + streamlined), leaving original untouched
   - all         : builds all three variants
 
@@ -30,7 +30,7 @@ from collections import Counter
 from pathlib import Path
 
 from deck_variants import (
-    PRIMARY_WEB_VARIANT,
+    DEFAULT_EDITABLE_VARIANT,
     REPO_ROOT,
     DeckVariant,
     get_variant,
@@ -61,7 +61,7 @@ PDF_MAX_EDGE_LOGO = 280
 PDF_JPEG_QUALITY = 84
 
 
-def get_active_slide_count(variant: DeckVariant | str = PRIMARY_WEB_VARIANT) -> int:
+def get_active_slide_count(variant: DeckVariant | str = DEFAULT_EDITABLE_VARIANT) -> int:
     """Return active slide count based on the generic DISABLED_SLIDES list in deck.js."""
     v = variant if isinstance(variant, DeckVariant) else get_variant(variant)
     html = v.html_path.read_text(encoding="utf-8-sig")
@@ -322,7 +322,7 @@ def _assemble_bundled_html(
 
 def build_pdf_html(
     out_path: Path,
-    variant: DeckVariant | str = PRIMARY_WEB_VARIANT,
+    variant: DeckVariant | str = DEFAULT_EDITABLE_VARIANT,
     web_url: str | None = None,
 ) -> Path:
     """Build a temporary smooth-scrolling PDF-optimized HTML bundle for the requested variant."""
@@ -334,7 +334,7 @@ def build_pdf_html(
 
 
 def build_standalone(
-    variant: DeckVariant | str = PRIMARY_WEB_VARIANT,
+    variant: DeckVariant | str = DEFAULT_EDITABLE_VARIANT,
     web_url: str | None = None,
     optimize: bool = True,
 ) -> tuple[Path, Path | None]:
@@ -366,9 +366,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Build standalone offline/web HTML bundle(s).")
     parser.add_argument(
         "--variant",
-        default=PRIMARY_WEB_VARIANT,
+        default=DEFAULT_EDITABLE_VARIANT,
         choices=["original", "full", "streamlined", "active", "all"],
-        help=f"Deck variant to build (default: {PRIMARY_WEB_VARIANT}; 'active' = full + streamlined).",
+        help=f"Deck variant to build (default: {DEFAULT_EDITABLE_VARIANT}; 'active' = full + streamlined).",
     )
     parser.add_argument("--url", help="Public HTTPS URL override for the PDF cover link", default=None)
     parser.add_argument(

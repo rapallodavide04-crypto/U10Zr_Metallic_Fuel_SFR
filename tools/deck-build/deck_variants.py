@@ -1,10 +1,10 @@
 """
 Canonical registry of the three U-10Zr SFR presentation deck variants:
-  - original    : Frozen baseline presented originally (src/web-deck-original/, READ-ONLY)
-  - full        : Full Technical / Approfondita (src/web-deck-full/, primary web & upload target)
-  - streamlined : Streamlined / Snella (src/web-deck-streamlined/, lighter presentation target)
+  - original    : Frozen baseline presented originally (src/web-deck-original/, READ-ONLY; root URL & single launcher)
+  - full        : Full Technical / Approfondita (src/web-deck-full/, .../full/ & dual launcher)
+  - streamlined : Streamlined / Snella (src/web-deck-streamlined/, .../streamlined/ & dual launcher)
 
-To switch which variant is deployed to docs/index.html and the root QR launcher PDF
+To switch which variant is deployed to docs/index.html and the root single-QR launcher PDF
 (U10Zr_SFR_Web_Launcher.pdf), change PRIMARY_WEB_VARIANT below.
 """
 
@@ -16,8 +16,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PUBLIC_BASE_URL = "https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/"
 
-# Active variant published to docs/index.html and root U10Zr_SFR_Web_Launcher.pdf
-PRIMARY_WEB_VARIANT = "full"
+# Variant published to docs/index.html and root single-QR launcher U10Zr_SFR_Web_Launcher.pdf
+PRIMARY_WEB_VARIANT = "original"
+# Default editable variant for build_standalone.py / export_pdf.py when --variant is omitted
+DEFAULT_EDITABLE_VARIANT = "full"
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,7 @@ class DeckVariant:
 
 
 def _make_variants() -> dict[str, DeckVariant]:
+    original_is_primary = PRIMARY_WEB_VARIANT == "original"
     full_is_primary = PRIMARY_WEB_VARIANT == "full"
     streamlined_is_primary = PRIMARY_WEB_VARIANT == "streamlined"
 
@@ -51,9 +54,21 @@ def _make_variants() -> dict[str, DeckVariant]:
             html_name="U10Zr_Metallic_Fuel_SFR.html",
             standalone_out=REPO_ROOT / "dist" / "U10Zr_Metallic_Fuel_SFR_Original_standalone.html",
             pdf_out=REPO_ROOT / "dist" / "U10Zr_SFR_Rapallo_Original.pdf",
-            docs_out=REPO_ROOT / "docs" / "original" / "index.html",
-            launcher_out=REPO_ROOT / "dist" / "U10Zr_SFR_Web_Launcher_Original.pdf",
-            public_url=f"{DEFAULT_PUBLIC_BASE_URL}original/",
+            docs_out=(
+                REPO_ROOT / "docs" / "index.html"
+                if original_is_primary
+                else REPO_ROOT / "docs" / "original" / "index.html"
+            ),
+            launcher_out=(
+                REPO_ROOT / "U10Zr_SFR_Web_Launcher.pdf"
+                if original_is_primary
+                else REPO_ROOT / "dist" / "U10Zr_SFR_Web_Launcher_Original.pdf"
+            ),
+            public_url=(
+                DEFAULT_PUBLIC_BASE_URL
+                if original_is_primary
+                else f"{DEFAULT_PUBLIC_BASE_URL}original/"
+            ),
         ),
         "full": DeckVariant(
             name="full",
@@ -105,7 +120,7 @@ def _make_variants() -> dict[str, DeckVariant]:
 VARIANTS: dict[str, DeckVariant] = _make_variants()
 
 
-def get_variant(name: str = PRIMARY_WEB_VARIANT) -> DeckVariant:
+def get_variant(name: str = DEFAULT_EDITABLE_VARIANT) -> DeckVariant:
     key = name.strip().lower()
     if key not in VARIANTS:
         valid = ", ".join(VARIANTS.keys())
@@ -113,7 +128,7 @@ def get_variant(name: str = PRIMARY_WEB_VARIANT) -> DeckVariant:
     return VARIANTS[key]
 
 
-def resolve_variants(selector: str = PRIMARY_WEB_VARIANT) -> list[DeckVariant]:
+def resolve_variants(selector: str = DEFAULT_EDITABLE_VARIANT) -> list[DeckVariant]:
     key = selector.strip().lower()
     if key == "active":
         return [VARIANTS["full"], VARIANTS["streamlined"]]
