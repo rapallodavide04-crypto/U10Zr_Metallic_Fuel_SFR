@@ -33,6 +33,7 @@ import segno
 from build_standalone import get_active_slide_count
 from deck_variants import (
     DEFAULT_PUBLIC_BASE_URL,
+    DUAL_LAUNCHER_OUT,
     PRIMARY_WEB_VARIANT,
     REPO_ROOT,
     DeckVariant,
@@ -232,7 +233,8 @@ def _render_launcher_html(variant: DeckVariant, url: str) -> str:
     slide_count = get_active_slide_count(variant)
     fonts_css = _build_static_fonts_css(deck_dir)
     polito_logo_uri = _optimize_polito_logo_uri(
-        REPO_ROOT / "assets" / "branding" / "polito_logo_2021_white.png"
+        REPO_ROOT / "assets" / "branding" / "polito_logo_2021_white.png",
+        target_width=540,
     )
     aurora_uri = _build_composited_backdrop_uri(
         REPO_ROOT / "assets" / "branding" / "oklo-aurora.jpg"
@@ -709,16 +711,6 @@ def _render_launcher_html(variant: DeckVariant, url: str) -> str:
         </div>
       </div>
 
-      <div class="controls-grid">
-        <div class="ctrl-box">
-          <div class="ctrl-box__title">PC / Keyboard</div>
-          <div class="ctrl-box__keys"><strong>&larr; &rarr; / Space</strong> Slides &nbsp;&bull;&nbsp; <strong>F</strong> Fullscreen &nbsp;&bull;&nbsp; <strong>G</strong> Grid</div>
-        </div>
-        <div class="ctrl-box">
-          <div class="ctrl-box__title">Tablet / Smartphone</div>
-          <div class="ctrl-box__keys"><strong>Swipe &larr; &rarr;</strong> Slides &nbsp;&bull;&nbsp; <strong>Edge Tap</strong> &nbsp;&bull;&nbsp; <strong>Tap Footer</strong></div>
-        </div>
-      </div>
     </section>
 
     <footer class="footer">
@@ -727,8 +719,7 @@ def _render_launcher_html(variant: DeckVariant, url: str) -> str:
         Politecnico di Torino
       </div>
       <div class="footer-right">
-        <strong>Role-Play: Fuel Materials R&amp;D Engineer</strong><br />
-        Oklo Inc. (Simulated Case Study)
+        <strong>Advanced Materials Case Study</strong>
       </div>
     </footer>
   </div>
@@ -797,23 +788,22 @@ def _format_display_url(url: str) -> str:
 
 
 def _format_inline_url(url: str) -> str:
-    return url.replace("https://", "").rstrip("/")
+    return url.strip()
 
 
-def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckVariant) -> str:
-    full_slides = get_active_slide_count(full_variant)
-    compact_slides = get_active_slide_count(compact_variant)
-    fonts_css = _build_static_fonts_css(full_variant.deck_dir)
+def _render_dual_launcher_html(extended_variant: DeckVariant, revised_variant: DeckVariant) -> str:
+    fonts_css = _build_static_fonts_css(extended_variant.deck_dir)
     polito_logo_uri = _optimize_polito_logo_uri(
-        REPO_ROOT / "assets" / "branding" / "polito_logo_2021_white.png"
+        REPO_ROOT / "assets" / "branding" / "polito_logo_2021_white.png",
+        target_width=540,
     )
     aurora_uri = _build_composited_backdrop_uri(
         REPO_ROOT / "assets" / "branding" / "oklo-aurora.jpg"
     )
-    full_qr_svg = _build_qr_svg(full_variant.public_url)
-    compact_qr_svg = _build_qr_svg(compact_variant.public_url)
-    full_display_url = _format_inline_url(full_variant.public_url)
-    compact_display_url = _format_inline_url(compact_variant.public_url)
+    extended_qr_svg = _build_qr_svg(extended_variant.public_url)
+    revised_qr_svg = _build_qr_svg(revised_variant.public_url)
+    extended_display_url = _format_inline_url(extended_variant.public_url)
+    revised_display_url = _format_inline_url(revised_variant.public_url)
     arrow_svg = (
         '<svg width="13" height="13" viewBox="0 0 14 14" fill="none" '
         'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
@@ -825,7 +815,7 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>U-10Zr Metallic Fuel for Sodium Fast Reactors — Dual-Edition Web Launcher</title>
+  <title>Davide Rapallo — U-10Zr Metallic Fuel for SFRs — Interactive Web</title>
   <style>
 {fonts_css}
 
@@ -857,7 +847,7 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       justify-content: space-between;
       width: 210mm;
       height: 297mm;
-      padding: 12.5mm 15mm 11.5mm 15mm;
+      padding: 13mm 16mm 12mm 16mm;
       color: #FFFFFF;
       background: #0B2545;
       overflow: hidden;
@@ -877,13 +867,14 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       object-fit: fill;
     }}
 
+    /* Subtle architectural hex lattice watermark — low contrast so text stays 100% legible */
     .hex-watermark {{
       position: absolute;
       left: 50%;
-      top: 16mm;
+      top: 40mm;
       transform: translateX(-50%);
-      width: 118mm;
-      height: 118mm;
+      width: 128mm;
+      height: 128mm;
       z-index: 1;
       pointer-events: none;
     }}
@@ -898,26 +889,32 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 4.5mm;
-      border-bottom: 1px solid #355172;
+      gap: 16px;
+      padding-bottom: 5mm;
+      border-bottom: 1px solid #2C4A6E;
     }}
 
-    .course-badge {{
-      display: inline-block;
-      padding: 5.5px 11px;
+    .course-label {{
+      display: flex;
+      align-items: center;
+      gap: 9px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 10.2px;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      color: #E2E8F0;
-      background: #203E63;
-      border: 1px solid #345072;
-      border-radius: 2px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+    }}
+
+    .course-label__dot {{
+      width: 16px;
+      height: 2.5px;
+      background: #E05A00;
+      flex: 0 0 auto;
     }}
 
     .polito-logo {{
-      height: 40px;
+      height: 54px;
       width: auto;
       display: block;
     }}
@@ -930,27 +927,43 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       padding: 2mm 0 1mm 0;
     }}
 
-    .hero-eyebrow {{
-      display: inline-block;
-      margin-bottom: 11px;
-      padding: 4.5px 13px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
+    .hero-author {{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #294669;
+      width: 78%;
+    }}
+
+    .hero-author__name {{
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-size: 27px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #FDBA74;
-      background: #37343E;
-      border: 1px solid #715646;
-      border-radius: 2px;
+      line-height: 1.12;
+      color: #FFFFFF;
+      letter-spacing: 0.015em;
+      word-spacing: 0.05em;
+      font-kerning: none;
+      font-feature-settings: "kern" 0, "liga" 0;
+    }}
+
+    .hero-author__meta {{
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #FCD34D;
     }}
 
     .hero-title {{
-      margin: 0;
+      margin: 0 0 11px 0;
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: 40px;
+      font-size: 39px;
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.12;
       color: #FFFFFF;
       letter-spacing: -0.01em;
       word-spacing: 0.06em;
@@ -958,19 +971,12 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       font-feature-settings: "kern" 0, "liga" 0;
     }}
 
-    .accent-rule {{
-      width: 84px;
-      height: 3.5px;
-      background: #E05A00;
-      margin: 14px auto 12px auto;
-    }}
-
     .hero-subtitle {{
-      margin: 0 0 16px 0;
+      margin: 0 0 18px 0;
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.3;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.35;
       color: #CBD5E1;
       letter-spacing: 0.005em;
       word-spacing: 0.04em;
@@ -989,14 +995,14 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 29px;
+      height: 28px;
       padding: 0 8px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 10.6px;
+      font-size: 10.4px;
       font-weight: 600;
-      color: #E2E8F0;
-      background: #0C2748;
-      border: 1px solid #364E6E;
+      color: #CBD5E1;
+      background: #0E2B4E;
+      border: 1px solid #2A476A;
       border-radius: 2px;
       white-space: nowrap;
     }}
@@ -1004,7 +1010,28 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
     .launch-section {{
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 14px;
+    }}
+
+    .section-kicker {{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #93C5FD;
+    }}
+
+    .section-kicker::before,
+    .section-kicker::after {{
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: #274467;
     }}
 
     .dual-card {{
@@ -1012,15 +1039,15 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       background: #FFFFFF;
       color: #0B2545;
       border-radius: 2px;
-      border-top: 4px solid #E05A00;
-      padding: 18px 22px;
+      border-top: 4.5px solid #E05A00;
+      padding: 24px 26px;
       display: grid;
-      grid-template-columns: 182px 1fr;
+      grid-template-columns: 204px 1fr;
       gap: 0;
       align-items: center;
     }}
 
-    .dual-card--compact {{
+    .dual-card--revised {{
       border-top-color: #15803D;
     }}
 
@@ -1029,20 +1056,21 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding-right: 20px;
+      padding-right: 22px;
       border-right: 1px solid #E2E8F0;
     }}
 
     .qr-frame {{
-      width: 144px;
-      height: 144px;
-      padding: 6px;
+      width: 168px;
+      height: 168px;
+      padding: 7px;
       background: #FFFFFF;
       border: 1px solid #CBD5E1;
       border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
+      text-decoration: none;
     }}
 
     .qr-svg {{
@@ -1052,9 +1080,9 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
     }}
 
     .qr-label {{
-      margin-top: 7px;
+      margin-top: 9px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.10em;
       color: #475569;
@@ -1068,56 +1096,15 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       align-items: flex-start;
       justify-content: center;
       text-align: left;
-      padding-left: 22px;
-      gap: 9px;
+      padding-left: 24px;
+      gap: 15px;
       min-width: 0;
-    }}
-
-    .cta-header-row {{
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }}
-
-    .cta-eyebrow {{
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      color: #C2410C;
-      text-transform: uppercase;
-    }}
-
-    .dual-card--compact .cta-eyebrow {{
-      color: #15803D;
-    }}
-
-    .slide-pill {{
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
-      border-radius: 2px;
-      color: #9A3412;
-      background: #FFEDD5;
-      border: 1px solid #FDBA74;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }}
-
-    .dual-card--compact .slide-pill {{
-      color: #166534;
-      background: #DCFCE7;
-      border-color: #86EFAC;
     }}
 
     .cta-heading {{
       margin: 0;
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: 21px;
+      font-size: 26px;
       font-weight: 700;
       line-height: 1.18;
       color: #0B2545;
@@ -1125,17 +1112,9 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       font-feature-settings: "kern" 0, "liga" 0;
     }}
 
-    .cta-desc {{
-      margin: 0;
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.38;
-      color: #475569;
-    }}
-
     .cta-btn {{
       width: 100%;
-      height: 40px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1144,25 +1123,25 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       color: #FFFFFF;
       text-decoration: none;
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.04em;
       border-radius: 2px;
     }}
 
-    .dual-card--compact .cta-btn {{
+    .dual-card--revised .cta-btn {{
       background: #15803D;
     }}
 
     .cta-url {{
       display: block;
       width: 100%;
-      padding: 7px 10px;
+      padding: 8.5px 6px;
       background: #F1F5F9;
       border: 1px solid #CBD5E1;
       border-radius: 2px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 9.6px;
+      font-size: 8.2px;
       font-weight: 600;
       line-height: 1.35;
       color: #0B2545;
@@ -1170,7 +1149,6 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
-      text-overflow: ellipsis;
     }}
 
     .controls-grid {{
@@ -1217,7 +1195,7 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
     .footer {{
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: flex-start;
       gap: 16px;
       padding-top: 4.5mm;
       border-top: 1px solid #303E52;
@@ -1253,9 +1231,9 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
     </div>
 
     <svg class="hex-watermark" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="200" cy="196" r="176" fill="none" stroke="#14345C" stroke-width="1" />
-      <circle cx="200" cy="196" r="162" fill="none" stroke="#1B3A60" stroke-width="1.5" />
-      <g transform="translate(200, 196) scale(0.80) translate(-200, -172)" fill="none" stroke="#204066" stroke-width="1.6">
+      <circle cx="200" cy="196" r="176" fill="none" stroke="#112E52" stroke-width="1" />
+      <circle cx="200" cy="196" r="162" fill="none" stroke="#143359" stroke-width="1.2" />
+      <g transform="translate(200, 196) scale(0.80) translate(-200, -172)" fill="none" stroke="#15355C" stroke-width="1.4">
         <polygon points="326,52 368,76 368,124 326,148 284,124 284,76" />
         <polygon points="326,196 368,220 368,268 326,292 284,268 284,220" />
         <polygon points="200,268 242,292 242,340 200,364 158,340 158,292" />
@@ -1268,33 +1246,21 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
         <polygon points="158,196 200,220 200,268 158,292 116,268 116,220" />
         <polygon points="116,124 158,148 158,196 116,220 74,196 74,148" />
         <polygon points="158,52 200,76 200,124 158,148 116,124 116,76" />
-        <polygon points="200,124 242,148 242,196 200,220 158,196 158,148" fill="#152E4C" stroke="#45463E" stroke-width="2.8" />
-        <circle cx="200" cy="172" r="13.5" stroke="#464E44" stroke-width="2.2" fill="#0B2546" />
-        <circle cx="200" cy="172" r="8.2" fill="#3D353C" stroke="#47575C" stroke-width="1" />
-        <circle cx="242" cy="100" r="5" stroke="#1B3B61" />
-        <circle cx="284" cy="172" r="5" stroke="#1B3B61" />
-        <circle cx="242" cy="244" r="5" stroke="#1B3B61" />
-        <circle cx="158" cy="244" r="5" stroke="#1B3B61" />
-        <circle cx="116" cy="172" r="5" stroke="#1B3B61" />
-        <circle cx="158" cy="100" r="5" stroke="#1B3B61" />
-        <circle cx="200" cy="144" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
-        <circle cx="224" cy="158" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
-        <circle cx="224" cy="186" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
-        <circle cx="200" cy="200" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
-        <circle cx="176" cy="186" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
-        <circle cx="176" cy="158" r="6.5" fill="#0B2546" stroke="#3E4845" stroke-width="1.3" />
+        <polygon points="200,124 242,148 242,196 200,220 158,196 158,148" stroke="#1A3E68" stroke-width="1.8" />
       </g>
     </svg>
 
     <header class="topbar">
-      <div class="course-badge">Advanced Materials for Nuclear Applications (A.Y. 2026/27)</div>
+      <div class="course-label"><span class="course-label__dot"></span>Advanced Materials for Nuclear Applications (A.Y. 2026/27)</div>
       <img class="polito-logo" src="{polito_logo_uri}" alt="Politecnico di Torino" />
     </header>
 
     <main class="hero">
-      <div class="hero-eyebrow">Interactive Web Presentations &bull; Full &amp; Compact Editions</div>
+      <div class="hero-author">
+        <div class="hero-author__name">Davide Rapallo</div>
+        <div class="hero-author__meta">Matricola s324486 &bull; Politecnico di Torino</div>
+      </div>
       <h1 class="hero-title">U-10Zr Metallic Fuel for<br />Sodium Fast Reactors</h1>
-      <div class="accent-rule"></div>
       <p class="hero-subtitle">Materials Selection, Degradation Mechanisms &amp; Cladding Trade-Off</p>
       <div class="tag-grid">
         <span class="tag">Oklo Aurora SFR</span>
@@ -1305,50 +1271,31 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
     </main>
 
     <section class="launch-section">
-      <div class="dual-card dual-card--full">
+      <div class="section-kicker">Interactive Web</div>
+      <div class="dual-card dual-card--extended">
         <div class="qr-col">
-          <div class="qr-frame">{full_qr_svg}</div>
-          <div class="qr-label">Scan QR &bull; Full</div>
+          <a class="qr-frame" href="{extended_variant.public_url}" aria-label="Open Extended Version">{extended_qr_svg}</a>
+          <div class="qr-label">Scan QR &bull; Extended</div>
         </div>
         <div class="cta-col">
-          <div class="cta-header-row">
-            <span class="cta-eyebrow">Edition 01 &bull; Extended Reference</span>
-            <span class="slide-pill">{full_slides} Slides</span>
-          </div>
-          <h2 class="cta-heading">Full Technical Version</h2>
-          <p class="cta-desc">Complete engineering analysis, PIE figures, trade-off tables &amp; references</p>
-          <a class="cta-btn" href="{full_variant.public_url}">LAUNCH FULL TECHNICAL DECK {arrow_svg}</a>
-          <a class="cta-url" href="{full_variant.public_url}">{full_display_url}</a>
+          <h2 class="cta-heading">Extended Version</h2>
+          <a class="cta-btn" href="{extended_variant.public_url}">OPEN EXTENDED VERSION {arrow_svg}</a>
+          <a class="cta-url" href="{extended_variant.public_url}">{extended_display_url}</a>
         </div>
       </div>
 
-      <div class="dual-card dual-card--compact">
+      <div class="dual-card dual-card--revised">
         <div class="qr-col">
-          <div class="qr-frame">{compact_qr_svg}</div>
-          <div class="qr-label">Scan QR &bull; Compact</div>
+          <a class="qr-frame" href="{revised_variant.public_url}" aria-label="Open Revised Presentation">{revised_qr_svg}</a>
+          <div class="qr-label">Scan QR &bull; Revised</div>
         </div>
         <div class="cta-col">
-          <div class="cta-header-row">
-            <span class="cta-eyebrow">Edition 02 &bull; Streamlined Delivery</span>
-            <span class="slide-pill">{compact_slides} Slides</span>
-          </div>
-          <h2 class="cta-heading">Compact Presentation Version</h2>
-          <p class="cta-desc">Distilled high-impact narrative tailored for live speaking &amp; quick review</p>
-          <a class="cta-btn" href="{compact_variant.public_url}">LAUNCH COMPACT DECK {arrow_svg}</a>
-          <a class="cta-url" href="{compact_variant.public_url}">{compact_display_url}</a>
+          <h2 class="cta-heading">Revised Presentation</h2>
+          <a class="cta-btn" href="{revised_variant.public_url}">OPEN REVISED PRESENTATION {arrow_svg}</a>
+          <a class="cta-url" href="{revised_variant.public_url}">{revised_display_url}</a>
         </div>
       </div>
 
-      <div class="controls-grid">
-        <div class="ctrl-box">
-          <div class="ctrl-box__title">PC / Keyboard</div>
-          <div class="ctrl-box__keys"><strong>&larr; &rarr; / Space</strong> Slides &nbsp;&bull;&nbsp; <strong>F</strong> Fullscreen &nbsp;&bull;&nbsp; <strong>G</strong> Grid</div>
-        </div>
-        <div class="ctrl-box">
-          <div class="ctrl-box__title">Tablet / Smartphone</div>
-          <div class="ctrl-box__keys"><strong>Swipe &larr; &rarr;</strong> Slides &nbsp;&bull;&nbsp; <strong>Edge Tap</strong> &nbsp;&bull;&nbsp; <strong>Tap Footer</strong></div>
-        </div>
-      </div>
     </section>
 
     <footer class="footer">
@@ -1357,8 +1304,7 @@ def _render_dual_launcher_html(full_variant: DeckVariant, compact_variant: DeckV
         Politecnico di Torino
       </div>
       <div class="footer-right">
-        <strong>Role-Play: Fuel Materials R&amp;D Engineer</strong><br />
-        Oklo Inc. (Simulated Case Study)
+        <strong>Advanced Materials Case Study</strong>
       </div>
     </footer>
   </div>
@@ -1417,16 +1363,16 @@ def export_launcher_pdf(
 
 
 def export_dual_launcher_pdf(out_pdf: Path | None = None) -> Path:
-    full_v = get_variant("full")
-    compact_v = get_variant("streamlined")
-    target_pdf = out_pdf or (REPO_ROOT / "U10Zr_SFR_Web_Launcher_Dual.pdf")
+    extended_v = get_variant("extended")
+    revised_v = get_variant("revised")
+    target_pdf = out_pdf or DUAL_LAUNCHER_OUT
     target_pdf.parent.mkdir(parents=True, exist_ok=True)
 
-    html_content = _render_dual_launcher_html(full_v, compact_v)
+    html_content = _render_dual_launcher_html(extended_v, revised_v)
     engine = _render_html_to_pdf(html_content, target_pdf)
 
     size_kb = target_pdf.stat().st_size / 1024
-    print(f"[dual] Exported dual-edition QR launcher PDF via {engine}: {target_pdf} ({size_kb:.1f} KB)")
+    print(f"[dual] Exported Interactive Web Access QR PDF via {engine}: {target_pdf} ({size_kb:.1f} KB)")
     return target_pdf
 
 
@@ -1434,14 +1380,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Export clickable Cover & QR Launcher PDF(s).")
     parser.add_argument(
         "--mode",
-        default="both",
+        default="dual",
         choices=["single", "dual", "both"],
-        help="Launcher mode: 'single' (primary deck), 'dual' (Full + Compact stacked), or 'both' (default).",
+        help="Launcher mode: 'dual' (Interactive Web Access in Rapallo_Davide_U10Zr_SFR/, default), 'single' (Original), or 'both'.",
     )
     parser.add_argument(
         "--variant",
         default=PRIMARY_WEB_VARIANT,
-        choices=["original", "full", "streamlined"],
+        choices=["original", "extended", "revised", "full", "streamlined"],
         help=f"Deck variant for single-mode launcher (default: {PRIMARY_WEB_VARIANT}).",
     )
     parser.add_argument("--url", default=None, help="Optional public presentation URL override (single mode).")

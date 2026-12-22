@@ -609,13 +609,9 @@ html.is-fullscreen body,
 }
 
 .cover-backdrop img {
-  position: relative;
-  left: -6%;
-  width: 112%;
-  max-width: none;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
   opacity: 0.14;
   filter: saturate(0.75) contrast(1.06);
 }
@@ -728,16 +724,19 @@ html.is-fullscreen body,
 
 .pdf-web-link {
   display: none;
-  margin-top: 14px;
-  padding: 5px 12px;
-  border: 1px solid rgba(251, 191, 36, 0.55);
-  background: rgba(224, 90, 0, 0.16);
-  color: #FDE68A;
+  margin-top: 18px;
+  padding: 9.5px 20px;
+  border: 1.5px solid #FBBF24;
+  border-left: 4px solid #F59E0B;
+  background: rgba(224, 90, 0, 0.36);
+  color: #FFFFFF;
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
   text-decoration: none;
   border-radius: var(--radius-sharp);
+  box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.35);
 }
 
 .cover-tag {
@@ -1112,7 +1111,7 @@ html.is-fullscreen body,
   border: 1px solid var(--border-light);
   border-top: 3px solid var(--accent-blue);
   border-radius: var(--radius-sharp);
-  padding: 10px 13px;
+  padding: 8px 12px;
   box-shadow: var(--plate-shadow);
 }
 
@@ -1146,11 +1145,13 @@ html.is-fullscreen body,
   margin: 0;
   padding: 0;
   list-style: none;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
-  font-size: 12.6px;
-  line-height: 1.32;
+  font-size: 12.4px;
+  line-height: 1.3;
   color: var(--text-slate);
 }
 
@@ -1784,15 +1785,17 @@ html.is-fullscreen body,
 .compare-cap-card {
   display: flex;
   align-items: center;
+  justify-content: center;
   background: #FEF2F2;
   border: 1px solid #FECACA;
   border-left: 4px solid #DC2626;
-  padding: 9px 12px;
+  padding: 9px 10px;
   font-family: var(--font-mono);
-  font-size: 11.4px;
+  font-size: 11px;
   line-height: 1.25;
   font-weight: 700;
   color: #B91C1C;
+  white-space: nowrap;
   box-shadow: var(--plate-shadow);
 }
 
@@ -1908,16 +1911,20 @@ html.is-fullscreen body,
 }
 
 .aurora-col > .figure-card {
-  flex: 0 0 auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   background: #0B2545;
   border-color: rgba(148, 163, 184, 0.32);
 }
 
 .aurora-col .figure-card__stage--cover16x9 {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 0;
   gap: 0;
-  display: block;
+  display: flex;
   background: #0B2545;
 }
 
@@ -1934,8 +1941,9 @@ html.is-fullscreen body,
 
 .aurora-media-16x9 {
   width: 100%;
+  height: 100%;
   margin: 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto;
   overflow: hidden;
   background: #0B2545;
 }
@@ -1963,21 +1971,22 @@ html.is-fullscreen body,
   max-width: none;
   max-height: none;
   object-fit: cover;
+  object-position: center 45%;
   display: block;
 }
 
 .aurora-mini-card {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
   border: 1px solid var(--border-light);
   border-left: 4px solid #475569;
-  padding: 12px 14px;
-  font-size: 13px;
-  line-height: 1.42;
+  padding: 10px 13px;
+  font-size: 12.8px;
+  line-height: 1.38;
   color: var(--text-slate);
   box-shadow: var(--plate-shadow);
 }
@@ -2025,14 +2034,14 @@ html.is-fullscreen body,
 }
 
 .fig-mini-stack-2 .fig-mini-box {
-  padding: 11px 14px;
-  font-size: 13px;
-  line-height: 1.42;
+  padding: 12px 15px;
+  font-size: 13.4px;
+  line-height: 1.44;
 }
 
 .fig-mini-stack-2 .fig-mini-box strong {
-  font-size: 12.5px;
-  margin-bottom: 3px;
+  font-size: 13.4px;
+  margin-bottom: 4px;
 }
 
 .fig-mini-grid-2x2 {
@@ -2169,17 +2178,46 @@ html.is-fullscreen body,
 }
 
 /* Slides 6 & 7: Auto-Unfolding Legend Drawer inside Figure Card */
-.slide[data-slide-id="in-pile"] .fig-stack-body,
+.slide[data-slide-id="in-pile"] .fig-stack-body {
+  justify-content: space-between;
+  padding-top: 2px;
+  gap: 0;
+}
+
 .slide[data-slide-id="fcci"] .fig-stack-body {
   justify-content: flex-start;
   padding-top: 4px;
   gap: 0;
 }
 
+.slide[data-slide-id="in-pile"] .fig-top-img--s06 {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.slide[data-slide-id="in-pile"] .fig-top-img--s06 img {
+  max-height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.slide[data-slide-id="in-pile"] .figure-card.is-drawer-compact .fig-top-img--s06 {
+  flex: 0 0 auto;
+}
+
 .slide[data-slide-id="in-pile"] .fig-legend-list {
-  justify-content: flex-start;
-  margin-top: 12px;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  flex: 0 0 auto;
+  margin-top: 10px;
   gap: 7px;
+}
+
+.slide[data-slide-id="in-pile"] .fig-legend-row {
+  display: block;
+  align-content: center;
+  padding: 5px 10px;
 }
 
 .slide[data-slide-id="fcci"] .fig-mini-grid-2x2 {
@@ -2481,7 +2519,7 @@ html.is-fullscreen body,
   padding: 5px 10px;
 }
 
-/* Slide 10: Micro-Diagram SVG Box inside Levers (uniform height across all 4 cards) */
+/* Slide 10: Micro-Diagram SVG Box inside Levers (fills remaining card height cleanly) */
 .lever-svg-box {
   margin-top: 0;
   padding: 4px 6px;
@@ -2491,15 +2529,15 @@ html.is-fullscreen body,
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 132px;
-  height: 132px;
-  min-height: 132px;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
 }
 
 .lever-svg-box svg {
   width: 100%;
   height: 100%;
-  max-height: 122px;
+  max-height: 100%;
   display: block;
 }
 
@@ -2533,10 +2571,11 @@ html.is-fullscreen body,
   background: var(--bg-plate);
   border: 1px solid var(--border-light);
   border-left: 4px solid var(--accent-blue);
-  padding: 12px 15px;
+  padding: 11px 14px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 8px;
   box-shadow: var(--plate-shadow);
 }
 
@@ -2549,7 +2588,7 @@ html.is-fullscreen body,
 .lever-num--amber { background: var(--sodium-alert); }
 .lever-num--green { background: var(--eng-green); }
 
-.lever-title { font-family: var(--font-display); margin: 0 0 4px; font-size: 16.5px; font-weight: 700; color: var(--polito-blue); }
+.lever-title { font-family: var(--font-display); margin: 8px 0 2px; font-size: 17.5px; font-weight: 700; color: var(--polito-blue); }
 .lever-text { margin: 0; font-size: 13.6px; line-height: 1.38; color: var(--text-slate); }
 
 /* Slide 12: Right-Column 3-Card Decision Stack (matches full left roadmap height) */
@@ -2565,23 +2604,23 @@ html.is-fullscreen body,
   background: var(--bg-plate);
   border: 1px solid var(--border-light);
   border-left: 4px solid var(--accent-blue);
-  padding: 11px 15px;
+  padding: 13px 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  font-size: 13.5px;
-  line-height: 1.38;
+  font-size: 14.3px;
+  line-height: 1.42;
   box-shadow: var(--plate-shadow);
 }
 
 .decision-box p { margin: 0; }
-.decision-box p + p { margin-top: 5px; }
+.decision-box p + p { margin-top: 8px; }
 .decision-box strong { color: var(--polito-blue); }
 .decision-box--green strong { color: #166534; }
 .decision-box--amber strong { color: #9A3412; }
 .decision-box--green { border-left-color: var(--eng-green); background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%); }
 .decision-box--amber { border-left-color: var(--sodium-alert); background: linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 100%); }
-.decision-box h4 { font-family: var(--font-display); margin: 0 0 5px; font-size: 14.6px; color: var(--polito-blue); font-kerning: none; word-spacing: 0.06em; }
+.decision-box h4 { font-family: var(--font-display); margin: 0 0 8px; font-size: 15.2px; color: var(--polito-blue); font-kerning: none; word-spacing: 0.06em; }
 .decision-box--green h4 { color: var(--eng-green); }
 .decision-box--amber h4 { color: var(--sodium-alert); }
 
@@ -2714,10 +2753,12 @@ html.is-fullscreen body,
 }
 
 .tradeoff-table tbody td {
-  padding: 18px 16px;
+  padding: 15px 16px;
   border: none;
   border-bottom: 1px solid rgba(15, 23, 42, 0.08);
   vertical-align: middle;
+  font-size: 14.8px;
+  line-height: 1.42;
 }
 
 .tradeoff-table tbody tr:last-child td {
@@ -2725,15 +2766,22 @@ html.is-fullscreen body,
 }
 
 .tradeoff-table tbody tr:nth-child(even) { background: var(--bg-surface); }
+.tradeoff-table tbody tr.row-bench { background: #FFFFFF; }
+.tradeoff-table tbody tr.row-reject { background: #F8FAFC; }
 .tradeoff-table tbody tr.row-baseline { background: #EFF6FF; }
 .tradeoff-table tbody tr.row-stage1 { background: #F0F9FF; }
 .tradeoff-table tbody tr.row-target { background: #F0FDF4; }
 
+.tradeoff-table tbody tr.row-reject td:first-child { box-shadow: inset 3.5px 0 0 #DC2626; }
+.tradeoff-table tbody tr.row-baseline td:first-child { box-shadow: inset 3.5px 0 0 #2563EB; }
+.tradeoff-table tbody tr.row-stage1 td:first-child { box-shadow: inset 3.5px 0 0 #0284C7; }
+.tradeoff-table tbody tr.row-target td:first-child { box-shadow: inset 3.5px 0 0 #15803D; }
+
 .tradeoff-table .concept-name {
   font-family: var(--font-display);
-  font-size: 14.5px;
+  font-size: 15.2px;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.3;
   color: var(--polito-blue);
   margin-bottom: 5px;
 }
@@ -3808,486 +3856,6 @@ body.laser-active {
   font-family: var(--font-mono);
   font-size: 10px;
   color: #94A3B8;
-}
-
-/* =========================================================
-   STREAMLINED EDITION — LIVE-PRESENTATION TYPOGRAPHY & LAYOUT
-   ========================================================= */
-
-/* Slide 2: Airier KPI bullets + taller Oklo Aurora rendering + compact bottom box */
-.slide[data-slide-id="mandate"] .mandate-tile {
-  padding: 12px 14px;
-}
-.slide[data-slide-id="mandate"] .mandate-tile__kpi {
-  margin-bottom: 6px;
-}
-.mandate-tile__bullets {
-  flex: 1 1 auto;
-  justify-content: center;
-  gap: 5px;
-  font-size: 13.4px;
-  line-height: 1.44;
-}
-.slide[data-slide-id="mandate"] .aurora-col > .figure-card {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-}
-.slide[data-slide-id="mandate"] .aurora-col .figure-card__stage--cover16x9 {
-  flex: 1 1 auto;
-  min-height: 0;
-  position: relative;
-  display: flex;
-}
-.slide[data-slide-id="mandate"] .aurora-media-16x9 {
-  aspect-ratio: auto;
-  width: 100%;
-  height: 100%;
-}
-.slide[data-slide-id="mandate"] .aurora-media-16x9 img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 45%;
-}
-.aurora-mini-card {
-  flex: 0 0 auto;
-  font-size: 13.4px;
-  line-height: 1.44;
-  padding: 15px 16px;
-  gap: 9px;
-}
-
-/* Slide 3: Widescreen 1120x420 vector schematic filling the card edge-to-edge */
-.s03-full-schematic {
-  width: 100%;
-  height: 100%;
-}
-.s03-full-schematic .figure-card__stage {
-  padding: 20px 16px 10px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  position: relative;
-}
-.s03-full-schematic .figure-card__badge {
-  position: absolute;
-  top: 10px;
-  left: 14px;
-  z-index: 2;
-}
-.s03-full-schematic .s03-inline-svg {
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0 auto;
-  display: block;
-}
-.bullet-list--streamlined-s03 {
-  gap: 14px;
-}
-.bullet-list--streamlined-s03 li {
-  font-size: 16.2px;
-  line-height: 1.48;
-  padding: 16px 18px;
-  cursor: pointer;
-}
-.bullet-list--streamlined-s03 li.is-cross-lit {
-  border-color: var(--accent-blue);
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25), var(--plate-shadow);
-  transform: translateY(-2px);
-}
-.bullet-list--streamlined-s03 li.callout-amber.is-cross-lit,
-.bullet-list--streamlined-s03 li.callout-alert.is-cross-lit {
-  border-color: var(--sodium-amber);
-  box-shadow: 0 0 0 2px rgba(224, 90, 0, 0.25), var(--plate-shadow);
-}
-.bullet-list--streamlined-s03 li.callout-green.is-cross-lit {
-  border-color: var(--eng-green);
-  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.25), var(--plate-shadow);
-}
-
-/* Slide 4: Clean high-legibility 3x3 step boxes + enlarged TIG weld figure */
-.s05-step {
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-  padding: 10px 9px;
-}
-.s05-step__code {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 2px 8px;
-  border-radius: 2px;
-  background: #EFF6FF;
-  color: #003B73;
-  border: 1px solid #BFDBFE;
-}
-.s05-stage--amber .s05-step__code {
-  background: #FEF3C7;
-  color: #B45309;
-  border-color: #FCD34D;
-}
-.s05-stage--green .s05-step__code {
-  background: #DCFCE7;
-  color: #166534;
-  border-color: #86EFAC;
-}
-.s05-step__title {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: normal;
-}
-.weld-crop-wrap img {
-  max-height: 300px;
-}
-.fig-mini-stack-2 .fig-mini-box {
-  padding: 14px 16px;
-  font-size: 14px;
-  line-height: 1.42;
-}
-.fig-mini-stack-2 .fig-mini-box strong {
-  font-size: 14px;
-  margin-bottom: 10px;
-}
-.weld-steps-grid-2x2 {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 8px 8px;
-  align-items: center;
-}
-.weld-step-chip {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  background: #FFFFFF;
-  border: 1px solid #FCD34D;
-  border-radius: 2px;
-  padding: 8px 12px 8px 16px;
-  font-size: 13.2px;
-  font-weight: 700;
-  color: #9A3412;
-  white-space: nowrap;
-}
-.weld-step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
-  background: #FEF3C7;
-  border: 1px solid #F59E0B;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: #B45309;
-  flex-shrink: 0;
-}
-.weld-step-arr {
-  font-size: 15px;
-  font-weight: 700;
-  color: #D97706;
-  text-align: center;
-}
-
-/* Slide 5: Structured, spacious "10 wt% Zr Optimum" card under consistent comparison bars */
-.s05-optimum-card {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #FFFFFF;
-  border: 1px solid var(--border-light);
-  border-top: 3px solid var(--accent-blue);
-  border-radius: var(--radius-sharp);
-  padding: 14px 16px;
-  box-shadow: var(--plate-shadow);
-  min-height: 0;
-}
-.s05-optimum-card__head {
-  font-family: var(--font-display);
-  font-size: 16.5px;
-  font-weight: 700;
-  color: var(--polito-blue);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--border-hair);
-}
-.s05-opt-rows {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.s05-opt-row {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  padding: 12px 15px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-left: 4px solid var(--accent-blue);
-  border-radius: 2px;
-}
-.s05-opt-row--amber {
-  background: #FFFBEB;
-  border-color: #FDE68A;
-  border-left-color: var(--sodium-amber);
-}
-.s05-opt-row--green {
-  background: #F0FDF4;
-  border-color: #BBF7D0;
-  border-left-color: var(--eng-green);
-  cursor: pointer;
-}
-.s05-opt-row__tag {
-  font-family: var(--font-display);
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--polito-blue);
-}
-.s05-opt-row--amber .s05-opt-row__tag { color: var(--sodium-alert); }
-.s05-opt-row--green .s05-opt-row__tag { color: var(--eng-green); }
-.s05-opt-row__desc {
-  font-size: 14.4px;
-  line-height: 1.38;
-  color: var(--text-slate);
-}
-
-/* Slide 6: Full-height aligned columns (top flush & bottom flush) + 3 well-proportioned boxes */
-.grid--40-60 {
-  grid-template-columns: 40fr 60fr;
-}
-.slide[data-slide-id="in-pile"] .split-grid {
-  align-items: stretch;
-  max-height: 458px;
-  align-self: center;
-}
-.slide[data-slide-id="in-pile"] .text-col {
-  height: 100%;
-  justify-content: stretch;
-}
-.slide[data-slide-id="in-pile"] .step-flow {
-  height: 100%;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-.step-item {
-  font-size: 15.2px;
-  line-height: 1.48;
-  padding: 18px 18px 18px 26px;
-}
-.slide[data-slide-id="in-pile"] .figure-card {
-  height: 100%;
-  align-self: stretch;
-}
-.slide[data-slide-id="in-pile"] .figure-card__stage {
-  flex: 1 1 auto;
-  padding: 12px 14px 10px;
-}
-.slide[data-slide-id="in-pile"] .fig-stack-body--s06-compact {
-  height: 100%;
-  justify-content: center;
-  gap: 0;
-  padding: 0;
-}
-.slide[data-slide-id="in-pile"] .fig-top-img--s06 {
-  flex: 1 1 auto;
-  height: 100%;
-}
-.slide[data-slide-id="in-pile"] .fig-top-img--s06 img {
-  max-height: 100%;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.fig-legend-single {
-  flex: 0 0 auto;
-  background: #FFF7ED;
-  border: 1px solid #FED7AA;
-  border-left: 3px solid var(--cover-accent);
-  padding: 8px 12px;
-  font-size: 12.6px;
-  line-height: 1.38;
-  color: var(--text-slate);
-}
-.fig-legend-single strong {
-  color: #C2410C;
-}
-
-/* Slide 7: Larger 01-03 chain cards + full-height enlarged DP04 metallography (no bottom legend boxes) */
-.chain-card__body {
-  font-size: 16.2px;
-  line-height: 1.45;
-}
-.chain-card__note {
-  font-size: 13.6px;
-  margin-top: 6px;
-}
-.slide[data-slide-id="fcci"] .figure-card {
-  height: 100%;
-  align-self: stretch;
-}
-.slide[data-slide-id="fcci"] .figure-card__stage {
-  padding: 10px 14px 10px;
-}
-.slide[data-slide-id="fcci"] .fig-stack-body {
-  height: 100%;
-  justify-content: center;
-  gap: 0;
-  padding: 0;
-}
-.slide[data-slide-id="fcci"] .fig-top-img--s07 {
-  flex: 1 1 auto;
-  height: 100%;
-}
-.slide[data-slide-id="fcci"] .fig-top-img--s07 img {
-  max-height: 100%;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Slide 8: Full-height 3-Row Spacious Grid + Larger Charts */
-.slide[data-slide-id="cladding"] .split-grid {
-  height: 100%;
-  align-items: stretch;
-}
-.h2h-grid {
-  grid-template-rows: auto repeat(3, minmax(0, 1fr)) 50px;
-  gap: 10px 12px;
-}
-.h2h-card p {
-  font-size: 14.2px;
-  line-height: 1.42;
-}
-.compare-cap-card {
-  white-space: nowrap;
-  font-size: 11.4px;
-  font-weight: 600;
-  padding: 10px 12px;
-  justify-content: center;
-  background: #FFF5F5;
-  border-color: #FECACA;
-  border-left-width: 3px;
-}
-.compare-cap-card--ht9 {
-  background: #F4FDF7;
-  border-color: #BBF7D0;
-}
-
-/* Slide 9: Tight title-to-SVG spacing + full-height enlarged mechanism SVGs */
-.slide[data-slide-id="mitigation"] .bento-card {
-  padding: 11px 15px 11px;
-  justify-content: flex-start;
-  gap: 8px;
-}
-.slide[data-slide-id="mitigation"] .lever-title {
-  margin-top: 10px;
-  margin-bottom: 2px;
-  font-size: 18px;
-}
-.slide[data-slide-id="mitigation"] .lever-svg-box {
-  flex: 1 1 auto;
-  height: auto;
-  min-height: 0;
-  padding: 4px 6px;
-}
-.slide[data-slide-id="mitigation"] .lever-svg-box svg {
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-}
-
-/* Slide 10: Option 3 — Envelope & Role (5-Row x 3-Col) */
-.slide[data-slide-id="tradeoff"] .tradeoff-table th {
-  font-size: 14.8px;
-  padding: 13px 18px;
-}
-.slide[data-slide-id="tradeoff"] .tradeoff-table td {
-  font-size: 15px;
-  line-height: 1.4;
-  padding: 13px 18px;
-}
-.slide[data-slide-id="tradeoff"] .tradeoff-table tbody tr.row-bench { background: #FFFFFF; }
-.slide[data-slide-id="tradeoff"] .tradeoff-table tbody tr.row-reject { background: #F8FAFC; }
-.slide[data-slide-id="tradeoff"] .tradeoff-table tbody tr.row-reject td:first-child { box-shadow: inset 3.5px 0 0 #DC2626; }
-.slide[data-slide-id="tradeoff"] .tradeoff-table tbody tr.row-baseline td:first-child { box-shadow: inset 3.5px 0 0 #2563EB; }
-.slide[data-slide-id="tradeoff"] .tradeoff-table tbody tr.row-stage1 td:first-child { box-shadow: inset 3.5px 0 0 #0284C7; }
-.slide[data-slide-id="tradeoff"] .tradeoff-table tbody tr.row-target td:first-child { box-shadow: inset 3.5px 0 0 #15803D; }
-.slide[data-slide-id="tradeoff"] .concept-name {
-  font-size: 15.6px;
-  margin-bottom: 5px;
-}
-.slide[data-slide-id="tradeoff"] .badge {
-  font-size: 10.8px;
-  padding: 2px 8px;
-}
-.t-line {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.t-line + .t-line {
-  margin-top: 6px;
-}
-.t-tag {
-  font-family: var(--font-mono);
-  font-size: 10.2px;
-  font-weight: 700;
-  padding: 1.5px 6px;
-  border-radius: 2px;
-  flex-shrink: 0;
-  min-width: 72px;
-  text-align: center;
-}
-.t-tag--pro {
-  background: #DCFCE7;
-  color: #166534;
-}
-.t-tag--note {
-  background: #FEF3C7;
-  color: #9A3412;
-}
-.margin-main {
-  display: block;
-  font-weight: 700;
-  color: #0B2545;
-  font-size: 14.8px;
-  margin-bottom: 2px;
-}
-.margin-main--green { color: #15803D; }
-.margin-main--red { color: #B91C1C; }
-.margin-sub {
-  display: block;
-  font-size: 13.4px;
-  color: #475569;
-}
-
-/* Slide 11: Balanced readable spacing without clipping */
-.decision-box {
-  font-size: 14.2px;
-  line-height: 1.42;
-  padding: 14px 16px;
-}
-.decision-box p {
-  white-space: normal;
-}
-.decision-box h4 {
-  font-size: 15.2px;
-  margin-bottom: 10px;
-}
-.decision-box p + p {
-  margin-top: 8px;
 }
 
 /* ============================

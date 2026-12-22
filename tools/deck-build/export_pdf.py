@@ -1,12 +1,12 @@
 """
-Export any U-10Zr SFR deck variant to a smooth-scrolling 1280x720 16:9 PDF in dist/.
+Export any U-10Zr SFR deck variant to a smooth-scrolling 1280x720 16:9 PDF.
 
 Outputs by variant (see tools/deck-build/deck_variants.py):
-  - full        -> dist/U10Zr_SFR_Rapallo_Full_Technical.pdf
-  - streamlined -> dist/U10Zr_SFR_Rapallo_Streamlined.pdf
-  - original    -> dist/U10Zr_SFR_Rapallo_Original.pdf (frozen baseline)
-  - active      -> exports full + streamlined (leaves original untouched)
-  - all         -> exports all three variants
+  - extended (alias: full)       -> Rapallo_Davide_U10Zr_SFR/01_Rapallo_Davide_U10Zr_Extended_Version.pdf
+  - revised (alias: streamlined) -> Rapallo_Davide_U10Zr_SFR/02_Rapallo_Davide_U10Zr_Revised_Presentation.pdf
+  - original                     -> exports/original/U10Zr_SFR_Original.pdf (frozen baseline)
+  - active                       -> exports Extended Version + Revised Presentation (leaves original untouched)
+  - all                          -> exports all three variants
 
 Uses Playwright Chromium if installed; otherwise falls back automatically to local
 Google Chrome / Microsoft Edge headless (`--headless=new --print-to-pdf`).
@@ -161,8 +161,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--variant",
         default=DEFAULT_EDITABLE_VARIANT,
-        choices=["original", "full", "streamlined", "active", "all"],
-        help=f"Deck variant to export (default: {DEFAULT_EDITABLE_VARIANT}; 'active' = full + streamlined).",
+        choices=["original", "extended", "revised", "full", "streamlined", "active", "all"],
+        help=f"Deck variant to export (default: {DEFAULT_EDITABLE_VARIANT}; 'active' = Extended Version + Revised Presentation).",
     )
     args = parser.parse_args()
     for target in resolve_variants(args.variant):

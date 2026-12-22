@@ -2,14 +2,14 @@
 Build self-contained, offline-ready single-file HTML bundles for any U-10Zr SFR deck variant.
 
 Variants (defined in tools/deck-build/deck_variants.py):
-  - full        : src/web-deck-full/U10Zr_Metallic_Fuel_SFR_full.html
-                  -> dist/U10Zr_Metallic_Fuel_SFR_Full_standalone.html + docs/full/index.html
-  - streamlined : src/web-deck-streamlined/U10Zr_Metallic_Fuel_SFR_streamlined.html
-                  -> dist/U10Zr_Metallic_Fuel_SFR_Streamlined_standalone.html + docs/streamlined/index.html
-  - original    : src/web-deck-original/U10Zr_Metallic_Fuel_SFR.html (frozen baseline)
-                  -> dist/U10Zr_Metallic_Fuel_SFR_Original_standalone.html + docs/index.html
-  - active      : builds both editable variants (full + streamlined), leaving original untouched
-  - all         : builds all three variants
+  - extended (alias: full)       : src/web-deck-extended/U10Zr_SFR_Extended_Version.html
+                                   -> exports/U10Zr_SFR_Extended_Version_standalone.html + docs/extended/index.html
+  - revised (alias: streamlined) : src/web-deck-revised/U10Zr_SFR_Revised_Presentation.html
+                                   -> exports/U10Zr_SFR_Revised_Presentation_standalone.html + docs/revised/index.html
+  - original                     : src/web-deck-original/U10Zr_Metallic_Fuel_SFR.html (frozen baseline)
+                                   -> exports/original/U10Zr_SFR_Original_standalone.html + docs/index.html
+  - active                       : builds both editable variants (Extended Version + Revised Presentation), leaving original untouched
+  - all                          : builds all three variants
 
 Usage:
   py -3 tools/deck-build/build_standalone.py --variant full
@@ -352,6 +352,29 @@ def build_standalone(
         docs_out.parent.mkdir(parents=True, exist_ok=True)
         docs_out.write_text(html, encoding="utf-8")
 
+    # Maintain lightweight instant redirects from legacy /full/ and /streamlined/ URLs
+    legacy_redirects = {
+        "extended": (REPO_ROOT / "docs" / "full" / "index.html", "../extended/"),
+        "revised": (REPO_ROOT / "docs" / "streamlined" / "index.html", "../revised/"),
+    }
+    if v.name in legacy_redirects:
+        legacy_path, rel_target = legacy_redirects[v.name]
+        if legacy_path != docs_out:
+            legacy_path.parent.mkdir(parents=True, exist_ok=True)
+            redirect_html = (
+                "<!DOCTYPE html>\n"
+                '<html lang="en">\n<head>\n'
+                '  <meta charset="UTF-8" />\n'
+                f'  <meta http-equiv="refresh" content="0; url={rel_target}" />\n'
+                f'  <link rel="canonical" href="{v.public_url}" />\n'
+                f"  <title>Redirecting to {v.label}…</title>\n"
+                f'  <script>window.location.replace("{rel_target}" + window.location.hash);</script>\n'
+                "</head>\n<body>\n"
+                f'  <p>Redirecting to <a href="{rel_target}">{v.label}</a>…</p>\n'
+                "</body>\n</html>\n"
+            )
+            legacy_path.write_text(redirect_html, encoding="utf-8")
+
     print(
         f"[{v.name}] Embedded {unique_count} unique assets ({embedded_count} refs, {dedup_saved_refs} duplicates eliminated) "
         f"+ {font_count} WOFF2 fonts + CSS + GSAP + deck.js"
@@ -367,8 +390,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--variant",
         default=DEFAULT_EDITABLE_VARIANT,
-        choices=["original", "full", "streamlined", "active", "all"],
-        help=f"Deck variant to build (default: {DEFAULT_EDITABLE_VARIANT}; 'active' = full + streamlined).",
+        choices=["original", "extended", "revised", "full", "streamlined", "active", "all"],
+        help=f"Deck variant to build (default: {DEFAULT_EDITABLE_VARIANT}; 'active' = Extended Version + Revised Presentation).",
     )
     parser.add_argument("--url", help="Public HTTPS URL override for the PDF cover link", default=None)
     parser.add_argument(

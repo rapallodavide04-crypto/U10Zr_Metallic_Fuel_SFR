@@ -1,11 +1,14 @@
 """
 Canonical registry of the three U-10Zr SFR presentation deck variants:
-  - original    : Frozen baseline presented originally (src/web-deck-original/, READ-ONLY; root URL & single launcher)
-  - full        : Full Technical / Approfondita (src/web-deck-full/, .../full/ & dual launcher)
-  - streamlined : Streamlined / Snella (src/web-deck-streamlined/, .../streamlined/ & dual launcher)
+  - original : Frozen baseline presented originally (src/web-deck-original/, READ-ONLY; exports/original/)
+  - extended : Extended Version (src/web-deck-extended/, .../extended/, Rapallo_Davide_U10Zr_SFR/01_...)
+  - revised  : Revised Presentation (src/web-deck-revised/, .../revised/, Rapallo_Davide_U10Zr_SFR/02_...)
 
-To switch which variant is deployed to docs/index.html and the root single-QR launcher PDF
-(U10Zr_SFR_Web_Launcher.pdf), change PRIMARY_WEB_VARIANT below.
+The official delivery folder `Rapallo_Davide_U10Zr_SFR/` at repo root receives all 3 final PDFs
+directly (zero duplicate copies):
+  - 00_Rapallo_Davide_U10Zr_Interactive_Web.pdf
+  - 01_Rapallo_Davide_U10Zr_Extended_Version.pdf
+  - 02_Rapallo_Davide_U10Zr_Revised_Presentation.pdf
 """
 
 from __future__ import annotations
@@ -14,12 +17,16 @@ from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+EXPORTS_DIR = REPO_ROOT / "exports"
+DELIVERY_DIR = REPO_ROOT / "Rapallo_Davide_U10Zr_SFR"
+DUAL_LAUNCHER_OUT = DELIVERY_DIR / "00_Rapallo_Davide_U10Zr_Interactive_Web.pdf"
+
 DEFAULT_PUBLIC_BASE_URL = "https://rapallodavide04-crypto.github.io/U10Zr_Metallic_Fuel_SFR/"
 
-# Variant published to docs/index.html and root single-QR launcher U10Zr_SFR_Web_Launcher.pdf
+# Variant published to docs/index.html (root URL)
 PRIMARY_WEB_VARIANT = "original"
 # Default editable variant for build_standalone.py / export_pdf.py when --variant is omitted
-DEFAULT_EDITABLE_VARIANT = "full"
+DEFAULT_EDITABLE_VARIANT = "extended"
 
 
 @dataclass(frozen=True)
@@ -42,8 +49,8 @@ class DeckVariant:
 
 def _make_variants() -> dict[str, DeckVariant]:
     original_is_primary = PRIMARY_WEB_VARIANT == "original"
-    full_is_primary = PRIMARY_WEB_VARIANT == "full"
-    streamlined_is_primary = PRIMARY_WEB_VARIANT == "streamlined"
+    extended_is_primary = PRIMARY_WEB_VARIANT == "extended"
+    revised_is_primary = PRIMARY_WEB_VARIANT == "revised"
 
     return {
         "original": DeckVariant(
@@ -52,66 +59,58 @@ def _make_variants() -> dict[str, DeckVariant]:
             frozen=True,
             deck_dir=REPO_ROOT / "src" / "web-deck-original",
             html_name="U10Zr_Metallic_Fuel_SFR.html",
-            standalone_out=REPO_ROOT / "dist" / "U10Zr_Metallic_Fuel_SFR_Original_standalone.html",
-            pdf_out=REPO_ROOT / "dist" / "U10Zr_SFR_Rapallo_Original.pdf",
+            standalone_out=EXPORTS_DIR / "original" / "U10Zr_SFR_Original_standalone.html",
+            pdf_out=EXPORTS_DIR / "original" / "U10Zr_SFR_Original.pdf",
             docs_out=(
                 REPO_ROOT / "docs" / "index.html"
                 if original_is_primary
                 else REPO_ROOT / "docs" / "original" / "index.html"
             ),
-            launcher_out=(
-                REPO_ROOT / "U10Zr_SFR_Web_Launcher.pdf"
-                if original_is_primary
-                else REPO_ROOT / "dist" / "U10Zr_SFR_Web_Launcher_Original.pdf"
-            ),
+            launcher_out=EXPORTS_DIR / "original" / "U10Zr_SFR_Original_Web_Launcher.pdf",
             public_url=(
                 DEFAULT_PUBLIC_BASE_URL
                 if original_is_primary
                 else f"{DEFAULT_PUBLIC_BASE_URL}original/"
             ),
         ),
-        "full": DeckVariant(
-            name="full",
-            label="Full Technical (Approfondita)",
+        "extended": DeckVariant(
+            name="extended",
+            label="Extended Version",
             frozen=False,
-            deck_dir=REPO_ROOT / "src" / "web-deck-full",
-            html_name="U10Zr_Metallic_Fuel_SFR_full.html",
-            standalone_out=REPO_ROOT / "dist" / "U10Zr_Metallic_Fuel_SFR_Full_standalone.html",
-            pdf_out=REPO_ROOT / "dist" / "U10Zr_SFR_Rapallo_Full_Technical.pdf",
+            deck_dir=REPO_ROOT / "src" / "web-deck-extended",
+            html_name="U10Zr_SFR_Extended_Version.html",
+            standalone_out=EXPORTS_DIR / "U10Zr_SFR_Extended_Version_standalone.html",
+            pdf_out=DELIVERY_DIR / "01_Rapallo_Davide_U10Zr_Extended_Version.pdf",
             docs_out=(
                 REPO_ROOT / "docs" / "index.html"
-                if full_is_primary
-                else REPO_ROOT / "docs" / "full" / "index.html"
+                if extended_is_primary
+                else REPO_ROOT / "docs" / "extended" / "index.html"
             ),
-            launcher_out=(
-                REPO_ROOT / "U10Zr_SFR_Web_Launcher.pdf"
-                if full_is_primary
-                else REPO_ROOT / "dist" / "U10Zr_SFR_Web_Launcher_Full.pdf"
-            ),
-            public_url=DEFAULT_PUBLIC_BASE_URL if full_is_primary else f"{DEFAULT_PUBLIC_BASE_URL}full/",
-        ),
-        "streamlined": DeckVariant(
-            name="streamlined",
-            label="Streamlined (Snella)",
-            frozen=False,
-            deck_dir=REPO_ROOT / "src" / "web-deck-streamlined",
-            html_name="U10Zr_Metallic_Fuel_SFR_streamlined.html",
-            standalone_out=REPO_ROOT / "dist" / "U10Zr_Metallic_Fuel_SFR_Streamlined_standalone.html",
-            pdf_out=REPO_ROOT / "dist" / "U10Zr_SFR_Rapallo_Streamlined.pdf",
-            docs_out=(
-                REPO_ROOT / "docs" / "index.html"
-                if streamlined_is_primary
-                else REPO_ROOT / "docs" / "streamlined" / "index.html"
-            ),
-            launcher_out=(
-                REPO_ROOT / "U10Zr_SFR_Web_Launcher.pdf"
-                if streamlined_is_primary
-                else REPO_ROOT / "dist" / "U10Zr_SFR_Web_Launcher_Streamlined.pdf"
-            ),
+            launcher_out=EXPORTS_DIR / "U10Zr_SFR_Extended_Web_Launcher.pdf",
             public_url=(
                 DEFAULT_PUBLIC_BASE_URL
-                if streamlined_is_primary
-                else f"{DEFAULT_PUBLIC_BASE_URL}streamlined/"
+                if extended_is_primary
+                else f"{DEFAULT_PUBLIC_BASE_URL}extended/"
+            ),
+        ),
+        "revised": DeckVariant(
+            name="revised",
+            label="Revised Presentation",
+            frozen=False,
+            deck_dir=REPO_ROOT / "src" / "web-deck-revised",
+            html_name="U10Zr_SFR_Revised_Presentation.html",
+            standalone_out=EXPORTS_DIR / "U10Zr_SFR_Revised_Presentation_standalone.html",
+            pdf_out=DELIVERY_DIR / "02_Rapallo_Davide_U10Zr_Revised_Presentation.pdf",
+            docs_out=(
+                REPO_ROOT / "docs" / "index.html"
+                if revised_is_primary
+                else REPO_ROOT / "docs" / "revised" / "index.html"
+            ),
+            launcher_out=EXPORTS_DIR / "U10Zr_SFR_Revised_Web_Launcher.pdf",
+            public_url=(
+                DEFAULT_PUBLIC_BASE_URL
+                if revised_is_primary
+                else f"{DEFAULT_PUBLIC_BASE_URL}revised/"
             ),
         ),
     }
@@ -119,11 +118,17 @@ def _make_variants() -> dict[str, DeckVariant]:
 
 VARIANTS: dict[str, DeckVariant] = _make_variants()
 
+VARIANT_ALIASES: dict[str, str] = {
+    "full": "extended",
+    "streamlined": "revised",
+}
+
 
 def get_variant(name: str = DEFAULT_EDITABLE_VARIANT) -> DeckVariant:
     key = name.strip().lower()
+    key = VARIANT_ALIASES.get(key, key)
     if key not in VARIANTS:
-        valid = ", ".join(VARIANTS.keys())
+        valid = ", ".join(list(VARIANTS.keys()) + list(VARIANT_ALIASES.keys()))
         raise ValueError(f"Unknown deck variant '{name}'. Valid options: {valid}")
     return VARIANTS[key]
 
@@ -131,7 +136,7 @@ def get_variant(name: str = DEFAULT_EDITABLE_VARIANT) -> DeckVariant:
 def resolve_variants(selector: str = DEFAULT_EDITABLE_VARIANT) -> list[DeckVariant]:
     key = selector.strip().lower()
     if key == "active":
-        return [VARIANTS["full"], VARIANTS["streamlined"]]
+        return [VARIANTS["extended"], VARIANTS["revised"]]
     if key == "all":
-        return [VARIANTS["original"], VARIANTS["full"], VARIANTS["streamlined"]]
+        return [VARIANTS["original"], VARIANTS["extended"], VARIANTS["revised"]]
     return [get_variant(key)]

@@ -7,7 +7,7 @@ if not defined TARGET_VARIANT set "TARGET_VARIANT=active"
 
 echo ============================================================================
 echo  U-10Zr Metallic Fuel for SFRs - Build Standalone, Export PDF ^& Publish
-echo  Target variant: %TARGET_VARIANT%  (options: active, full, streamlined, all)
+echo  Target variant: %TARGET_VARIANT%  (options: active, extended, revised, all)
 echo ============================================================================
 echo.
 
@@ -44,7 +44,7 @@ if not defined PY_CMD (
     exit /b 1
 )
 
-echo [1/3] Generazione bundle standalone offline e docs\ (%TARGET_VARIANT%)...
+echo [1/3] Generazione bundle standalone offline (exports\) e docs\ (%TARGET_VARIANT%)...
 %PY_CMD% tools\deck-build\build_standalone.py --variant %TARGET_VARIANT%
 if errorlevel 1 (
     echo.
@@ -55,7 +55,7 @@ if errorlevel 1 (
 )
 echo.
 
-echo [2/3] Esportazione PDF slide 1280x720 (%TARGET_VARIANT%)...
+echo [2/3] Esportazione PDF slide 1280x720 in Rapallo_Davide_U10Zr_SFR\ (%TARGET_VARIANT%)...
 %PY_CMD% tools\deck-build\export_pdf.py --variant %TARGET_VARIANT%
 if errorlevel 1 (
     echo.
@@ -66,8 +66,8 @@ if errorlevel 1 (
 )
 echo.
 
-echo [3/3] Generazione PDF launcher cliccabili con QR code (singolo + dual)...
-%PY_CMD% tools\deck-build\export_launcher_pdf.py --mode both
+echo [3/3] Generazione 00_Rapallo_Davide_U10Zr_Interactive_Web.pdf in Rapallo_Davide_U10Zr_SFR\...
+%PY_CMD% tools\deck-build\export_launcher_pdf.py --mode dual
 if errorlevel 1 (
     echo.
     echo [WARN] export_launcher_pdf.py saltato o fallito - es. segno non installato.
